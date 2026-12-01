@@ -1,0 +1,42 @@
+B.O.W. PROTOCOL — R15 / PR nº 12
+Commit publié : f214d9d4c367a8be861bf556866dc211ea9334b1
+Base : R14 4810b5e74f97e41f0fdddcec565246fa72003b01
+
+LANCEMENT
+Extraire BOW_PROTOCOL_R15_SOURCE_COMPLETE.zip.
+Ouvrir un terminal dans bow-audio-r15, puis :
+    npm start
+Ouvrir http://localhost:5173/stages.html?stage=baker_garage_2017
+Choisir une salle Baker, cliquer ACTIVER LE SON, puis LIRE ou ÉCOUTER 12 S.
+Le son est facultatif, désactivé avant activation utilisateur. Commencer à faible volume.
+Les trois salles sont également sonorisées dans le Versus principal et les Dossiers.
+L'écoute isolée ne fait pas avancer la scène ; COUPER LE SON arrête immédiatement le son.
+
+CONTENU
+Trois compositions stéréo originales de 12 secondes, neuf couches isolables.
+Garage : ventilation / pluie / métal.
+Grenier : souffle / charpente / voilage.
+Zone d'essai : électrique / conduits / moniteur.
+Les WAV joints sont le mix synthétisé avant les volumes du jeu ; pas une capture de haut-parleur.
+Aucun son officiel, musique ou voix Capcom extrait ; aucune certification 1:1.
+
+PREUVES
+478 groupes exécutables, 64 scénarios HTTP de l'intégration.
+Les contrôles finaux de PR sont consignés séparément dans ETAT_PR_R15.json.
+La validation numérique et Web Audio ne remplace pas une écoute perceptive sur matériel physique.
+Le cache des nouvelles boucles est borné à quatre ; le combat et les contrats de replay/journal restent inchangés.
+
+PATCH
+Appliquer uniquement sur une copie propre de la branche PR12 à R14, pas sur l'ancien main :
+    git apply --check BOW_PR12_R14_TO_R15.patch
+    git apply BOW_PR12_R14_TO_R15.patch
+Le patch contient les fichiers binaires Excel et a été appliqué sur R14 propre.
+Les 954 fichiers obtenus sont comparés au manifeste final. Ne pas forcer une application en conflit.
+
+EXCEL
+BOW_AMBIANCES_BAKER_R15.xlsx est le fichier exact du dépôt, cinq onglets et quatre formules.
+Les trois lignes AMB du P1 restent EN COURS pour fidélité globale et recette auditive.
+Les sept anciens classeurs restent intacts. Les résultats CI finaux complètent son état de préparation.
+
+Aucune fusion main, promotion Vercel ou nouvelle copie Drive dans cette livraison.
+PR : https://github.com/darknigthmare/resident-evil-bow-protocol/pull/12
