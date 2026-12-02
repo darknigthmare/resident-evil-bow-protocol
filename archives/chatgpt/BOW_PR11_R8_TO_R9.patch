@@ -1,0 +1,1594 @@
+diff --git a/.github/workflows/audit-r9-browser.yml b/.github/workflows/audit-r9-browser.yml
+new file mode 100644
+index 0000000..f260be2
+--- /dev/null
++++ b/.github/workflows/audit-r9-browser.yml
+@@ -0,0 +1,34 @@
++name: Audit R9 browser regressions
++on:
++  pull_request:
++    branches: [main]
++  push:
++    branches: [codex/lateral-renderer-integration]
++permissions:
++  contents: read
++concurrency:
++  group: bow-audit-r9-browser-${{ github.ref }}
++  cancel-in-progress: true
++jobs:
++  browser:
++    runs-on: ubuntu-latest
++    timeout-minutes: 10
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
++        with:
++          persist-credentials: false
++      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
++        with:
++          node-version: '22.16.0'
++      - run: npm install --no-save --package-lock=false playwright@1.64.1
++      - name: Locate browser
++        run: |
++          if command -v google-chrome >/dev/null; then echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"; else npx playwright install --with-deps chromium; fi
++      - run: node tests/browser-audit-r9.mjs
++      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        if: always()
++        with:
++          name: bow-r9-browser-evidence
++          path: qa-audit-r9/
++          retention-days: 14
++          if-no-files-found: warn
+diff --git a/.github/workflows/finalize-audit-r9.yml b/.github/workflows/finalize-audit-r9.yml
+new file mode 100644
+index 0000000..e8cb400
+--- /dev/null
++++ b/.github/workflows/finalize-audit-r9.yml
+@@ -0,0 +1,89 @@
++name: Finalize verified audit R9 and Excel
++on:
++  push:
++    branches: ['codex/audit-closures-r9-20261018']
++    paths: ['.github/workflows/finalize-audit-r9.yml', 'scripts/materialize-r9-tracker.py', 'docs/planning/r9-workbook-xml.xz.b64', 'scripts/package-audit-r9-final.py']
++permissions:
++  contents: write
++concurrency:
++  group: bow-r9-final-package
++  cancel-in-progress: false
++jobs:
++  verify:
++    if: github.actor != 'github-actions[bot]'
++    runs-on: ubuntu-latest
++    timeout-minutes: 15
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
++        with:
++          ref: ${{ github.sha }}
++          fetch-depth: 0
++      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
++        with:
++          node-version: '22.16.0'
++      - name: Reconstruct unchanged artifact_tool workbook components
++        run: python3 scripts/materialize-r9-tracker.py
++      - run: npm install --no-save --package-lock=false @napi-rs/canvas@0.1.80 playwright@1.64.1
++      - name: Revalidate all executable suites against final source
++        run: |
++          set -o pipefail
++          npm run verify 2>&1 | tee r9-final-verify.log
++      - run: npm run build
++      - name: Locate Chromium
++        run: |
++          if command -v google-chrome >/dev/null; then echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"; else npx playwright install --with-deps chromium; fi
++      - run: node tests/browser-audit-r9.mjs
++      - run: node tests/browser-match-sequences-r8.mjs
++      - name: Commit only the verified tracker to staging, without force
++        run: |
++          set -euo pipefail
++          git config user.name 'B.O.W. Protocol CI'
++          git config user.email 'actions@users.noreply.github.com'
++          git add docs/planning/BOW_PR11_CLOTURES_AUDIT_R9.xlsx
++          if ! git diff --cached --quiet; then
++            git commit -m 'docs: verified Excel tracking for six closed R9 technical defects'
++            git push origin HEAD:codex/audit-closures-r9-20261018
++          fi
++      - name: Package exact tracked source and verify reconstruction
++        run: python3 scripts/package-audit-r9-final.py
++      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: bow-r9-final-report
++          path: |
++            r9-delivery/00_RAPPORT_PATCHES_R9.zip
++            r9-delivery/SHA256_R9.json
++          compression-level: 0
++          retention-days: 14
++          if-no-files-found: error
++      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: bow-r9-final-code
++          path: r9-delivery/01_CODE_ET_EXCEL_R9.zip
++          compression-level: 0
++          retention-days: 14
++          if-no-files-found: error
++      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: bow-r9-final-assets-a
++          path: r9-delivery/02_ASSETS_A_R9.zip
++          compression-level: 0
++          retention-days: 14
++          if-no-files-found: error
++      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: bow-r9-final-assets-b
++          path: r9-delivery/03_ASSETS_B_R9.zip
++          compression-level: 0
++          retention-days: 14
++          if-no-files-found: error
++      - name: Preserve evidence even if a late step fails
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: bow-r9-final-browser-evidence
++          path: |
++            r9-final-verify.log
++            qa-audit-r9/
++            qa-sequences-r8/
++          retention-days: 14
++          if-no-files-found: warn
+diff --git a/catalog-duel.html b/catalog-duel.html
+index 5a1e72c..2ee46d9 100644
+--- a/catalog-duel.html
++++ b/catalog-duel.html
+@@ -2,4 +2,4 @@
+ <section class="replay-panel" aria-labelledby="trialReplayHeading"><h2 id="trialReplayHeading">ARCHIVE DU DUEL EXPÉRIMENTAL</h2><p>Lecture déterministe des commandes et de l’IA. Aucun record de campagne. Les anciens replays du Versus principal ne sont pas importés ici.</p>
+ <div class="replay-controls"><button id="trialStep" type="button">+1 FRAME</button><label>VITESSE<select id="trialSpeed"><option value="0.25">× 0,25</option><option value="0.5">× 0,5</option><option value="1" selected>× 1</option><option value="2">× 2</option></select></label><button id="trialReplayExport" type="button">EXPORTER LE REPLAY</button><label class="replay-file">IMPORTER UN REPLAY JSON<input id="trialReplayImport" type="file" accept="application/json,.json"></label></div>
+ <div class="replay-controls"><button id="trialReplayRestart" type="button" hidden>REVENIR AU DÉBUT</button><button id="trialReplayExit" type="button" hidden>SORTIR DE LA LECTURE</button><label>ALLER À LA FRAME<input id="trialReplaySeek" type="number" min="0" max="0" value="0" step="1" disabled></label><span id="trialReplayLength"></span></div>
+-<p id="trialReplayStatus" role="status" aria-live="polite"></p><p class="replay-limit">Export de dix minutes maximum. Les commandes sont vérifiées avant de remplacer le duel. Contrôle de corruption, pas signature anti-triche. Fichier enregistré uniquement par export explicite.</p></section><p class="trial-hint" id="trialKeyboardHelp">A/Q ou ← : gauche · D/→ : droite · W/Z/↑ : saut · S/↓ : accroupi · Espace/Maj : garde · J/K : léger/lourd · M : frappe basse · L + direction : technique · I : prise · U : super · O : utilitaire · X : dash · P : pause · Échap : suspendre. Les dix boutons tactiles correspondent aux dix commandes du sujet. Le modèle ne possède pas encore ses animations originales.</p><p class="trial-controller-note">Manette standard : stick/croix = déplacement ; bas = saut ; gauche = léger ; haut = lourd ; droite + direction = technique ; LT = utilitaire ; RT = super ; RB = garde ; clic stick gauche = prise ; clic droit = dash ; croix haut = frappe basse ; Start = pause. Appareils physiques non certifiés. Un bouton maintenu ne répète pas les attaques.</p><p id="trialResult" role="status" aria-live="polite"></p><p id="trialScope" class="asset-warning"></p></main><script src="src/re-data.js"></script><script src="src/catalog-expansion-data.js"></script><script src="src/catalog-trial-adapter.js"></script><script src="src/spatial-weakpoints-v072.js"></script><script src="src/combat-foundation-v060.js"></script><script src="src/re5-scenes-v060.js"></script><script src="src/directional-art.js"></script><script src="src/fighter-directions.js"></script><script src="src/match-sequences-r8.js"></script><script src="src/combat-cues-r6.js"></script><script src="src/stage-dynamics-r6.js"></script><script src="src/re-renderer.js"></script><script src="src/trial-input-v071.js"></script><script src="src/catalog-replay-contract.js"></script><script src="src/catalog-replay-r7.js"></script><script src="src/catalog-duel-v070.js"></script></body></html>
++<p id="trialReplayStatus" role="status" aria-live="polite"></p><p class="replay-limit">Export de dix minutes maximum. Les commandes sont vérifiées avant de remplacer le duel. Contrôle de corruption, pas signature anti-triche. Fichier enregistré uniquement par export explicite.</p></section><p class="trial-hint" id="trialKeyboardHelp">A/Q ou ← : gauche · D/→ : droite · W/Z/↑ : saut · S/↓ : accroupi · Espace/Maj : garde · J/K : léger/lourd · M : frappe basse · L + direction : technique · I : prise · U : super · O : utilitaire · X : dash · P : pause · Échap : suspendre. Les dix boutons tactiles correspondent aux dix commandes du sujet. Le modèle ne possède pas encore ses animations originales.</p><p class="trial-controller-note">Manette standard : stick/croix = déplacement ; bas = saut ; gauche = léger ; haut = lourd ; droite + direction = technique ; LT = utilitaire ; RT = super ; RB = garde ; clic stick gauche = prise ; clic droit = dash ; croix haut = frappe basse ; Start = pause. Appareils physiques non certifiés. Un bouton maintenu ne répète pas les attaques.</p><p id="trialResult" role="status" aria-live="polite"></p><p id="trialScope" class="asset-warning"></p></main><script src="src/re-data.js"></script><script src="src/catalog-expansion-data.js"></script><script src="src/catalog-trial-adapter.js"></script><script src="src/spatial-weakpoints-v072.js"></script><script src="src/combat-foundation-v060.js"></script><script src="src/re5-scenes-v060.js"></script><script src="src/directional-art.js"></script><script src="src/fighter-directions.js"></script><script src="src/match-sequences-r8.js"></script><script src="src/combat-cues-r6.js"></script><script src="src/stage-dynamics-r6.js"></script><script src="src/re-renderer.js"></script><script src="src/platform-safety-r9.js"></script><script src="src/trial-input-v071.js"></script><script src="src/catalog-replay-contract.js"></script><script src="src/catalog-replay-r7.js"></script><script src="src/catalog-duel-v070.js"></script></body></html>
+diff --git a/docs/AUDIT_R8_BEFORE_R9.json b/docs/AUDIT_R8_BEFORE_R9.json
+new file mode 100644
+index 0000000..0811565
+--- /dev/null
++++ b/docs/AUDIT_R8_BEFORE_R9.json
+@@ -0,0 +1,36 @@
++{
++  "baseCommit": "ba4e3cc82f2c9af7c7324420a0cc4409c599fd1a",
++  "reproduced": 6,
++  "checks": [
++    {
++      "id": "AUD-01",
++      "reproduced": true
++    },
++    {
++      "id": "AUD-02",
++      "reproduced": true,
++      "injection": "Gamepad policy denial"
++    },
++    {
++      "id": "AUD-03",
++      "reproduced": true,
++      "injection": "invalid persisted bindings"
++    },
++    {
++      "id": "AUD-04",
++      "reproduced": true,
++      "injection": "prepared verdict + done:null"
++    },
++    {
++      "id": "AUD-05",
++      "reproduced": true,
++      "injection": "prepared verdict",
++      "renderSamples": 240
++    },
++    {
++      "id": "AUD-06",
++      "reproduced": true,
++      "injection": "synthetic persisted lifecycle"
++    }
++  ]
++}
+diff --git a/docs/AUDIT_R9_CHANGES.json b/docs/AUDIT_R9_CHANGES.json
+new file mode 100644
+index 0000000..a491ae8
+--- /dev/null
++++ b/docs/AUDIT_R9_CHANGES.json
+@@ -0,0 +1,49 @@
++{
++  "baseCommit": "ba4e3cc82f2c9af7c7324420a0cc4409c599fd1a",
++  "changed": {
++    "src/unified-engine-v060.js": {
++      "before": "91ca3f791c53474903b2e293dc5f3e88ef040a4f88f88fed3e61231c58702521",
++      "after": "772a5c428389651d5e6e2effcb74e3a556e2d3ded5ccd19b375d486df8ac8977"
++    },
++    "modules/versus.html": {
++      "before": "e9c393642f4427c7ea3f51cc8502c8f3be1f491692013599574a79a63fb7430b",
++      "after": "a1b74565cfa4565ccbfb92fc2612b3bc8da05c6b9883ab01025436ceca5ced99"
++    },
++    "src/combat-audio-v060.js": {
++      "before": "160a6b18b00ac6910a732319e350234f4a9442e157e294d408721bdc1318cefa",
++      "after": "b7763431abb62febd72d07c6eaa5b39aa49f18757f5b9de1219b884e4104f2ed"
++    },
++    "src/catalog-duel-v070.js": {
++      "before": "0249be4b0ac01c25148642c9975c7fe3a56d92045650e806bd05a4a97301fd2d",
++      "after": "f6cb1a1df7be896e582f26dacb7deed3833f798df2ab0f98501257f4c60c8902"
++    },
++    "src/combat-host-v060.js": {
++      "before": "fa4c61ca3b976dfcf91deb0aa11ab59865dbd920ecbac5ee21ebc4ca125ae869",
++      "after": "501ab594bda12739119096d2bf836267b5fd67df74f54d14bad66184cb98ea58"
++    },
++    "catalog-duel.html": {
++      "before": "aad95338f8acae0b0de087d857b2eb6e0f7b402c1e14184f3eb858770a5cd7d7",
++      "after": "2513a748dc4f291afdba22bddf73e719ef7b529e0c2370b3c2b0154c9abc85f2"
++    },
++    "src/trial-input-v071.js": {
++      "before": "bcb13659ddad0ed8cf5e9df607efd5da59b01cb14b2e2232fd99da414d4efa30",
++      "after": "82daf67ee0bfc092cbe90e4ac9368ac9bf496e1d908524d27d1827212322ce3b"
++    },
++    "scripts/contract.mjs": {
++      "before": "7987fd7f6ece2203989e916dfb51317e53852f8e8d5727c3b598ed6e0de629c0",
++      "after": "b8618b19332b9ec1e7dcc4e1fd515a140ec60343167ec521ed89f1fe09ce247b"
++    },
++    "package.json": {
++      "before": "1cf1d083c419db894bcdd3103294a1a6fd289e934694d1a47bac7c51e0fd3764",
++      "after": "b96a49eee56c85b1cf285ae9305064bcc6491c2ca8a7ee45c1bad0ee10be0987"
++    },
++    "tests/r8-baseline.mjs": {
++      "before": "7806248bd52ab6ba513d17877fbd8c6b789a06fd9f9ef4c1247a3ae84a4f3539",
++      "after": "093af9538e31a0ce3e2ebe95ea73a26801e6d2ce9b9356216c16b07a0684cca7"
++    },
++    "src/runtime-contract.js": {
++      "before": "efd0bd48a85a78acfff7e88abe95c7949497d517e65df3fa425b6326b89cb9d9",
++      "after": "eb31628e0b100a7271df6a2b0bd72ba680b77a5150852769aa9130430ddcbc3b"
++    }
++  }
++}
+diff --git a/docs/AUDIT_R9_PRESERVATION.json b/docs/AUDIT_R9_PRESERVATION.json
+new file mode 100644
+index 0000000..88be6c1
+--- /dev/null
++++ b/docs/AUDIT_R9_PRESERVATION.json
+@@ -0,0 +1 @@
++{"baseCommit":"ba4e3cc82f2c9af7c7324420a0cc4409c599fd1a","files":{"src/context-contract.js":"b522b4984b04828e7c33173db2bf3e3adc0add6ecad06b0ad0f45dc182cae66b","src/fighter-directions.js":"3787d48622665d1fd8a33ed2f48f2887e1409c9dd312b11c16e031989f2ceb4e","src/re-renderer.js":"3dfbe4eaa4a24b4256b15d68f68fe482456f7eb4d6971ac0a9c251fb60112e21","src/stage-dynamics-r6.js":"448bd71890918de9841637c86bb9b2c7c6c991195d0e07472f2a1275a0fb49a5","src/catalog-replay-r7.js":"8a6536128b5400c85ac1737000d5eb5f12715d554ffd102ca4a375240f22da50","src/combat-foundation-v060.js":"c43118621f30f701f85b9e8c9bf0bd99ab2f51f95b51c8c8c5d84cbafccfa49f","src/context-journal-v071.js":"7764ffac2fadf4f6534db598c5f3d2e9687c20d7b1adf9f65aaff7688df8f906","src/catalog-replay-contract.js":"96edfb3abd8dcea767095d8df378b7321da4240dc836b078574d9e3ccec68257","data/playable.json":"f6a016b89c8b379f8fba2542e618e6243052dac1494448630c7610927ca3c370","data/missing-bosses.json":"4ec09520ef88d0a88d71e79c8276da2ea244479f5dbd089645f4dfde53205790","data/curation.json":"ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356","data/catalog-portraits.json":"e4c5dd2a70a9269ba371c7af8251384e9e85178943bd7a1f656f206adacb94c1","data/directional-reference-review-r4.json":"3a38ea2e545fad26c065afff17e7ca33798cef6edfcae586f43c1c42a32b596b","data/catalog-expansion-v070.json":"42c26f9c46886059c53a401700c85b4b2d3aec687d2517a18a68af849270addb","data/arenas.json":"95985406f72f1d517c306e958ea369c61edd9a629a8f644d89ec9eeb54d2c93f","data/world-reference.json":"99ca399e71a62ea8fb1e21bb386fab944064ba570465abeac9eb9cb3ec18a022","data/asset-sources.json":"bd7e0f920302c564c1509dc59886b38707549165d13c6ecab61261f8684b1ec4","data/finishers-v053.json":"f75fb153887c5c5455eebad73eef2a638abccb0995bffb7d76cfbc3cddd98a9c","data/directional-art.json":"6f6022a46f5084eb6db2a1c4c10cc8e541ee3600271f8b4342711018ccbacfbd","data/base-combat-examples.json":"ff5a2fc91ed91843ef1753f8ae71f16b0e891021061f1366fd823b2406a3fd54","data/base-finisher-example.json":"6a2beea33214281db6ec6e66530276fa8f0702d4f13e0a02c18485b9f370f45f","data/catalog-source-review-v070.json":"555d9106bd9b855f3c5cb5409a30144fc32b04c506c5ff94f9d4447a4b8b647b","data/chronicles.json":"f272275fcbfd163f8ddcfec9e258ed017384f657b11192002e4498e99003e7a1","data/lore-movesets.json":"f80d39a98cfae717e3a5dfee79ad89bebefde335d0ecbf9f3d437bcb20f39b7a","data/roster.json":"a1030dc1858c740be7f7ac3af455a0b2c4b5db36ab57d14b645dabb1bca4f8c6","data/coverage-v070.json":"d209ad350aad74bae2be7f337f1929414002f3e3d892eba2b26aebaabd9f5cd3","data/coverage-v060.json":"000f87f0d0bc3172604dd23ed899649a50a587cf98f049d9aa2dec3f49bd36ab","docs/planning/BOW_PR11_MATRICE_EXECUTION_R8.xlsx":"1adb32566f589f3aadfb8d9a76ab1424e4d4d35b93953c51d9ac597c08f4c43b"},"assetCount":508,"assetSetSha256":"f0075fa24621099fcdce0e0204561957668ace7b9cc437ec584e4b18e53a9d75"}
+diff --git a/docs/AUDIT_R9_SCOPE.md b/docs/AUDIT_R9_SCOPE.md
+new file mode 100644
+index 0000000..33c58f6
+--- /dev/null
++++ b/docs/AUDIT_R9_SCOPE.md
+@@ -0,0 +1,29 @@
++# R9 — Fermeture des six défauts techniques de l’audit R8
++
++Base immuable : ba4e3cc82f2c9af7c7324420a0cc4409c599fd1a. PR #11 conservée en brouillon ; aucune fusion dans main ni promotion Vercel. Version de jeu toujours 0.7.3.
++
++## Changements proposés
++- AUD-01 : navigation Tab/Maj+Tab dans les panneaux, actions natives Entrée/Espace, restauration du focus et commandes de combat séparées des commandes de menu.
++- AUD-02 : API manette optionnelle, erreur de politique interceptée une fois, contrôles clavier/tactiles conservés et diagnostic visible.
++- AUD-03 : préférences de raccourcis normalisées à partir des actions connues, touches réservées et collisions refusées ; valeurs valides conservées. Réparation en mémoire sans suppression de progression.
++- AUD-04 : historique des conclusions normalisé avant publication d’une scène, dates et identifiants connus vérifiés, crédit unique, refus d’écriture du stockage non bloquant et signalé.
++- AUD-05 : horloge de présentation finale séparée du combat enregistré ; victoire puis outro, pause/reprise et avance d’un tick, limite de 600 ticks. Seek et import ne modifient pas le combat enregistré. Les durées sont des règles du prototype, pas des valeurs Capcom.
++- AUD-06 : page conservée dans l’historique : audio suspendu mais réactivable par le bouton utilisateur, retour du combat en pause et une seule boucle. Page réellement quittée : disposition définitive de l’instance.
++
++Les résultats exécutés et les preuves avant/après se trouvent dans AUDIT_R8_BEFORE_R9.json, AUDIT_R9_TESTS.json et qa-audit-r9/BROWSER_AUDIT_R9_RESULTS.json des artefacts. Une ligne de ce document ne remplace pas ces tests.
++
++## Portée des tests
++Reproductions avant correctif sur le commit R8, avec erreurs de préférence et de politique explicitement injectées. Les tests de contrôleur utilisent un DOM contrôlé et un canvas natif ; certains verdicts finaux sont préparés. Le duel expérimental termine aussi un combat CPU complet, accéléré, avec les vraies décisions du moteur. Les tests navigateur utilisent le serveur HTTP réel, les touches natives, le vrai AudioContext et une politique Gamepad de test. Les événements de cache synthétiques sont distingués du retour historique effectivement observé.
++
++## Ce qui n’est pas clôturé
++Les 346 corps, les 3 460 emplacements de commande, les 508 ressources et les données de lore/stage restent inchangés. Le classeur R8 est préservé à l’octet près. Les nouvelles animations, paires anatomiques, supers et conclusions 1:1, scripts complets des 43 exercices et la certification exhaustive du lore ne sont pas produits par cette correction. L’intro du duel expérimental reste sautée pour conserver son contrat de replay ; cette passe corrige son outro technique, pas sa réalisation graphique.
++
++Le contrat des replays principaux change parce que leur contrôleur dépend des nouvelles protections ; les anciens replays restent à lire avec leur version d’origine. Les contrats expérimentaux et contextuels restent inchangés.
++
++## Références techniques consultées le 18 octobre 2026
++- W3C APG, modèle de fenêtre modale (Tab/Maj+Tab, focus) : https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
++- MDN, Navigator.getGamepads : https://developer.mozilla.org/en-US/docs/Web/API/Navigator/getGamepads
++- MDN, AudioContext.suspend : https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/suspend
++- Chrome/web.dev, back/forward cache : https://web.dev/articles/bfcache
++
++Aucune restriction de transfert Google Drive précédente n’est contournée. Les preuves et archives sont fournies via GitHub et la conversation lorsqu’elles ont été validées.
+diff --git a/docs/AUDIT_R9_TESTS.json b/docs/AUDIT_R9_TESTS.json
+new file mode 100644
+index 0000000..a7e12b8
+--- /dev/null
++++ b/docs/AUDIT_R9_TESTS.json
+@@ -0,0 +1,144 @@
++{
++  "suite": "audit-closures-r9",
++  "baseCommit": "ba4e3cc82f2c9af7c7324420a0cc4409c599fd1a",
++  "passed": 26,
++  "failed": 0,
++  "pureOnly": false,
++  "scope": "Real source; controlled DOM and declared policy/storage failures/prepared final verdicts. No new art or canon claim.",
++  "checks": [
++    {
++      "id": "AUD-03",
++      "name": "Malformed bindings repair to usable defaults without modifying their input",
++      "pass": true
++    },
++    {
++      "id": "AUD-03",
++      "name": "Valid individual remaps survive and missing actions inherit defaults",
++      "pass": true
++    },
++    {
++      "id": "AUD-03",
++      "name": "Reserved, oversized and duplicate codes cannot silently disable another action",
++      "pass": true
++    },
++    {
++      "id": "AUD-04",
++      "name": "Malformed conclusion objects normalize before a scene may be published",
++      "pass": true
++    },
++    {
++      "id": "AUD-04",
++      "name": "Valid history survives and unknown ids/dates cannot enter the repaired ledger",
++      "pass": true
++    },
++    {
++      "id": "AUD-04",
++      "name": "Finisher settings reject infinite duration and preserve valid choices",
++      "pass": true
++    },
++    {
++      "id": "AUD-02",
++      "name": "Gamepad denial is contained once, then optional retry can recover it",
++      "pass": true
++    },
++    {
++      "id": "AUD-02",
++      "name": "Absent API, sparse arrays and disconnected or malformed gamepads remain safe",
++      "pass": true
++    },
++    {
++      "id": "AUD-03",
++      "name": "Malformed JSON and unavailable storage report fallback without any write",
++      "pass": true
++    },
++    {
++      "id": "AUD-01",
++      "name": "Pause Tab stays in its menu; Enter and Space retain native button activation",
++      "pass": true
++    },
++    {
++      "id": "AUD-01",
++      "name": "Techniques Tab and Shift+Tab move inside the modal and Escape restores the arena",
++      "pass": true
++    },
++    {
++      "id": "AUD-01",
++      "name": "A modal opened from pause returns to pause rather than restarting combat",
++      "pass": true
++    },
++    {
++      "id": "AUD-01",
++      "name": "F2 uses its own focus sequence and guarded browser modifiers cannot fire attacks",
++      "pass": true
++    },
++    {
++      "id": "AUD-02",
++      "name": "Denied gamepad cannot leave a half-started controller and keyboard still moves",
++      "pass": true
++    },
++    {
++      "id": "AUD-03",
++      "name": "Corrupt persisted mappings load repaired controls without deleting campaign data",
++      "pass": true
++    },
++    {
++      "id": "AUD-04",
++      "name": "Corrupt done:null no longer throws after scene creation and credit is not duplicated",
++      "pass": true
++    },
++    {
++      "id": "AUD-04",
++      "name": "Storage write refusal keeps a valid single conclusion in memory and reports the limit",
++      "pass": true
++    },
++    {
++      "id": "AUD-04",
++      "name": "Directly damaged in-memory history is repaired before changing the conclusion window",
++      "pass": true
++    },
++    {
++      "id": "AUD-06",
++      "name": "Persisted page lifecycle retains one useful audio host and one paused render loop",
++      "pass": true
++    },
++    {
++      "id": "AUD-06",
++      "name": "Discarded page disposes audio permanently instead of leaking its context",
++      "pass": true
++    },
++    {
++      "id": "AUD-05",
++      "name": "Natural full-health CPU end advances victory to outro without advancing combat or replay",
++      "pass": true
++    },
++    {
++      "id": "AUD-05",
++      "name": "Final sequence pauses, steps by one tick, resumes and has a bounded duration",
++      "pass": true
++    },
++    {
++      "id": "AUD-05",
++      "name": "Replay seek/restart resets only presentation and a rejected import preserves both states",
++      "pass": true
++    },
++    {
++      "id": "AUD-05",
++      "name": "Focus loss freezes final presentation, and a partial recording never becomes a final sequence",
++      "pass": true
++    },
++    {
++      "id": "AUD-06",
++      "name": "Audio parking suspends rather than disposes, preserves volumes and can unlock again",
++      "pass": true
++    },
++    {
++      "id": "PRESERVATION",
++      "name": "All fighter definitions, art and stage assets remain byte-identical to R8",
++      "pass": true,
++      "detail": {
++        "files": 28,
++        "assets": 508
++      }
++    }
++  ]
++}
+diff --git a/docs/planning/BOW_PR11_CLOTURES_AUDIT_R9.xlsx b/docs/planning/BOW_PR11_CLOTURES_AUDIT_R9.xlsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..2c4b1eecd33646f7fca271e6e2f0ad885d30536f
+GIT binary patch
+literal 28503
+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
+H^t=B7#7ilp
+
+literal 0
+HcmV?d00001
+
+diff --git a/docs/planning/README_R9.md b/docs/planning/README_R9.md
+new file mode 100644
+index 0000000..d08d16a
+--- /dev/null
++++ b/docs/planning/README_R9.md
+@@ -0,0 +1,24 @@
++# R9 — Six correctifs techniques et recette restante
++
++Le classeur `BOW_PR11_CLOTURES_AUDIT_R9.xlsx` complète le P1 et la matrice R8 sans remplacer leurs inventaires. La matrice R8 est conservée à l’octet près. Il compte cinq onglets : synthèse, six correctifs, travaux ouverts, preuves R9 et sources.
++
++## Fermeture technique
++AUD-01 : clavier/focus des menus ; AUD-02 : refus Gamepad non bloquant ; AUD-03 : raccourcis corrompus normalisés ; AUD-04 : historique des conclusions réparé et crédit unique ; AUD-05 : victoire/outro expérimentale sur horloge séparée ; AUD-06 : audio suspendu et réactivable lorsqu’une page est conservée.
++
++Ces correctifs existent au commit 28841f7bd295b50fb2bc19738afc93ca74a25baa, descendant de la PR R8 ba4e3cc82f2c9af7c7324420a0cc4409c599fd1a. Le workflow 39165523754 a exécuté les 26 régressions R9 et dix scénarios Chromium HTTP, en plus des suites historiques. Le packaging final réexécute la validation ; ses résultats font foi pour la livraison finale.
++
++Le test audio a utilisé un vrai AudioContext et une navigation historique, mais pas une restauration BFCache réelle. Les événements persisted sont synthétiques. QA-BFCACHE et les essais sur appareils physiques restent ouverts. Certains verdicts de conclusion et les données corrompues sont explicitement préparés. Le duel CPU de contrôle de l’outro utilise le vrai moteur et termine un combat complet.
++
++## Préservation
++115 combattants principaux + 231 prototypes + 43 exercices = 389 identités. 508 ressources inchangées. Aucun nouveau dessin, clip final, répertoire canonique ou conclusion lore-compatible n’est ajouté. Les 3 830 lots globaux du P1 ne sont pas clôturés par cette passe. L’intro expérimentale reste sautée pour conserver le contrat du replay expérimental.
++
++## Reproductibilité du fichier Excel
++Le classeur a été créé et calculé avec artifact_tool. Son export comporte 20 composants XML, cinq feuilles et quatre formules dont les caches ont été vérifiés (6, 26, 10 et 8). `r9-workbook-xml.xz.b64` transporte ces composants exportés, sans les modifier. `scripts/materialize-r9-tracker.py` vérifie le SHA-256, les chemins et la taille, puis recompose un XLSX déterministe. Il ne télécharge rien et n’exécute pas de contenu du classeur.
++
++Sources techniques consultées le 19 octobre 2026 :
++- https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
++- https://developer.mozilla.org/en-US/docs/Web/API/Navigator/getGamepads
++- https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/suspend
++- https://web.dev/articles/bfcache
++
++PR #11 maintenue ouverte en brouillon : pas de fusion dans main, pas de promotion Vercel. Aucun nouvel upload Drive n’est revendiqué ; les restrictions de transfert antérieures ne sont pas contournées.
+diff --git a/docs/planning/r9-workbook-xml.xz.b64 b/docs/planning/r9-workbook-xml.xz.b64
+new file mode 100644
+index 0000000..b77a541
+--- /dev/null
++++ b/docs/planning/r9-workbook-xml.xz.b64
+@@ -0,0 +1 @@
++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
+\ No newline at end of file
+diff --git a/modules/versus.html b/modules/versus.html
+index c25bb88..c4a8bed 100644
+--- a/modules/versus.html
++++ b/modules/versus.html
+@@ -20,7 +20,7 @@ body.story55 .game-head,body.story55 .game-help,body.story55 #touch45{display:no
+ .result{background:transparent;align-items:end;padding-bottom:20px}.result-card{width:min(650px,94vw);padding:14px 22px;background:#081820e8;border-color:#6c9598}.result-card>small,.result-card>h2{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.result-card>p{font-size:12px;margin:0}.result-actions{margin-top:10px}.result-actions button{min-height:40px}
+ </style><style>.coach-controls59{flex-basis:100%;border-top:1px solid #678079;padding-top:12px;display:grid;gap:8px;max-width:560px}.coach-controls59>b{color:#d8c585;letter-spacing:.08em}.coach-controls59 p{margin:0;line-height:1.5}.coach-controls59 select{max-width:100%;font-size:12px}.coach-controls59 ol{padding-left:20px;line-height:1.7}.dojo-panel{max-height:min(68vh,490px);overflow:auto}.coach-controls59 button{min-height:38px}.coach-controls59 summary{cursor:pointer;padding:8px 0}#coachInputs59{font-family:monospace;overflow-wrap:anywhere}@media(max-width:650px){.coach-controls59{max-width:88vw}.coach-controls59 label{display:block}.coach-controls59 select{display:block;width:100%;margin-top:5px}}</style><link rel="stylesheet" href="../styles/re-theme.css"><link rel="stylesheet" href="../styles/bow-v073.css"></head><body class="bow-combat-v020"><a class="re-home-link" href="../index.html" aria-label="Retour au menu principal">← MENU</a><div id="arcadeWait47" class="arcade-wait47 hidden">ARCADE LINK // EN ATTENTE DU DOSSIER</div>
+ <section id="selectScreen" class="screen"><header class="topbar"><div class="brand"><small>BIOHAZARD COMBAT ARCHIVE // BUILD 0.7.3</small>B.O.W. PROTOCOL <span>RESIDENT EVIL</span></div><span class="combat-audit-badge"><b>LORE 115/115</b><small>1150 TECHNIQUES</small></span><div class="top-actions"><button id="mobileP1">P1</button><button id="mobileP2">P2</button><button id="mobileStage">ARÈNE</button><button id="techSelect45">TECHNIQUES</button><button id="finishSelect46">FINISHERS</button><button id="openGallery">SCÈNES</button><button id="backCommand">MENU</button></div></header><div class="select-body"><aside class="side-card"><div class="portrait"><canvas id="p1Portrait" width="480" height="520"></canvas><span class="slot-tag">PLAYER 1</span></div><div id="p1Info" class="fighter-info"></div><div class="assign"><button id="slotP1" class="active">SÉLECTIONNER P1</button></div></aside><main class="center"><div class="filters" id="filters"></div><div class="roster-wrap"><div id="roster" class="roster"></div><div class="pager"><button id="prevPage">◀</button><span id="pageLabel"></span><button id="nextPage">▶</button></div></div><div class="setup"><label>MODE<select id="mode"><option value="cpu">CONTRE IA</option><option value="local">VERSUS LOCAL</option><option value="training">ENTRAÎNEMENT</option></select></label><label>VICTOIRES<select id="rounds"><option value="1">1 MANCHE</option><option value="2" selected>2 MANCHES</option><option value="3">3 MANCHES</option></select></label><label>CHRONO<select id="timer"><option value="60">60</option><option value="99" selected>99</option><option value="0">∞</option></select></label><label>FINISHERS<select id="finishMode46"><option value="off">DÉSACTIVÉS</option><option value="stylized" selected>STYLISÉS</option><option value="cinematic">CINÉMATIQUES</option></select></label><button id="launch" class="launch">COMMENCER</button></div></main><aside class="side-card"><div class="portrait"><canvas id="p2Portrait" width="480" height="520"></canvas><span class="slot-tag">PLAYER 2 / CPU</span></div><div id="p2Info" class="fighter-info"></div><div class="stage-mini"><canvas id="stageMini" width="1280" height="720"></canvas><b id="stageName"></b></div><div class="assign"><button id="slotP2">SÉLECTIONNER P2</button><button id="nextStage">SCÈNE SUIVANTE</button></div></aside></div></section>
+-<section id="fightScreen" class="screen hidden"><div class="game-head"><button id="leaveFight">SÉLECTION</button><span id="matchLabel">VERSUS</span><div style="display:flex;gap:5px"><button id="dojoToggle" class="hidden">DOJO</button><button id="techFight45">TECHNIQUES · F1</button><button id="finishFight46">FINISHERS · F2</button><button id="pauseBtn">PAUSE</button></div></div><div id="dojoPanel" class="dojo-panel hidden"><label>MANNEQUIN <select id="dummy"><option value="idle">IMMOBILE</option><option value="guard">GARDE</option><option value="after">GARDE APRÈS IMPACT</option><option value="cpu">CPU</option></select></label><label><input id="boxes" type="checkbox"> COLLISIONS</label><label><input id="autoheal" type="checkbox" checked> RÉCUPÉRATION</label><label><input id="freeResource45" type="checkbox"> RESSOURCE LIBRE</label><button id="resetDojo">RÉINITIALISER · N</button><section class="coach-controls59" aria-labelledby="coachTitle59"><b id="coachTitle59">COACH · EXERCICES DU PERSONNAGE</b><label for="coachExercise59">OBJECTIF <select id="coachExercise59"></select></label><button id="coachSetup59">APPLIQUER LE MANNEQUIN CONSEILLÉ</button><p id="coachStatus59" role="status" aria-live="polite"></p><p id="coachMeasure59"></p><details><summary>Les six exercices et les entrées</summary><ol id="coachGoals59"></ol><p id="coachInputs59"></p></details></section></div><div id="pause43" class="paused43 hidden"><div><h2>PAUSE</h2><p>Le combat et son chronomètre sont suspendus.</p><button id="resume43">REPRENDRE</button></div></div><div class="canvas-wrap"><canvas id="game" tabindex="0" aria-label="Terrain de combat et mesures du dojo" width="1280" height="720"></canvas></div><div class="game-help"><b>P1</b> J / K · ↓J BAS · I / ↓I / AVANT I / ARRIÈRE I · U PRISE · O SUPER · L RESSOURCE · ESPACE GARDE <b>P2</b> F / G · T + DIRECTION · R / Y / H · Q GARDE<br><b>MANETTE STANDARD</b> A/✕ LÉGER · B/○ LOURD · X/□ TECHNIQUE · Y/△ PRISE · LB/L1 GARDE · RB/R1 DASH · LT/L2 RESSOURCE · RT/R2 SUPER / FINISHER</div><div id="touch45" aria-label="Commandes tactiles P1"><button data-code="ArrowLeft" aria-label="←">←</button><button data-code="ArrowRight" aria-label="→">→</button><button data-code="ArrowUp" aria-label="↑">↑</button><button data-code="ArrowDown" aria-label="↓">↓</button><button data-code="Space" aria-label="GARDE">GARDE</button><button data-code="ShiftRight" aria-label="DASH">DASH</button><button data-code="KeyJ" aria-label="J">J</button><button data-code="KeyK" aria-label="K">K</button><button data-code="KeyI" aria-label="I">I</button><button data-code="KeyU" aria-label="U">U</button><button data-code="KeyO" aria-label="O">O</button><button data-code="KeyL" aria-label="L">L</button></div><div id="finishPrompt46" class="finisher-prompt46 hidden"><div class="finish-card46"><small>FINISHING WINDOW</small><h2>CONCLUS LE DUEL.</h2><p id="finishPromptText46"></p><div id="finishOptions46" class="finish-options46"></div><div class="finish-meter46"><i id="finishMeter46"></i></div><button id="skipFinish46" class="skip46">VICTOIRE STANDARD</button></div></div><div id="finisherCaption46" class="finisher-caption46 hidden"><small id="finisherPhase46"></small><b id="finisherName46"></b><span id="finisherDesc46"></span></div><div id="result" class="result hidden"><div class="result-card"><small>RÉSULTAT DU DUEL</small><h2 id="resultTitle">VICTOIRE</h2><p id="resultText"></p><div class="result-actions"><button id="rematch">REVANCHE</button><button id="resultSelect" class="primary">SÉLECTION</button></div></div></div></section>
++<section id="fightScreen" class="screen hidden"><div class="game-head"><button id="leaveFight">SÉLECTION</button><span id="matchLabel">VERSUS</span><div style="display:flex;gap:5px"><button id="dojoToggle" class="hidden">DOJO</button><button id="techFight45">TECHNIQUES · F1</button><button id="finishFight46">FINISHERS · F2</button><button id="pauseBtn">PAUSE</button></div></div><div id="dojoPanel" class="dojo-panel hidden"><label>MANNEQUIN <select id="dummy"><option value="idle">IMMOBILE</option><option value="guard">GARDE</option><option value="after">GARDE APRÈS IMPACT</option><option value="cpu">CPU</option></select></label><label><input id="boxes" type="checkbox"> COLLISIONS</label><label><input id="autoheal" type="checkbox" checked> RÉCUPÉRATION</label><label><input id="freeResource45" type="checkbox"> RESSOURCE LIBRE</label><button id="resetDojo">RÉINITIALISER · N</button><section class="coach-controls59" aria-labelledby="coachTitle59"><b id="coachTitle59">COACH · EXERCICES DU PERSONNAGE</b><label for="coachExercise59">OBJECTIF <select id="coachExercise59"></select></label><button id="coachSetup59">APPLIQUER LE MANNEQUIN CONSEILLÉ</button><p id="coachStatus59" role="status" aria-live="polite"></p><p id="coachMeasure59"></p><details><summary>Les six exercices et les entrées</summary><ol id="coachGoals59"></ol><p id="coachInputs59"></p></details></section></div><div id="pause43" class="paused43 hidden" role="dialog" aria-modal="true" aria-label="Pause du combat"><div><h2>PAUSE</h2><p>Le combat et son chronomètre sont suspendus.</p><button id="resume43">REPRENDRE</button></div></div><div class="canvas-wrap"><canvas id="game" tabindex="0" aria-label="Terrain de combat et mesures du dojo" width="1280" height="720"></canvas></div><p id="platformStatusR9" role="status" aria-live="polite" style="position:fixed;bottom:108px;left:12px;right:12px;z-index:9;margin:0;background:#182023;color:#e4c78e;font:12px sans-serif;pointer-events:none"></p><div class="game-help"><b>P1</b> J / K · ↓J BAS · I / ↓I / AVANT I / ARRIÈRE I · U PRISE · O SUPER · L RESSOURCE · ESPACE GARDE <b>P2</b> F / G · T + DIRECTION · R / Y / H · Q GARDE<br><b>MANETTE STANDARD</b> A/✕ LÉGER · B/○ LOURD · X/□ TECHNIQUE · Y/△ PRISE · LB/L1 GARDE · RB/R1 DASH · LT/L2 RESSOURCE · RT/R2 SUPER / FINISHER</div><div id="touch45" aria-label="Commandes tactiles P1"><button data-code="ArrowLeft" aria-label="←">←</button><button data-code="ArrowRight" aria-label="→">→</button><button data-code="ArrowUp" aria-label="↑">↑</button><button data-code="ArrowDown" aria-label="↓">↓</button><button data-code="Space" aria-label="GARDE">GARDE</button><button data-code="ShiftRight" aria-label="DASH">DASH</button><button data-code="KeyJ" aria-label="J">J</button><button data-code="KeyK" aria-label="K">K</button><button data-code="KeyI" aria-label="I">I</button><button data-code="KeyU" aria-label="U">U</button><button data-code="KeyO" aria-label="O">O</button><button data-code="KeyL" aria-label="L">L</button></div><div id="finishPrompt46" class="finisher-prompt46 hidden"><div class="finish-card46"><small>FINISHING WINDOW</small><h2>CONCLUS LE DUEL.</h2><p id="finishPromptText46"></p><div id="finishOptions46" class="finish-options46"></div><div class="finish-meter46"><i id="finishMeter46"></i></div><button id="skipFinish46" class="skip46">VICTOIRE STANDARD</button></div></div><div id="finisherCaption46" class="finisher-caption46 hidden"><small id="finisherPhase46"></small><b id="finisherName46"></b><span id="finisherDesc46"></span></div><div id="result" class="result hidden"><div class="result-card"><small>RÉSULTAT DU DUEL</small><h2 id="resultTitle">VICTOIRE</h2><p id="resultText"></p><div class="result-actions"><button id="rematch">REVANCHE</button><button id="resultSelect" class="primary">SÉLECTION</button></div></div></div></section>
+ <section id="galleryScreen" class="screen hidden"><header class="topbar"><div class="brand"><small>ENVIRONNEMENTS DE CONFINEMENT</small>GALERIE DES ARÈNES <span>ARÈNES</span></div><button id="closeGallery" class="back">RETOUR</button></header><div class="gallery-body"><div id="stageList" class="stage-list"></div><div class="stage-preview"><canvas id="stagePreview" width="1280" height="720"></canvas><div class="stage-title"><b id="galleryName"></b><small id="galleryMeta"></small></div></div></div></section>
+ <section id="tech45" class="hidden tech45" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Répertoire du combattant"><header><div><small>DOSSIER DE COMBAT / INCARNATION AUDITÉE</small><h2 id="techName45"></h2><p id="techEp45"></p></div><div class="tech-actions45"><button id="techP145">P1</button><button id="techP245">P2</button><button id="techClose45">FERMER</button></div></header><div class="tech-layout45"><aside class="tech-bio45"><canvas id="techPortrait45" width="480" height="520"></canvas><span id="techBadge45"></span><p id="techBasis45"></p><h3 id="passiveName45"></h3><p id="passiveDesc45"></p><h3 id="techResource45"></h3><p id="resourceDesc45"></p></aside><nav id="techMoves45" aria-label="Techniques"></nav><main class="tech-detail45"><small id="moveInput45"></small><h2 id="moveName45"></h2><div class="tech-numbers45"><div><b id="moveTiming45"></b><small>DÉMARRAGE / ACTIVES / RÉCUPÉRATION</small></div><div><b id="moveDamage45"></b><small>DÉGÂTS DE BASE AVANT MODIFICATEURS</small></div></div><p id="moveCost45" class="cost45"></p><p id="moveMechanism45"></p><div class="move-lore45"><span id="moveEvidence45"></span><p id="moveLore45"></p></div><h3>COMMENT Y RÉPONDRE</h3><p id="moveCounter45"></p><h3>ENCHAÎNEMENTS</h3><p id="moveRoute45"></p><div class="practice45"><button id="practice45">EXÉCUTER AU DOJO</button><button id="confirm45">CONFIRMER UN IMPACT</button><button id="link45">TRAVAILLER J → K</button></div><details><summary>TRACABILITÉ LORE, SOURCES ET FRONTIÈRE DE SIMULATION</summary><p id="moveScope45"></p><div id="sourceList45"></div><p id="techLimit45"></p></details></main></div></section><section id="finishers46" class="hidden finishers46" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Finishers du combattant"><header><div><small>4 CONCLUSIONS PAR COMBATTANT</small><h2 id="finishFighter46"></h2></div><div class="finish-actions46"><button id="finishP146">P1</button><button id="finishP246">P2</button><button id="finishArchive46">ARCHIVE COMPLÈTE</button><button id="finishClose46">FERMER</button></div></header><div class="finish-layout46"><aside class="finish-bio46"><canvas id="finishPortrait46" width="480" height="520"></canvas><p id="finishBasis46"></p><p id="finishTone46"></p><div class="finish-mode-note46">Ces séquences sont des victoires stylisées inspirées des techniques du roster. Elles ne sont pas présentées comme des événements canoniques et n’utilisent pas de gore réaliste.</div></aside><main id="finishList46" class="finish-list46"></main></div></section>
+ 
+@@ -39,7 +39,7 @@ body.story55 .game-head,body.story55 .game-help,body.story55 #touch45{display:no
+ <script src="../src/combat-audio-v060.js"></script>
+ <script src="../src/combat-flow-v060.js"></script>
+ <script src="../src/defeat-presentation-v060.js"></script>
+-<script src="../src/combat-host-v060.js"></script>
++<script src="../src/platform-safety-r9.js"></script><script src="../src/combat-host-v060.js"></script>
+ <script src="../src/combat-camera-v060.js"></script>
+ <script src="../src/dojo-coach-v060.js"></script>
+ <script src="../src/runtime-contract.js"></script><script src="../src/unified-engine-v060.js"></script>
+diff --git a/package.json b/package.json
+index 6925d5f..9b39c86 100644
+--- a/package.json
++++ b/package.json
+@@ -8,7 +8,7 @@
+     "dev": "node scripts/dev.mjs",
+     "start": "node scripts/dev.mjs",
+     "build": "node scripts/build.mjs",
+-    "verify": "node scripts/contract.mjs && node scripts/context-contract.mjs && node tests/verify-lore.mjs && node tests/verify-engine.mjs && node tests/verify-pages.mjs && node tests/verify-ui.mjs && node tests/verify-v060.mjs && node tests/verify-v061.mjs && node tests/verify-v070.mjs && node tests/verify-v071.mjs && node tests/verify-v072.mjs && node scripts/audit-delivery-v072.mjs && node tests/verify-v073.mjs && node scripts/compile-directions.mjs && node tests/verify-directions.mjs && node tests/verify-directional-animation.mjs && node tests/verify-directional-r3.mjs && node tests/verify-directional-r4.mjs && node tests/verify-renderer-recovery-r5.mjs && node tests/verify-combat-stage-r6.mjs && node scripts/catalog-replay-contract.mjs && node tests/verify-catalog-replay-r7.mjs && node tests/verify-match-sequences-r8.mjs && node tests/verify-sequences-r8-addendum.mjs && node tests/verify-planning-integration-r8.mjs",
++    "verify": "node scripts/contract.mjs && node scripts/context-contract.mjs && node tests/verify-lore.mjs && node tests/verify-engine.mjs && node tests/verify-pages.mjs && node tests/verify-ui.mjs && node tests/verify-v060.mjs && node tests/verify-v061.mjs && node tests/verify-v070.mjs && node tests/verify-v071.mjs && node tests/verify-v072.mjs && node scripts/audit-delivery-v072.mjs && node tests/verify-v073.mjs && node scripts/compile-directions.mjs && node tests/verify-directions.mjs && node tests/verify-directional-animation.mjs && node tests/verify-directional-r3.mjs && node tests/verify-directional-r4.mjs && node tests/verify-renderer-recovery-r5.mjs && node tests/verify-combat-stage-r6.mjs && node scripts/catalog-replay-contract.mjs && node tests/verify-catalog-replay-r7.mjs && node tests/verify-match-sequences-r8.mjs && node tests/verify-sequences-r8-addendum.mjs && node tests/verify-planning-integration-r8.mjs && node tests/verify-audit-r9.mjs",
+     "verify:lore": "node tests/verify-lore.mjs",
+     "verify:ui": "node tests/verify-ui.mjs",
+     "compile:content": "python3 scripts/compile-content.py && node scripts/contract.mjs --write",
+diff --git a/scripts/contract.mjs b/scripts/contract.mjs
+index 5cb2b07..a6c718a 100644
+--- a/scripts/contract.mjs
++++ b/scripts/contract.mjs
+@@ -3,7 +3,7 @@ import fs from 'node:fs';import path from 'node:path';import crypto from 'node:c
+ const R=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),read=p=>fs.readFileSync(path.join(R,p),'utf8');
+ export function calculateContract(){
+  const env={window:{}};vm.createContext(env);vm.runInContext(read('src/re-data.js'),env);const d=env.window.RE_DATA;
+- const files=['src/match-sequences-r8.js','src/spatial-weakpoints-v072.js','src/combat-foundation-v060.js','src/unified-engine-v060.js','src/operations.js','src/operation-vault-v061.js'];
++ const files=['src/platform-safety-r9.js','src/match-sequences-r8.js','src/spatial-weakpoints-v072.js','src/combat-foundation-v060.js','src/unified-engine-v060.js','src/operations.js','src/operation-vault-v061.js'];
+  const hash=crypto.createHash('sha256');for(const file of files)hash.update(file+'\0'+read(file)+'\0');
+  hash.update(JSON.stringify({fighters:d.fighters.map(f=>({uid:f.uid,power:f.power,speed:f.speed,reach:f.reach,visual:f.visual,combat:f.combat})),stages:d.stages.map(s=>s.id),protocols:d.protocols}));
+  return{schema:'re.bow.runtime-contract/1',version:JSON.parse(read('package.json')).version,digest:hash.digest('hex')};
+diff --git a/scripts/materialize-r9-tracker.py b/scripts/materialize-r9-tracker.py
+new file mode 100644
+index 0000000..42f448b
+--- /dev/null
++++ b/scripts/materialize-r9-tracker.py
+@@ -0,0 +1,29 @@
++#!/usr/bin/env python3
++"""Repackage unmodified artifact_tool XML exports into a deterministic XLSX."""
++from pathlib import Path
++import base64,hashlib,json,lzma,zipfile,io
++from xml.etree import ElementTree as ET
++R=Path(__file__).resolve().parents[1]
++b=base64.b64decode((R/'docs/planning/r9-workbook-xml.xz.b64').read_text().strip(),validate=True)
++assert hashlib.sha256(b).hexdigest()=='4cf28f5db8a9e84b40c397c1f951044cf4f7887d71dba4f1b675d3141f4b92b8','Workbook transport checksum mismatch'
++d=lzma.LZMADecompressor(memlimit=128*1024*1024);raw=d.decompress(b,max_length=8*1024*1024)
++assert d.eof and not d.unused_data,'Workbook transport exceeded bounds'
++parts=json.loads(raw);assert len(parts)==20
++for name,text in parts.items():
++ p=Path(name);assert not p.is_absolute() and '..' not in p.parts and isinstance(text,str)
++ ET.fromstring(text)
++ns={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
++book=ET.fromstring(parts['xl/workbook.xml']);assert len(book.findall('s:sheets/s:sheet',ns))==5
++sheet=ET.fromstring(parts['xl/worksheets/sheet1.xml'])
++caches={c.get('r'):c.find('s:v',ns).text for c in sheet.findall('.//s:c',ns) if c.find('s:f',ns) is not None}
++assert caches=={'A6':'6','D6':'26','G6':'10','D25':'8'}
++out=io.BytesIO()
++with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as archive:
++ for name,text in parts.items():
++  info=zipfile.ZipInfo(name,(2026,10,19,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o600<<16
++  archive.writestr(info,text.encode('utf-8'),compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
++body=out.getvalue();dest=R/'docs/planning/BOW_PR11_CLOTURES_AUDIT_R9.xlsx'
++if dest.exists():assert dest.read_bytes()==body,'Refusing to replace a divergent workbook'
++else:dest.write_bytes(body)
++with zipfile.ZipFile(dest) as archive:assert archive.testzip() is None
++print(json.dumps({'sheets':5,'xmlParts':20,'formulaCaches':caches,'sha256':hashlib.sha256(body).hexdigest()}))
+diff --git a/scripts/package-audit-r9-final.py b/scripts/package-audit-r9-final.py
+new file mode 100644
+index 0000000..bd00e44
+--- /dev/null
++++ b/scripts/package-audit-r9-final.py
+@@ -0,0 +1,55 @@
++#!/usr/bin/env python3
++"""Package tracked cumulative source after QA; verify every reconstructed byte."""
++from pathlib import Path
++import subprocess,zipfile,hashlib,json
++R=Path(__file__).resolve().parents[1];O=R/'r9-delivery';O.mkdir(exist_ok=True)
++BASE='ba4e3cc82f2c9af7c7324420a0cc4409c599fd1a';commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip()
++result_files=['tests/engine-results.json','tests/pages-results.json','tests/ui-results.json']+[f'tests/v{v}-results.json' for v in ['060','061','070','071','072','073']]+['docs/'+n for n in ['DIRECTIONAL_TESTS.json','DIRECTIONAL_ANIMATION_TESTS.json','DIRECTIONAL_R3_TESTS.json','DIRECTIONAL_R4_TESTS.json','RENDERER_RECOVERY_R5_TESTS.json','COMBAT_STAGE_R6_TESTS.json','CATALOG_REPLAY_R7_TESTS.json','SEQUENCES_R8_TESTS.json','SEQUENCES_R8_ADDITIONAL_TESTS.json','PLANNING_INTEGRATION_R8_TESTS.json','AUDIT_R9_TESTS.json']]
++results=[]
++for name in result_files:
++ d=json.loads((R/name).read_text());fail=d.get('failed',d.get('failures',0));passed=d.get('passed',0) if name!='tests/ui-results.json' else d['checks']-fail
++ assert isinstance(passed,int) and passed>0 and fail==0,name
++ results.append({'path':name,'passed':passed,'failed':fail})
++assert sum(r['passed'] for r in results)==350
++browsers={}
++for folder,file in [('qa-audit-r9','BROWSER_AUDIT_R9_RESULTS.json'),('qa-sequences-r8','BROWSER_R8_RESULTS.json')]:
++ d=json.loads((R/folder/file).read_text());assert d['failed']==0;browsers[folder]={'passed':d['passed'],'failed':0}
++assert browsers['qa-audit-r9']['passed']==10
++source=O/'BOW_PR11_R9_SOURCE_COMPLETE.zip';subprocess.run(['git','archive','--format=zip','--prefix=bow-audit-r9/','-o',str(source),'HEAD'],cwd=R,check=True)
++partnames=['01_CODE_ET_EXCEL_R9.zip','02_ASSETS_A_R9.zip','03_ASSETS_B_R9.zip'];parts={n:zipfile.ZipFile(O/n,'w',zipfile.ZIP_DEFLATED,compresslevel=6) for n in partnames};sizes={n:0 for n in partnames[1:]};manifest={}
++try:
++ with zipfile.ZipFile(source) as z:
++  assert z.testzip() is None
++  for e in sorted((x for x in z.infolist() if not x.is_dir()),key=lambda x:x.compress_size,reverse=True):
++   rel=str(Path(e.filename).relative_to('bow-audit-r9'));data=z.read(e);manifest[rel]=hashlib.sha256(data).hexdigest();part=min(sizes,key=sizes.get) if rel.startswith('assets/') else partnames[0]
++   if part in sizes:sizes[part]+=e.compress_size
++   parts[part].writestr(e.filename,data)
++finally:
++ for z in parts.values():z.close()
++recovered={}
++for name in partnames:
++ assert (O/name).stat().st_size<90*1024*1024
++ with zipfile.ZipFile(O/name) as z:
++  assert z.testzip() is None
++  for e in z.namelist():
++   rel=str(Path(e).relative_to('bow-audit-r9'));assert rel not in recovered;recovered[rel]=hashlib.sha256(z.read(e)).hexdigest()
++assert recovered==manifest
++assert any(n.startswith('.github/workflows/') for n in manifest)
++assert 'docs/planning/BOW_PR11_CLOTURES_AUDIT_R9.xlsx' in manifest
++summary={'sourceCommit':commit,'baseCommit':BASE,'sourceFiles':len(manifest),'gameplayVersion':'0.7.3','revision':'R9','closedTechnicalDefects':['AUD-01','AUD-02','AUD-03','AUD-04','AUD-05','AUD-06'],'globalArtLotsClosed':0,'actualBFCacheObserved':False,'totalExecutableChecks':350,'results':results,'browserRuns':browsers,'files':manifest}
++report=O/'00_RAPPORT_PATCHES_R9.zip'
++with zipfile.ZipFile(report,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
++ z.writestr('MANIFESTE_R9.json',json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
++ z.writestr('BOW_PR11_R8_TO_R9.patch',subprocess.check_output(['git','diff','--binary',BASE,'HEAD'],cwd=R))
++ z.writestr('verifier_reconstruction.py',"from pathlib import Path\nimport hashlib,json,sys\nr=Path(__file__).resolve().parent;m=json.loads((r/'MANIFESTE_R9.json').read_text());s=r/'bow-audit-r9';bad=[p for p,h in m['files'].items() if not (s/p).is_file() or hashlib.sha256((s/p).read_bytes()).hexdigest()!=h];print('Commit:',m['sourceCommit'],'Files:',len(m['files']),'Errors:',bad);sys.exit(bool(bad))\n")
++ z.writestr('LISEZ_MOI_R9.txt',f'''B.O.W. PROTOCOL — PR11 / R9\nCommit source: {commit}\nExtraire les quatre ZIP dans un meme dossier. Le jeu est sous bow-audit-r9/.\nVerifier: python verifier_reconstruction.py\nLancer dans bow-audit-r9/: npm start\nOuvrir http://localhost:5173/\nExcel: docs/planning/BOW_PR11_CLOTURES_AUDIT_R9.xlsx\nSix correctifs techniques : clavier, Gamepad, raccourcis, conclusions, outro et audio.\nPas de nouveau dessin final ni de repertoire canonique. Retour BFCache reel non certifie.\nLa PR reste ouverte, sans fusion main ni promotion Vercel. Aucun upload Drive revendique.\n''')
++ for name in result_files+['docs/AUDIT_R8_BEFORE_R9.json','docs/AUDIT_R9_SCOPE.md','docs/AUDIT_R9_PRESERVATION.json','docs/planning/README_R9.md','r9-final-verify.log']:
++  z.write(R/name,'preuves/'+name)
++ for folder in browsers:
++  for file in sorted((R/folder).glob('*')):
++   if file.is_file():z.write(file,'preuves/'+folder+'/'+file.name)
++for name in ['00_RAPPORT_PATCHES_R9.zip',*partnames]:
++ with zipfile.ZipFile(O/name) as z:assert z.testzip() is None
++hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [source,report,*[O/n for n in partnames]]}
++(O/'SHA256_R9.json').write_text(json.dumps({'sourceCommit':commit,'hashes':hashes},indent=2)+'\n')
++print(json.dumps({'sourceCommit':commit,'sourceFiles':len(manifest),'totalExecutableChecks':350,'browsers':browsers,'hashes':hashes},indent=2))
+diff --git a/src/catalog-duel-v070.js b/src/catalog-duel-v070.js
+index a93409e..ea817b4 100644
+--- a/src/catalog-duel-v070.js
++++ b/src/catalog-duel-v070.js
+@@ -4,6 +4,7 @@
+ const D=root.RE_DATA,C=root.CQCCombat060,E=root.RE_CATALOG_EXPANSION,R=root.RE_CATALOG_REPLAY;
+ const $=id=>document.getElementById(id),canvas=$('trialCanvas'),ctx=canvas.getContext('2d'),controls=root.RE_TRIAL_INPUT.create();
+ let s=null,live=null,replay=null,paused=true,last=0,acc=0,pending=null,raf=null,stage=D.stages[0],dirty=true,ioTicket=0;
++const FINAL_TICKS_R9=600;let finalStateR9=null,finalTickR9=0,finalPausedR9=true;
+ const names={light:'LÉGER',heavy:'LOURD',low:'BAS',throw:'PRISE',special:'TECHNIQUE NEUTRE',specialDown:'TECHNIQUE BASSE',specialForward:'TECHNIQUE AVANT',specialBack:'TECHNIQUE ARRIÈRE',super:'SUPER',utility:'UTILITAIRE'};
+ for(const id of ['trialSubject','trialTarget'])for(const f of D.fighters){const o=document.createElement('option');o.value=f.uid;o.textContent=(f.experimental?'ESSAI · ':'BASE · ')+f.name+' / '+f.ep;$(id).append(o);}
+ for(const st of D.stages){const o=document.createElement('option');o.value=st.id;o.textContent=st.name;$('trialStage').append(o);}
+@@ -19,12 +20,24 @@ function rebuildMoves(){
+  const f=s.a.f;$('trialMoves').replaceChildren();
+  for(const slot of C.SLOTS){const b=document.createElement('button');b.type='button';b.setAttribute('data-slot',slot);b.textContent=names[slot]+' · '+f.combat.moves[slot].name;b.addEventListener('click',()=>{if(!paused&&!s.finished&&!replay){pending=slot;focusArena();}});$('trialMoves').append(b);}
+ }
++function clearPresentationR9(){finalStateR9=null;finalTickR9=0;finalPausedR9=true;}
++function syncPresentationR9(autoplay=false){
++ if(!s.finished){clearPresentationR9();return;}
++ if(finalStateR9!==s){finalStateR9=s;finalTickR9=0;finalPausedR9=!autoplay;}
++}
++function presentationActiveR9(){return s?.finished===true&&finalStateR9===s;}
++function advancePresentationR9(ms){
++ if(!presentationActiveR9()||finalPausedR9||document.hidden)return finalTickR9;
++ finalTickR9=Math.min(FINAL_TICKS_R9,finalTickR9+(Number.isFinite(ms)?Math.max(0,Math.min(100,ms))*60/1000:0));
++ if(finalTickR9>=FINAL_TICKS_R9)finalPausedR9=true;dirty=true;return finalTickR9;
++}
+ function reset(run=false){
+- ioTicket++;clear();replay=null;live=R.create(configuration());s=live.getState();stage=D.stages.find(st=>st.id===$('trialStage').value)||D.stages[0];paused=!run;dirty=true;
++ ioTicket++;clear();clearPresentationR9();replay=null;live=R.create(configuration());s=live.getState();stage=D.stages.find(st=>st.id===$('trialStage').value)||D.stages[0];paused=!run;dirty=true;
+  $('trialScope').textContent=(s.a.f.assetNote||'Pose de référence')+' '+(s.a.f.fidelity?.balanceBoundary||'');
+  $('trialResult').textContent=run?'Duel démarré.':'Prêt. Démarrez le duel.';status('ENREGISTREMENT EN MÉMOIRE · aucun résultat de campagne.');rebuildMoves();draw();if(run)focusArena();
+ }
+ function tick(count=1,pad){
++ const autoplayR9=!paused;
+  if(!Number.isInteger(count)||count<0||count>R.MAX_FRAMES)throw Error('Avance invalide.');
+  pad??=controls.samplePad();
+  for(let n=0;n<count;n++){
+@@ -33,35 +46,36 @@ function tick(count=1,pad){
+  }
+  if(replay&&replay.ended()){paused=true;clear();$('trialResult').textContent=s.finished?'REPLAY TERMINÉ · résultat reconstruit, aucune progression.':'FIN DE L’EXTRAIT · duel incomplet, aucune victoire attribuée.';}
+  else if(s.finished){paused=true;clear();$('trialResult').textContent='ESSAI TERMINÉ · '+(s.winner===0?s.a.f.name:s.winner===1?s.b.f.name:'ÉGALITÉ')+' · résultat non enregistré';}
+- dirty=true;return s;
++ syncPresentationR9(autoplayR9);dirty=true;return s;
+ }
+ function unavailable(slot){if(replay)return'Lecture seule du replay.';if(paused)return'Démarrez ou reprenez le duel.';if(s.finished||s.phase!=='fight')return'Duel hors phase de combat.';const why=C.unavailableReason(s,s.a,slot);return why==='busy'?'Action ou récupération en cours.':why;}
+ function draw(){
+- if(!s)return;dirty=false;ctx.clearRect(0,0,1280,720);root.RE_RENDERER.drawStage(ctx,stage,s.frame/60,0,false);
+- for(const p of [s.a,s.b])root.RE_RENDERER.drawFighter(ctx,p.f,p.x,p.y,p.face,1,{actor:p,time:s.frame/60,attack:!!p.attack,move:p.attack?.def,moveProgress:p.attack?p.attack.t/(p.attack.def.startup+p.attack.def.active+p.attack.def.recovery):0,guard:p.block,crouch:p.crouch,hit:p.hit>0,jump:!p.onGround,...root.RE_MATCH_SEQUENCES.pose(s,p.slot,{finalTick:0,reducedMotion:!!root.matchMedia?.('(prefers-reduced-motion: reduce)').matches})});
++ if(!s)return;dirty=false;ctx.clearRect(0,0,1280,720);root.RE_RENDERER.drawStage(ctx,stage,(s.frame+finalTickR9)/60,0,false);
++ for(const p of [s.a,s.b])root.RE_RENDERER.drawFighter(ctx,p.f,p.x,p.y,p.face,1,{actor:p,time:s.frame/60,attack:!!p.attack,move:p.attack?.def,moveProgress:p.attack?p.attack.t/(p.attack.def.startup+p.attack.def.active+p.attack.def.recovery):0,guard:p.block,crouch:p.crouch,hit:p.hit>0,jump:!p.onGround,...root.RE_MATCH_SEQUENCES.pose(s,p.slot,{finalTick:finalTickR9,reducedMotion:!!root.matchMedia?.('(prefers-reduced-motion: reduce)').matches})});
+  root.RE_COMBAT_CUES?.draw(ctx,s,{reducedMotion:!!root.matchMedia?.('(prefers-reduced-motion: reduce)').matches});
+  $('trialHealthA').textContent=s.a.f.name+' · '+s.a.life+' PV · '+Math.round(s.a.r)+' R';$('trialHealthB').textContent=s.b.f.name+' · '+s.b.life+' PV · '+Math.round(s.b.r)+' R';
+- $('trialClock').textContent='F'+s.frame+(replay?' · REPLAY':'')+(paused?' · PAUSE':' · EN COURS');$('trialPause').textContent=paused?'REPRENDRE':'PAUSE';
+- const ended=replay?replay.ended():s.finished;$('trialPause').disabled=ended;$('trialStep').disabled=ended;
++ $('trialClock').textContent='F'+s.frame+(replay?' · REPLAY':'')+(paused?' · PAUSE':' · EN COURS');$('trialPause').textContent=presentationActiveR9()?(finalPausedR9?'REPRENDRE LA SÉQUENCE':'PAUSE SÉQUENCE'):paused?'REPRENDRE':'PAUSE';
++ const ended=replay?replay.ended():s.finished,sequenceDone=presentationActiveR9()?finalTickR9>=FINAL_TICKS_R9:ended;$('trialPause').disabled=sequenceDone;$('trialStep').disabled=sequenceDone;
+  $('trialReplayExit').hidden=!replay;$('trialReplayRestart').hidden=!replay;$('trialReplaySeek').disabled=!replay;$('trialReplaySeek').max=String(replay?replay.length():0);
+  if(document.activeElement!==$('trialReplaySeek'))$('trialReplaySeek').value=String(replay?replay.frame():0);
+  $('trialReplayLength').textContent=replay?replay.frame()+' / '+replay.length()+' FRAMES':live.frames()+' FRAMES ENREGISTRÉES';$('trialReplayExport').disabled=!replay&&!live.canExport();
+  for(const b of document.querySelectorAll('[data-slot]')){const why=unavailable(b.dataset.slot);b.disabled=!!why;b.title=why||'Déclencher la commande réelle.';}
+  for(const b of document.querySelectorAll('[data-hold]'))b.disabled=paused||!!replay||s.finished;
+- $('trialCommandState').textContent=replay?'LECTURE SEULE · commandes humaines désactivées.':s.a.feedbackT>0?s.a.feedback:s.a.attack?names[s.a.attack.name]+' · F'+s.a.attack.t+' · ressource '+Math.round(s.a.r):paused?'Clavier actif dans la zone de combat après Démarrer/Reprendre.':'PRÊT · coûts et délais réels du moveset.';
++ $('trialCommandState').textContent=presentationActiveR9()?('SÉQUENCE '+root.RE_MATCH_SEQUENCES.describe(s,s.winner===-1?0:s.winner,{finalTick:finalTickR9}).label+' · F'+Math.floor(finalTickR9)+' · combat figé, aucun nouveau dessin'):replay?'LECTURE SEULE · commandes humaines désactivées.':s.a.feedbackT>0?s.a.feedback:s.a.attack?names[s.a.attack.name]+' · F'+s.a.attack.t+' · ressource '+Math.round(s.a.r):paused?'Clavier actif dans la zone de combat après Démarrer/Reprendre.':'PRÊT · coûts et délais réels du moveset.';
+ }
+-function pause(){paused=true;clear();dirty=true;}
+-function togglePause(){if(replay?replay.ended():s.finished)return;paused=!paused;clear();dirty=true;if(!paused)focusArena();}
++function pause(){paused=true;finalPausedR9=true;clear();dirty=true;}
++function togglePause(){if(presentationActiveR9()){if(finalTickR9>=FINAL_TICKS_R9)return;finalPausedR9=!finalPausedR9;clear();dirty=true;focusArena();return;}if(replay?replay.ended():s.finished)return;paused=!paused;clear();dirty=true;if(!paused)focusArena();}
+ function exportReplay(){return R.validate(replay?replay.exportValue():live.exportValue());}
+ function installReplay(value){
+  // Verification completes before touching the current match or selectors.
+- const player=R.createPlayer(value),cfg=player.getSetup();ioTicket++;clear();replay=player;paused=true;s=player.getState();
++ const player=R.createPlayer(value),cfg=player.getSetup();ioTicket++;clear();clearPresentationR9();replay=player;paused=true;s=player.getState();
+  $('trialSubject').value=cfg.uid;$('trialTarget').value=cfg.target;$('trialStage').value=cfg.stage;$('trialMode').value=cfg.mode;
+  stage=D.stages.find(st=>st.id===cfg.stage);$('trialScope').textContent=(s.a.f.assetNote||'Pose de référence')+' '+(s.a.f.fidelity?.balanceBoundary||'');
+  $('trialResult').textContent='REPLAY VÉRIFIÉ · départ en pause à la frame 0.';status('Commandes et empreinte vérifiées · pas de santé importée ni de récompense.');rebuildMoves();dirty=true;draw();return true;
+ }
+ function loop(now){
+  const dt=last?Math.max(0,Math.min(100,now-last)):0;last=now;const pad=controls.samplePad();
++ if(presentationActiveR9()){const speed=Number($('trialSpeed').value);advancePresentationR9(dt*([.25,.5,1,2].includes(speed)?speed:1));}
+  if(!document.hidden&&pad.edges.includes('pause'))togglePause();
+  if(!paused&&!document.hidden){
+   if(!replay)for(const edge of pad.edges)if(edge!=='pause')controls.queue(edge);
+@@ -71,10 +85,10 @@ function loop(now){
+  if(dirty)draw();raf=requestAnimationFrame(loop);
+ }
+ $('trialStart').addEventListener('click',()=>reset(true));$('trialPause').addEventListener('click',togglePause);
+-$('trialStep').addEventListener('click',()=>{pause();tick(1,{held:{},edges:[]});draw();});$('trialSpeed').addEventListener('change',()=>{acc=0;last=0;});
++$('trialStep').addEventListener('click',()=>{pause();if(presentationActiveR9()){finalTickR9=Math.min(FINAL_TICKS_R9,finalTickR9+1);dirty=true;}else tick(1,{held:{},edges:[]});draw();});$('trialSpeed').addEventListener('change',()=>{acc=0;last=0;});
+ for(const id of ['trialSubject','trialTarget','trialStage','trialMode'])$(id).addEventListener('change',()=>reset(false));
+-$('trialReplayExit').addEventListener('click',()=>reset(false));$('trialReplayRestart').addEventListener('click',()=>{if(replay){pause();s=replay.seek(0);$('trialResult').textContent='REPLAY · retour au début.';draw();}});
+-$('trialReplaySeek').addEventListener('change',()=>{if(!replay)return;pause();const n=Number($('trialReplaySeek').value);if(!Number.isInteger(n)||n<0||n>replay.length()){status('Position hors du replay.');$('trialReplaySeek').value=String(replay.frame());draw();return;}s=replay.seek(n);$('trialResult').textContent='REPLAY · position reconstruite F'+n;draw();});
++$('trialReplayExit').addEventListener('click',()=>reset(false));$('trialReplayRestart').addEventListener('click',()=>{if(replay){pause();clearPresentationR9();s=replay.seek(0);$('trialResult').textContent='REPLAY · retour au début.';draw();}});
++$('trialReplaySeek').addEventListener('change',()=>{if(!replay)return;pause();const n=Number($('trialReplaySeek').value);if(!Number.isInteger(n)||n<0||n>replay.length()){status('Position hors du replay.');$('trialReplaySeek').value=String(replay.frame());draw();return;}clearPresentationR9();s=replay.seek(n);syncPresentationR9(false);$('trialResult').textContent='REPLAY · position reconstruite F'+n;draw();});
+ $('trialReplayExport').addEventListener('click',()=>{pause();try{const value=exportReplay(),url=URL.createObjectURL(new Blob([JSON.stringify(value)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='BOW_duel_'+value.setup.uid+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Replay vérifié exporté · '+value.frames+' frames.');}catch(error){status('EXPORT REFUSÉ : '+error.message);}dirty=true;});
+ $('trialReplayImport').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;const ticket=++ioTicket;try{if(file.size>R.MAX_BYTES)throw Error('Fichier trop volumineux (1 Mio maximum).');const text=await file.text();if(ticket!==ioTicket)return;installReplay(text);}catch(error){if(ticket===ioTicket)status('IMPORT REFUSÉ : '+error.message+' Duel actuel conservé.');}finally{if(ticket===ioTicket||replay)e.target.value='';}});
+ root.addEventListener('keydown',e=>{
+@@ -87,6 +101,6 @@ for(const b of document.querySelectorAll('[data-hold]')){b.addEventListener('poi
+ root.addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+ root.addEventListener('pagehide',()=>{ioTicket++;pause();cancelAnimationFrame(raf);raf=null;});root.addEventListener('pageshow',e=>{if(e.persisted&&raf===null){pause();draw();raf=requestAnimationFrame(loop);}});
+ root.addEventListener('re:assetstatus',()=>dirty=true);
+-root.RE_CATALOG_DUEL=Object.freeze({reset,tick,getState:()=>s,isPaused:()=>paused,progression:false,exportReplay,installReplay,isReplay:()=>!!replay});
++root.RE_CATALOG_DUEL=Object.freeze({reset,tick,advancePresentation:advancePresentationR9,getPresentation:()=>({frame:finalTickR9,paused:finalPausedR9,active:presentationActiveR9(),max:FINAL_TICKS_R9,description:presentationActiveR9()?root.RE_MATCH_SEQUENCES.describe(s,s.winner===-1?0:s.winner,{finalTick:finalTickR9}):null}),getState:()=>s,isPaused:()=>paused,progression:false,exportReplay,installReplay,isReplay:()=>!!replay});
+ reset(false);if(requested&&!D.fighters.some(f=>f.uid===requested))status('IDENTIFIANT INCONNU : premier essai affiché explicitement.');raf=requestAnimationFrame(loop);
+ })(globalThis);
+diff --git a/src/combat-audio-v060.js b/src/combat-audio-v060.js
+index 6ad6121..75ea204 100644
+--- a/src/combat-audio-v060.js
++++ b/src/combat-audio-v060.js
+@@ -231,9 +231,17 @@
+     }
+     function menu() { return play('menu', null, true); }
+     function finisher(id, event) { const key = text(id, 180); if (!key || key === lastFinisher || !audible()) return false; lastFinisher = key; return play('finisher', event); }
++    function park() {
++      pause(true); stop(); unlocked = false;
++      if (audio?.state === 'running' && audio.suspend) {
++        try { return Promise.resolve(audio.suspend()).catch(error => { lastError = 'Suspension audio indisponible : ' + error.message; }); }
++        catch (error) { lastError = 'Suspension audio indisponible : ' + error.message; }
++      }
++      return Promise.resolve();
++    }
+     function dispose() { if (disposed) return; stop(); disposed = true; unlocked = false; cache.clear(); for (const node of [effectsBus, ambienceBus, menuBus, master, limiter]) if (node) try { node.disconnect(); } catch (_) {} if (audio && audio.close) try { Promise.resolve(audio.close()).catch(() => {}); } catch (_) {} }
+     function diagnostics() { return { version: VERSION, supported: !!AudioCtor, unlocked, enabled: prefs.enabled, paused, disposed, contextState: audio ? audio.state : 'uncreated', voices: voices.size, maxVoices, cachedBuffers: cache.size, ambience: ambience ? ambience.family : null, sampleRate: audio ? audio.sampleRate : null, session, ended: endedSession !== null, lastFrame, lastSequence: lastSeq, lastCue, error: lastError, settings: { ...prefs }, ...counts }; }
+-    return Object.freeze({ unlock, setSettings, observe, pause, stop, end, finish: end, finisher, menu, dispose, diagnostics });
++    return Object.freeze({ unlock, setSettings, observe, pause, stop, end, finish: end, finisher, menu, park, dispose, diagnostics });
+   }
+   const API = Object.freeze({ version: VERSION, defaults: DEFAULTS, cues: CUES, stageFamilies: STAGE_FAMILIES, create, snapshot, synthesize, ambienceSamples, cueFor });
+   scope.CQC_AUDIO_058 = API;
+diff --git a/src/combat-host-v060.js b/src/combat-host-v060.js
+index c67f078..1b0f2ab 100644
+--- a/src/combat-host-v060.js
++++ b/src/combat-host-v060.js
+@@ -172,7 +172,11 @@
+     });
+     root.addEventListener('blur', () => { if (isModalOpen()) panelInterrupted = true; });
+     document.addEventListener('visibilitychange', () => { if (document.hidden && isModalOpen()) panelInterrupted = true; });
+-    root.addEventListener('pagehide', () => { abort(); audio?.dispose(); });
++    root.addEventListener('pagehide', event => {
++      if (event.persisted) { closePanel(false); audio?.park(); lastPacket = ''; }
++      else { abort(); audio?.dispose(); }
++    });
++    root.addEventListener('pageshow', event => { if (event.persisted) { audio?.pause(true); lastPacket = ''; status(); } });
+     mount();
+     return {start, step:packet, pause, abort, end, finisher, draw, audio, isModalOpen,
+       diagnostics:() => ({session, subscribed, ended, modalOpen:isModalOpen(), portraits:portraitIds, audio:audio?.diagnostics() || null})};
+diff --git a/src/platform-safety-r9.js b/src/platform-safety-r9.js
+new file mode 100644
+index 0000000..c6ca168
+--- /dev/null
++++ b/src/platform-safety-r9.js
+@@ -0,0 +1,55 @@
++/* R9: bounded preferences and optional peripherals. Never touches campaign saves. */
++(function(root){'use strict';
++ const messages=new Map();let gamepadDenied=false;
++ const record=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
++ const own=(x,k)=>Object.prototype.hasOwnProperty.call(x,k);
++ function warn(id,text){if(messages.get(id)===text)return;messages.set(id,text);root.dispatchEvent?.(new root.CustomEvent('re:platformstatus',{detail:{id,text}}));}
++ function clearWarning(id){if(!messages.delete(id))return;root.dispatchEvent?.(new root.CustomEvent('re:platformstatus',{detail:{id,text:''}}));}
++ const validCode=code=>typeof code==='string'&&/^(Key[A-Z]|Digit[0-9]|Numpad(?:[0-9]|Add|Subtract|Multiply|Divide|Decimal)|Arrow(?:Left|Right|Up|Down)|Space|Shift(?:Left|Right)|Minus|Equal|Bracket(?:Left|Right)|Backslash|Semicolon|Quote|Backquote|Comma|Period|Slash)$/.test(code);
++ function bindings(value,defaults){
++  const result={p1:{...defaults.p1},p2:{...defaults.p2}};let repaired=false;
++  if(value==null)return{value:result,repaired:false};
++  if(!record(value))return{value:result,repaired:true};
++  for(const player of ['p1','p2']){
++   if(!record(value[player])){repaired=true;continue;}
++   for(const action of Object.keys(defaults[player]))if(own(value[player],action)){
++    if(validCode(value[player][action]))result[player][action]=value[player][action];else repaired=true;
++   }
++   if(Object.keys(value[player]).some(k=>!own(defaults[player],k)))repaired=true;
++  }
++  // Conflicting physical codes can disable movement/activate both players. A
++  // complete default mapping is safer than silently making one action unbound.
++  const codes=Object.values(result.p1).concat(Object.values(result.p2));
++  if(new Set(codes).size!==codes.length)return{value:{p1:{...defaults.p1},p2:{...defaults.p2}},repaired:true};
++  return{value:result,repaired};
++ }
++ const date=x=>typeof x==='string'&&x.length<=40&&/^\d{4}-\d{2}-\d{2}T/.test(x)&&Number.isFinite(Date.parse(x));
++ function finishProgress(value,profiles){
++  const known=new Map(Object.values(profiles||{}).flatMap(p=>(p.finishers||[]).map(f=>[f.id,{fin:f,name:p.fighterName}])));
++  const next={done:{},history:[]};if(value==null)return{value:next,repaired:false};
++  if(!record(value))return{value:next,repaired:true};
++  if(record(value.done))for(const id of known.keys())if(own(value.done,id)&&date(value.done[id]))next.done[id]=value.done[id];
++  if(Array.isArray(value.history))for(const item of value.history.slice(-120)){
++   if(!record(item)||!known.has(item.id)||!date(item.date))continue;
++   const k=known.get(item.id);next.history.push({id:item.id,fighter:k.name,name:k.fin.name,date:item.date});
++  }
++  return{value:next,repaired:JSON.stringify(next)!==JSON.stringify(value)};
++ }
++ function finishSettings(value){
++  const out={mode:'stylized',window:300,captions:true};if(!record(value))return out;
++  if(['off','stylized','cinematic'].includes(value.mode))out.mode=value.mode;
++  if(Number.isInteger(value.window)&&value.window>=60&&value.window<=3600)out.window=value.window;
++  if(typeof value.captions==='boolean')out.captions=value.captions;return out;
++ }
++ function readPreference(key){try{const raw=root.localStorage?.getItem(key);if(raw==null)return undefined;if(typeof raw!=='string'||raw.length>524288)throw Error('size');return JSON.parse(raw);}catch(_){warn('pref:'+key,'Préférence illisible : réglages de secours utilisés. Les sauvegardes de progression sont conservées.');return undefined;}}
++ function gamepads(){
++  if(gamepadDenied)return[];
++  try{
++   const api=root.navigator?.getGamepads;if(typeof api!=='function')return[];
++   const list=api.call(root.navigator);if(!list||!Number.isInteger(list.length)||list.length<0||list.length>16)return[];
++   return Array.from(list,g=>{if(!g)return null;try{return{index:g.index,id:String(g.id||'').slice(0,160),mapping:g.mapping,connected:g.connected!==false,axes:Array.from(g.axes||[]).slice(0,8).map(n=>Number.isFinite(n)?Math.max(-1,Math.min(1,n)):0),buttons:Array.from(g.buttons||[]).slice(0,32).map(b=>({pressed:!!b?.pressed,value:Number.isFinite(b?.value)?b.value:0}))};}catch(_){return null;}});
++  }catch(_){gamepadDenied=true;warn('gamepad','Manette indisponible dans ce document. Clavier et commandes tactiles restent actifs.');return[];}
++ }
++ function retryGamepads(){gamepadDenied=false;clearWarning('gamepad');return gamepads();}
++ root.RE_PLATFORM_SAFETY=Object.freeze({bindings,validCode,finishProgress,finishSettings,readPreference,gamepads,retryGamepads,warn,clearWarning,diagnostics:()=>({gamepadDenied,messages:[...messages].map(([id,text])=>({id,text}))})});
++})(globalThis);
+diff --git a/src/runtime-contract.js b/src/runtime-contract.js
+index 605156a..bbbbbc9 100644
+--- a/src/runtime-contract.js
++++ b/src/runtime-contract.js
+@@ -1,2 +1,2 @@
+ /* Generated by scripts/contract.mjs. */
+-globalThis.RE_RUNTIME_CONTRACT=Object.freeze({"schema":"re.bow.runtime-contract/1","version":"0.7.3","digest":"df7c88e0d6c9a38b82b5d3d21e8eb177c464814f681a4eb04aaa4d46bc5d178b"});
++globalThis.RE_RUNTIME_CONTRACT=Object.freeze({"schema":"re.bow.runtime-contract/1","version":"0.7.3","digest":"29b10bb6099d70756e8ab1a8d51e6bc0936a98bb4c1df63d5e30ecd1559a756d"});
+diff --git a/src/trial-input-v071.js b/src/trial-input-v071.js
+index 6ba99b0..f088f58 100644
+--- a/src/trial-input-v071.js
++++ b/src/trial-input-v071.js
+@@ -9,7 +9,7 @@ function create(){
+  function queue(slot){if(edges.length<16)edges.push(slot);}
+  function pointer(id,action,down){if(!down){pointers.delete(id);return;}if(pointers.has(id))return;pointers.set(id,action);if(!['left','right','down','guard'].includes(action))queue(action);}
+  function samplePad(){
+-  let gp=null;try{gp=Array.from(root.navigator?.getGamepads?.()||[]).find(p=>p&&p.connected!==false&&p.mapping==='standard')||null;}catch(e){gp=null;}
++  let gp=null;try{gp=Array.from(root.RE_PLATFORM_SAFETY?root.RE_PLATFORM_SAFETY.gamepads():root.navigator?.getGamepads?.()||[]).find(p=>p&&p.connected!==false&&p.mapping==='standard')||null;}catch(e){gp=null;}
+   if(!gp){padId=null;previous=[];lastPad=null;return{edges:[],held:{},connected:false};}
+   const buttons=Array.from(gp.buttons||[],b=>!!b?.pressed||(Number(b?.value)||0)>.5),id=String(gp.index)+'|'+gp.id;
+   if(id!==padId){padId=id;previous=buttons.slice();}
+diff --git a/src/unified-engine-v060.js b/src/unified-engine-v060.js
+index d497256..b4496c4 100644
+--- a/src/unified-engine-v060.js
++++ b/src/unified-engine-v060.js
+@@ -3,7 +3,10 @@ const FIGHTERS=window.RE_DATA.fighters; const STAGES=window.RE_DATA.stages; cons
+ const filters=['TOUS',...new Set(FIGHTERS.map(f=>f.source))];
+ let activeSlot=1, p1=0, p2=Math.min(1,FIGHTERS.length-1), filter='TOUS', page=0, stageIndex=0, galleryIndex=0, state=null, running=false, paused=false, keys=new Set(), pressed=new Set(), last=0; const PAGE=18;
+ const DEFAULT_BINDINGS48={p1:{l:'ArrowLeft',r:'ArrowRight',u:'ArrowUp',d:'ArrowDown',light:'KeyJ',heavy:'KeyK',special:'KeyI',throw:'KeyU',super:'KeyO',utility:'KeyL',g:'Space',dash:'ShiftRight'},p2:{l:'KeyA',r:'KeyD',u:'KeyW',d:'KeyS',light:'KeyF',heavy:'KeyG',special:'KeyT',throw:'KeyR',super:'KeyY',utility:'KeyH',g:'KeyQ',dash:'KeyE'}};
+-let bindings48=JSON.parse(JSON.stringify(DEFAULT_BINDINGS48));try{const x=JSON.parse(localStorage.getItem('re-bow-v048-bindings')||'null');if(x?.p1&&x?.p2)bindings48=x}catch{}
++const safetyR9=window.RE_PLATFORM_SAFETY;
++const bindingLoadR9=safetyR9.bindings(safetyR9.readPreference('re-bow-v048-bindings'),DEFAULT_BINDINGS48);
++let bindings48=bindingLoadR9.value;
++if(bindingLoadR9.repaired)safetyR9.warn('bindings','Raccourcis invalides réparés en mémoire. Aucun fichier de progression effacé.');
+ let externalConfig48=null,pendingReplay48=null,lastMatchConfig59=null;
+ let pauseRevision60=0,pauseCause60=null,techPauseRevision60=0,finishPauseRevision60=0;
+ const inputSources60=window.CQC_INPUT_060.createSources();
+@@ -47,10 +50,10 @@ let replay48={mode:'record',frames:[],cursor:0,meta:null,last:null,ghostSlot:nul
+ const REPLAY_KEY48='re-bow-v048-replays',SLOT_NAMES48=[null,'light','heavy','low','throw','special','specialDown','specialForward','specialBack','super','utility'];
+ function saveBindings48(){try{localStorage.setItem('re-bow-v048-bindings',JSON.stringify(bindings48))}catch{}}
+ function getBindings48(){return JSON.parse(JSON.stringify(bindings48))}
+-function setBinding48(player,action,code){const key=player===1?'p2':'p1';if(!bindings48[key]||!(action in bindings48[key])||!code)return false;bindings48[key][action]=String(code);saveBindings48();return true}
++function setBinding48(player,action,code){if(player!==0&&player!==1)return false;const key=player===1?'p2':'p1';if(!Object.prototype.hasOwnProperty.call(DEFAULT_BINDINGS48[key],action)||!safetyR9.validCode(code))return false;for(const p of ['p1','p2'])for(const a of Object.keys(bindings48[p]))if((p!==key||a!==action)&&bindings48[p][a]===code)return false;bindings48[key][action]=code;saveBindings48();return true}
+ function resetBindings48(){bindings48=JSON.parse(JSON.stringify(DEFAULT_BINDINGS48));saveBindings48();return getBindings48()}
+ let gamepadPrevious58=[null,null],slowInputs58=[null,null];
+-function sampleGamepad58(slot){const g=(navigator.getGamepads?.()||[])[slot];if(!g||!g.connected)return null;const ax=g.axes||[],bt=g.buttons||[],on=i=>!!bt[i]?.pressed;return{id:g.id||String(slot),left:(ax[0]??0)<-.35||on(14),right:(ax[0]??0)>.35||on(15),down:(ax[1]??0)>.35||on(13),up:(ax[1]??0)<-.55||on(12),guard:on(4),dash:on(5),light:on(0),heavy:on(1),special:on(2),throw:on(3),utility:on(6),super:on(7)};}
++function sampleGamepad58(slot){const g=safetyR9.gamepads()[slot];if(!g||!g.connected)return null;const ax=g.axes||[],bt=g.buttons||[],on=i=>!!bt[i]?.pressed;return{id:g.id||String(slot),left:(ax[0]??0)<-.35||on(14),right:(ax[0]??0)>.35||on(15),down:(ax[1]??0)>.35||on(13),up:(ax[1]??0)<-.55||on(12),guard:on(4),dash:on(5),light:on(0),heavy:on(1),special:on(2),throw:on(3),utility:on(6),super:on(7)};}
+ function resetTransient58(){gamepadPrevious58=[sampleGamepad58(0),sampleGamepad58(1)];slowInputs58=[null,null];}
+ function gamepadInput48(slot){const out=Combat.empty(),g=sampleGamepad58(slot);if(!g){gamepadPrevious58[slot]=null;return out;}const prev=gamepadPrevious58[slot]||{},edge=k=>!!g[k]&&!prev[k];gamepadPrevious58[slot]=g;out.left=g.left;out.right=g.right;out.down=g.down;out.guard=g.guard;out.jump=edge('up');out.dash=edge('dash');out.tech=edge('throw');for(const key of ['light','heavy','throw','super','utility'])if(edge(key))out.slot=out.down&&['light','heavy'].includes(key)?'low':key;if(edge('special'))out.slot=Combat.directionSlot(out,slot?state?.b?.face||-1:state?.a?.face||1);return out;}
+ function delayedInput58(input,slot,consume){const old=slowInputs58[slot]||Combat.empty(),merged={...input,jump:input.jump||old.jump,dash:input.dash||old.dash,tech:input.tech||old.tech,slot:input.slot||old.slot};slowInputs58[slot]=consume?null:merged;return merged;}
+@@ -98,24 +101,43 @@ function pause43(on,source='manual'){
+  if(requested&&!['modal','restore'].includes(source)){pauseRevision60++;pauseCause60=source;}
+  if(!on)pauseCause60=null;
+  paused=on;host58?.pause(on);coach59?.pause(on,state);refreshCoach59();clearKeys60();pressed.clear();resetTransient58();acc43=0;last=performance.now();$('#pause43').classList.toggle('hidden',!on);$('#pauseBtn').textContent=on?'REPRENDRE':'PAUSE';
+- const title=$('#pause43 h2');if(title)title.textContent=replay48.mode==='playback'&&replay48.exhausted?'REPLAY INCOMPLET':'PAUSE';return paused;
++ const title=$('#pause43 h2');if(title)title.textContent=replay48.mode==='playback'&&replay48.exhausted?'REPLAY INCOMPLET':'PAUSE';if(running&&!document.hidden&&!modal){if(!on)$('#game').focus?.({preventScroll:true});else if(source==='manual')$('#resume43').focus?.();}return paused;
+ }
+ 
+ function resetDojo(){if(!state||!dojo.on)return;resetRound();state.phase='fight';state.phaseT=0;state.timer=0;state.timerStart=0;state.a.meter=state.b.meter=100;state.a.wins=state.b.wins=0;dojo.total=0;dojo.lastDamage=0;dojo.hitCount=0;dojo.hurt=false;dojo.idle=0;dojo.lastMove=null;dojo.history=[];if(trial45)trial45.done=false;coach59?.reset(state);resetCamera59();refreshCoach59(true);}
+ let host58=null,camera59=null,resultFrame59=0,coachSignature59='';const coach59=window.CQC_DOJO_060?.create({player:0});
+ const Combat=window.CQCCombat046||window.CQCCombat045;let lastMatchNotified=false,trial45=null;
+-const FIN46=window.CQC_FINISHERS_053;let finishSettings46={mode:'stylized',window:300,captions:true};let finishProgress46={done:{},history:[]};try{finishSettings46={...finishSettings46,...JSON.parse(localStorage.getItem('re-bow-v046-finisher-settings')||'{}')};finishProgress46={...finishProgress46,...JSON.parse(localStorage.getItem('re-bow-v046-finishers')||'{}')}}catch{}let finishWindow46=null,finishScene46=null,finishOpen46=false,finishWho46=0,finishPaused46=false,finishLast46=0;
+-function saveFinish46(){try{localStorage.setItem('re-bow-v046-finisher-settings',JSON.stringify(finishSettings46));localStorage.setItem('re-bow-v046-finishers',JSON.stringify(finishProgress46))}catch{}}
++const FIN46=window.CQC_FINISHERS_053;
++let finishSettings46=safetyR9.finishSettings(safetyR9.readPreference('re-bow-v046-finisher-settings'));
++const finishLoadR9=safetyR9.finishProgress(safetyR9.readPreference('re-bow-v046-finishers'),FIN46.profiles);
++let finishProgress46=finishLoadR9.value;
++if(finishLoadR9.repaired)safetyR9.warn('finishers','Historique de conclusions réparé en mémoire ; entrées valides conservées.');
++let finishWindow46=null,finishScene46=null,finishOpen46=false,finishWho46=0,finishPaused46=false,finishLast46=0;
++
++function saveFinish46(){try{localStorage.setItem('re-bow-v046-finisher-settings',JSON.stringify(finishSettings46));localStorage.setItem('re-bow-v046-finishers',JSON.stringify(finishProgress46));safetyR9.clearWarning('finish-write');return true;}catch(_){safetyR9.warn('finish-write','Historique conservé uniquement en mémoire : stockage local indisponible.');return false;}}
+ function finishProfile46(actor){return FIN46.profiles[actor?.f?.uid]||null}
+ function beginFinishWindow46(w){if(finishWindow46||finishScene46||!window.RE_MATCH_SEQUENCES.canFinish(state,w))return false;if(dojo.on||finishSettings46.mode==='off'||!w)return false;const p=finishProfile46(w);if(!p)return false;finishWindow46={winner:w.slot,loser:w.slot?0:1,t:0,max:Number(finishSettings46.window)||300,profile:p};$('#finishPromptText46').textContent=`${w.f.name} peut choisir une conclusion. O / Y sans direction, bas, avant ou arrière.`;$('#finishOptions46').innerHTML=p.finishers.map((f,i)=>`<button class="finish-option46" data-fin="${i}"><kbd>${w.slot?f.commandP2:f.commandP1}</kbd><b>${escape45(f.name)}</b><small>${f.family.toUpperCase()} · ${f.tone.toUpperCase()}</small></button>`).join('');for(const b of $$('#finishOptions46 [data-fin]'))b.onclick=()=>startFinisher46(Number(b.dataset.fin));$('#finishPrompt46').classList.remove('hidden');$('#finishMeter46').style.width='100%';return true}
+ function finishInputIndex46(e){if(!finishWindow46)return null;const win=finishWindow46.winner,actor=win?state.b:state.a,map=win?bindings48.p2:bindings48.p1;if(e.code!==map.super)return null;const down=keys.has(map.d),right=keys.has(map.r),left=keys.has(map.l);if(down)return 1;const forward=actor.face>0?right:left,back=actor.face>0?left:right;if(forward)return 2;if(back)return 3;return 0}
+-function startFinisher46(index){if(!finishWindow46||!window.RE_MATCH_SEQUENCES.canFinish(state,finishWindow46.winner===0?state.a:state.b))return;if(!Number.isInteger(index)||index<0||index>=finishWindow46.profile.finishers.length)return false;const fin=finishWindow46.profile.finishers[index],winner=finishWindow46.winner,loser=finishWindow46.loser;$('#finishPrompt46').classList.add('hidden');finishScene46={fin,winner,loser,frame:0,duration:fin.duration*(finishSettings46.mode==='cinematic'?1.18:1),profile:finishWindow46.profile};finishWindow46=null;const stamp=new Date().toISOString();finishProgress46.done[fin.id]=stamp;finishProgress46.history=(finishProgress46.history||[]).concat([{id:fin.id,fighter:finishScene46.profile.fighterName,name:fin.name,date:stamp}]).slice(-120);saveFinish46();$('#finisherCaption46').classList.toggle('hidden',!finishSettings46.captions);host58?.finisher(fin.id||fin.name,finishScene46.winner);$('#finisherName46').textContent=fin.name;$('#finisherDesc46').textContent=fin.description}
++function startFinisher46(index){
++ if(!finishWindow46||!window.RE_MATCH_SEQUENCES.canFinish(state,finishWindow46.winner===0?state.a:state.b))return false;
++ if(!Number.isInteger(index)||index<0||index>=finishWindow46.profile.finishers.length)return false;
++ const fin=finishWindow46.profile.finishers[index],winner=finishWindow46.winner,loser=finishWindow46.loser;
++ // Construct all new values before publishing a scene or spending its window.
++ const recovered=safetyR9.finishProgress(finishProgress46,FIN46.profiles),next=recovered.value,stamp=new Date().toISOString();
++ const scene={fin,winner,loser,frame:0,duration:fin.duration*(finishSettings46.mode==='cinematic'?1.18:1),profile:finishWindow46.profile};
++ next.done[fin.id]=stamp;next.history=next.history.concat([{id:fin.id,fighter:scene.profile.fighterName,name:fin.name,date:stamp}]).slice(-120);
++ finishProgress46=next;finishScene46=scene;finishWindow46=null;
++ $('#finishPrompt46').classList.add('hidden');
++ if(recovered.repaired)safetyR9.warn('finishers','Historique de conclusions réparé ; lancement sécurisé.');
++ saveFinish46();$('#finisherCaption46').classList.toggle('hidden',!finishSettings46.captions);
++ host58?.finisher(fin.id||fin.name,scene.winner);$('#finisherName46').textContent=fin.name;$('#finisherDesc46').textContent=fin.description;return true;
++}
+ function standardWin46(){const w=state.winner===0?state.a:state.b;finishWindow46=null;finishScene46=null;$('#finishPrompt46').classList.add('hidden');$('#finisherCaption46').classList.add('hidden');showResult(w)}
+ function advanceFinisher46(ms){if(finishWindow46){finishWindow46.t+=ms/(1000/60);const left=clamp(1-finishWindow46.t/finishWindow46.max,0,1);$('#finishMeter46').style.width=(left*100)+'%';if(left<=0)standardWin46();return}if(finishScene46){finishScene46.frame+=ms/(1000/60);if(finishScene46.frame>=finishScene46.duration){const scene=finishScene46;finishScene46=null;$('#finisherCaption46').classList.add('hidden');showResult(scene.winner===0?state.a:state.b,scene.fin)}}}
+ function familyColor46(f){return({cqc:'#ead8a4',ballistic:'#f1d58c',sniper:'#c8e6f2',blade:'#dbe9ec',explosive:'#ff9b55',psychic:'#c59adf',fire:'#ff7044',electric:'#75ddff',mechanical:'#aebec8',beast:'#d2bd93',card:'#d4afe5',capture:'#80d1a7',trap:'#ddb06d',cold:'#b5efff',tactical:'#9bc4b2'}[f]||'#e2c46f')}
+ function drawFinisher46(){const sc=finishScene46;if(!sc)return;const c=$('#game').getContext('2d'),s=state,t=clamp(sc.frame/sc.duration,0,1),phase=sc.fin.phases[Math.min(sc.fin.phases.length-1,Math.floor(t*sc.fin.phases.length))],winner=sc.winner===0?s.a:s.b,loser=sc.winner===0?s.b:s.a,col=familyColor46(sc.fin.family);drawStage(c,s.stage,s.options.reducedMotion55?0:(s.frame+sc.frame)/60,0,false);c.fillStyle='rgba(0,0,0,.18)';c.fillRect(0,0,1280,720);const dir=sc.winner===0?1:-1,ax=640-dir*(160-120*Math.min(1,t*2.1)),vx=640+dir*120;let aPose={time:(s.frame+sc.frame)/60,reduceMotion:!!s.options.reducedMotion55,attack:false,guard:false,hit:false},vPose={time:(s.frame+sc.frame)/60,reduceMotion:!!s.options.reducedMotion55,attack:false,guard:false,hit:false},vy=568,alpha=1;if(['approach','dash','stalk','mark','aim','steady','deal','bait','lock','charge','freeze','ignite','flank'].includes(phase))aPose.attack=t>.05;if(['grapple','crosscut','volley','shot','trigger','arc','barrage','chain','pounce','fracture','confirm','crush','takedown'].includes(phase)){aPose.attack=true;vPose.hit=true}if(['fall','drop','shutdown','extract','sheath','fade','secure','embers','discard','howl','mist','clear'].includes(phase)){vPose.hit=true;vy=568+Math.min(85,(t-.62)*230)}if(['lift','orbit'].includes(phase))vy=450-Math.sin(t*Math.PI)*70;drawFighter(c,winner.f,ax,568,dir,1.23,{...aPose});drawFighter(c,loser.f,vx,vy,-dir,1.17,{...vPose});c.strokeStyle=col;c.fillStyle=col;c.lineWidth=5;if(['crosscut','shot','volley','arc','barrage','trigger','crush','takedown','fracture','confirm'].includes(phase)){for(let i=0;i<6;i++){c.globalAlpha=.75-i*.09;c.beginPath();c.moveTo(ax+dir*70,160+i*70);c.lineTo(vx+dir*110,120+i*72);c.stroke()}c.globalAlpha=1}if(['blast','inferno','overload','core','shatter'].includes(phase)){c.globalAlpha=.34;c.beginPath();c.arc(vx,350,95+Math.sin(t*28)*28,0,Math.PI*2);c.fill();c.globalAlpha=1}if(['orbit','psychic','deal','chain','costlock'].includes(phase)){for(let i=0;i<8;i++){const a=t*14+i*Math.PI/4;c.beginPath();c.arc(vx+Math.cos(a)*110,350+Math.sin(a)*80,10,0,Math.PI*2);c.fill()}}if(finishSettings46.mode==='cinematic'&&!s.options.noFlash55){c.globalAlpha=.15+.12*Math.sin(t*40);c.fillRect(0,0,1280,720);c.globalAlpha=1}c.fillStyle='#040907de';c.fillRect(0,0,1280,120);c.textAlign='center';c.fillStyle=col;c.font='900 11px ui-monospace, DejaVu Sans Mono, monospace';c.fillText('FINISHER · '+sc.fin.family.toUpperCase()+' · '+phase.toUpperCase(),640,35);c.fillStyle='#f2f3ed';c.font='900 46px Segoe UI, DejaVu Sans, sans-serif';c.fillText(shorten45(c,sc.fin.name,850),640,85);$('#finisherPhase46').textContent=phase.toUpperCase()}
+-function openFinishers46(who=0){finishWho46=who;if(finishOpen46){buildFinishers46();$('#finishClose46').focus();return;}finishOpen46=true;for(const el of $$('.screen'))el.inert=true;finishPaused46=paused;finishPauseRevision60=pauseRevision60;if(running&&(!state?.finished||finishWindow46||finishScene46)){pause43(true,'modal');$('#pause43').classList.add('hidden')}$('#finishers46').classList.remove('hidden');$('#finishers46').setAttribute('aria-hidden','false');buildFinishers46();$('#finishClose46').focus()}
+-function closeFinishers46(resume=true){if(!finishOpen46)return;finishOpen46=false;for(const el of $$('.screen'))el.inert=techOpen45;$('#finishers46').classList.add('hidden');$('#finishers46').setAttribute('aria-hidden','true');if(running&&resume&&(!state?.finished||finishWindow46||finishScene46)){pause43(finishPauseRevision60===pauseRevision60?finishPaused46:true,'restore');last=performance.now()}clearKeys60();pressed.clear()}
++function openFinishers46(who=0){if(!finishOpen46)finishReturnR9=document.activeElement;finishWho46=who;if(finishOpen46){buildFinishers46();$('#finishClose46').focus();return;}finishOpen46=true;for(const el of $$('.screen'))el.inert=true;finishPaused46=paused;finishPauseRevision60=pauseRevision60;if(running&&(!state?.finished||finishWindow46||finishScene46)){pause43(true,'modal');$('#pause43').classList.add('hidden')}$('#finishers46').classList.remove('hidden');$('#finishers46').setAttribute('aria-hidden','false');buildFinishers46();$('#finishClose46').focus()}
++function closeFinishers46(resume=true){if(!finishOpen46)return;finishOpen46=false;for(const el of $$('.screen'))el.inert=techOpen45;$('#finishers46').classList.add('hidden');$('#finishers46').setAttribute('aria-hidden','true');if(running&&resume&&(!state?.finished||finishWindow46||finishScene46)){pause43(finishPauseRevision60===pauseRevision60?finishPaused46:true,'restore');last=performance.now()}clearKeys60();pressed.clear();if(resume)restoreFocusR9(finishReturnR9);finishReturnR9=null;}
+ function buildFinishers46(){const f=running&&state?(finishWho46?state.b.f:state.a.f):FIGHTERS[finishWho46?p2:p1],p=FIN46.profiles[f.uid];$('#finishFighter46').textContent=f.name;drawPortrait($('#finishPortrait46'),f);$('#finishBasis46').textContent=p?.basis||f.combat?.basis||'';$('#finishTone46').textContent=`${p?.episode||f.ep} · ${p?.tone?.toUpperCase()||'STYLIZED'} · 4 FINISHERS`;$('#finishP146').classList.toggle('chosen',finishWho46===0);$('#finishP246').classList.toggle('chosen',finishWho46===1);$('#finishList46').innerHTML=(p?.finishers||[]).map(fin=>`<article class="finish-row46 ${finishProgress46.done[fin.id]?'executed':''}"><kbd>${finishWho46?fin.commandP2:fin.commandP1}</kbd><h3>${escape45(fin.name)}</h3><p>${escape45(fin.description)}</p><div class="tags"><span>${fin.family.toUpperCase()}</span><span>${fin.tone.toUpperCase()}</span><span>${fin.duration} IMAGES</span></div></article>`).join('')}
+ 
+ function actor(f,x,face){const s=Combat.create(f,f,{skipIntro:true});const p=face>0?s.a:s.b;p.x=x;return p;}
+@@ -253,10 +275,44 @@ let galleryRaf57=null;
+ function drawGallery(){if(galleryRaf57!==null){cancelAnimationFrame(galleryRaf57);galleryRaf57=null;}let c=$('#stagePreview').getContext('2d');drawStage(c,STAGES[galleryIndex],performance.now()/1000,Math.sin(performance.now()/2200)*180,false);drawFighter(c,FIGHTERS[p1],430,568,1,1.18,{time:performance.now()/1000});drawFighter(c,FIGHTERS[p2],850,568,-1,1.18,{time:performance.now()/1000});$('#galleryName').textContent=STAGES[galleryIndex].name;$('#galleryMeta').textContent=`${STAGES[galleryIndex].ep} · ARÈNE DE SIMULATION · ${STAGES[galleryIndex].weather.toUpperCase()}`;if(!$('#galleryScreen').classList.contains('hidden'))galleryRaf57=requestAnimationFrame(drawGallery)}
+ $('#openGallery').onclick=()=>{$('#selectScreen').classList.add('hidden');$('#galleryScreen').classList.remove('hidden');buildGallery();drawGallery()};$('#closeGallery').onclick=()=>{if(galleryRaf57!==null){cancelAnimationFrame(galleryRaf57);galleryRaf57=null;}$('#galleryScreen').classList.add('hidden');$('#selectScreen').classList.remove('hidden');drawMiniStage()};
+ const labels43={ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',KeyJ:'J',KeyK:'K',KeyI:'I',KeyU:'U',KeyO:'O',KeyL:'L',Space:'GARDE',ShiftRight:'DASH'};
+-addEventListener('keydown',e=>{if(story55&&e.code==='Escape'&&!finishOpen46&&!techOpen45){e.preventDefault();parent.postMessage({type:'cqc55.pauseRequest',token:link55.token},'*');return;}if(paused&&e.code==='Escape'&&!finishOpen46&&!techOpen45){e.preventDefault();if(!e.repeat)pause43(false);return;}if(paused&&!['Escape','F1','F2'].includes(e.code)){e.preventDefault();return;}if(e.code==='F2'){e.preventDefault();if(!e.repeat){if(finishOpen46)closeFinishers46(true);else openFinishers46(0);}return;}if(finishOpen46){if(e.code==='Escape'){e.preventDefault();closeFinishers46(true);}return;}if(finishWindow46){e.preventDefault();const map=finishWindow46.winner?bindings48.p2:bindings48.p1;if([map.l,map.r,map.d].includes(e.code))holdKey60(e);if(e.code==='Escape'||e.code==='Enter'){standardWin46();return;}const idx=finishInputIndex46(e);if(idx!==null)startFinisher46(idx);return;}if(finishScene46){if(e.code==='Escape'||e.code==='Enter'){e.preventDefault();finishScene46.frame=finishScene46.duration;}return;}if(e.code==='F1'){e.preventDefault();if(!e.repeat){if(techOpen45)closeTech45(true);else openTech45(0);}return;}if(techOpen45){if(e.code==='Escape'){e.preventDefault();closeTech45(true);}return;}if(!running||!state)return;if(e.code==='Escape'){e.preventDefault();if(!e.repeat)pause43(!paused);return;}if(state.finished)return;if(paused||document.activeElement?.tagName==='SELECT'||document.activeElement?.tagName==='INPUT'&&document.activeElement?.type==='text')return;const handled=[...new Set([...Object.values(bindings48.p1),...Object.values(bindings48.p2),'KeyN'])];if(!handled.includes(e.code))return;e.preventDefault();if(e.repeat&&!inputSources60.snapshot().sources.some(x=>x.source===keySource60(e)&&x.codes.includes(e.code)))return;if(holdKey60(e)){pressed.add(e.code);if(dojo.on&&labels43[e.code]){dojo.history.push({tick:dojo.tick,label:labels43[e.code]});dojo.history=dojo.history.slice(-16);}}if(e.code==='KeyN'&&dojo.on&&!e.repeat)resetDojo();});
++function restoreFocusR9(prior){
++ if(finishOpen46){$('#finishClose46').focus();return;}if(techOpen45){$('#techClose45').focus();return;}
++ if(running){(paused?$('#resume43'):$('#game')).focus?.({preventScroll:true});}else if(prior?.isConnected)prior.focus?.();
++}
++function tabInR9(e,panel){
++ if(e.code!=='Tab'&&e.key!=='Tab')return false;
++ const items=[...panel.querySelectorAll('button,input,select,textarea,a[href],summary,[tabindex]')].filter(x=>!x.disabled&&!x.hidden&&x.tabIndex!==-1&&x.offsetParent!==null&&!x.closest('.hidden'));
++ if(items.length){const i=items.indexOf(document.activeElement);items[(i+(e.shiftKey?-1:1)+items.length)%items.length].focus();}
++ e.preventDefault();return true;
++}
++addEventListener('keydown',e=>{
++ if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey)return;
++ if(finishOpen46||techOpen45){
++  if(tabInR9(e,$(finishOpen46?'#finishers46':'#tech45')))return;
++  if(e.code==='Escape'||e.code===(finishOpen46?'F2':'F1')){e.preventDefault();if(!e.repeat)(finishOpen46?closeFinishers46:closeTech45)(true);}return;
++ }
++ if(story55&&e.code==='Escape'){e.preventDefault();if(!e.repeat)parent.postMessage({type:'cqc55.pauseRequest',token:link55.token},'*');return;}
++ if(paused){
++  if(e.code==='Escape'){e.preventDefault();if(!e.repeat)pause43(false);return;}
++  if(e.code==='F1'||e.code==='F2'){e.preventDefault();if(!e.repeat)(e.code==='F1'?openTech45:openFinishers46)(0);return;}
++  if(!$('#pause43').classList.contains('hidden'))tabInR9(e,$('#pause43'));
++  return; // Enter/Space keep their native button activation; no combat inputs.
++ }
++ if(e.code==='F1'||e.code==='F2'){e.preventDefault();if(!e.repeat)(e.code==='F1'?openTech45:openFinishers46)(0);return;}
++ const target=e.target||document.activeElement;
++ if(!e.cqcInputSource60&&(target?.isContentEditable||['INPUT','SELECT','TEXTAREA','BUTTON','A','SUMMARY'].includes(target?.tagName)))return;
++ if(finishWindow46){const map=finishWindow46.winner?bindings48.p2:bindings48.p1;if([map.l,map.r,map.d].includes(e.code)){e.preventDefault();holdKey60(e);}if(e.code==='Escape'||e.code==='Enter'){e.preventDefault();standardWin46();return;}const idx=finishInputIndex46(e);if(idx!==null){e.preventDefault();startFinisher46(idx);}return;}
++ if(finishScene46){if(e.code==='Escape'||e.code==='Enter'){e.preventDefault();finishScene46.frame=finishScene46.duration;}return;}
++ if(!running||!state)return;if(e.code==='Escape'){e.preventDefault();if(!e.repeat)pause43(true);return;}
++ if(state.finished)return;
++ const handled=[...new Set([...Object.values(bindings48.p1),...Object.values(bindings48.p2),'KeyN'])];if(!handled.includes(e.code))return;e.preventDefault();if(e.repeat&&!inputSources60.snapshot().sources.some(x=>x.source===keySource60(e)&&x.codes.includes(e.code)))return;if(holdKey60(e)){pressed.add(e.code);if(dojo.on&&labels43[e.code]){dojo.history.push({tick:dojo.tick,label:labels43[e.code]});dojo.history=dojo.history.slice(-16);}}if(e.code==='KeyN'&&dojo.on&&!e.repeat)resetDojo();});
++let cachedRunningR9=false;
++addEventListener('pagehide',e=>{cachedRunningR9=e.persisted===true&&running;if(running)pause43(true,'navigation');cancelAnimationFrame(raf43);raf43=0;});
++addEventListener('pageshow',e=>{if(e.persisted&&cachedRunningR9){cachedRunningR9=false;pause43(true,'navigation');last=performance.now();if(!raf43)raf43=requestAnimationFrame(loop);}});
+ addEventListener('keyup',releaseKey60);addEventListener('blur',()=>{if(running)pause43(true,'focus');});document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)pause43(true,'visibility');});
+ $('#mobileP1').onclick=()=>$('#slotP1').click();$('#mobileP2').onclick=()=>$('#slotP2').click();$('#mobileStage').onclick=()=>$('#nextStage').click();$('#resume43').onclick=()=>pause43(false);$('#dojoToggle').onclick=()=>$('#dojoPanel').classList.toggle('hidden');$('#resetDojo').onclick=resetDojo;$('#dummy').onchange=e=>{dojo.dummy=e.target.value;dojo.hurt=false;saveDojo();};$('#boxes').onchange=e=>{dojo.boxes=e.target.checked;saveDojo();};$('#autoheal').onchange=e=>{dojo.heal=e.target.checked;saveDojo();};
+ const $$=sel=>[...document.querySelectorAll(sel)];
++let techReturnR9=null,finishReturnR9=null;
+ let techSlot45='special',techWho45=0,techPaused45=false,techOpen45=false;
+ const inputNames45={light:'J',heavy:'K',low:'↓ + J',throw:'U',special:'I',specialDown:'↓ + I',specialForward:'AVANT + I',specialBack:'ARRIÈRE + I',super:'O',utility:'L'};
+ const inputNamesP245={light:'F',heavy:'G',low:'S + F',throw:'R',special:'T',specialDown:'S + T',specialForward:'AVANT + T',specialBack:'ARRIÈRE + T',super:'Y',utility:'H'};
+@@ -264,8 +320,8 @@ const evidence45={'lore-audited':'PROFIL AUDITÉ · 10 TECHNIQUES',canonical:'CA
+ const mechanism45={melee:'CORPS À CORPS',projectile:'PROJECTILE',trap:'DISPOSITIF POSÉ',detonate:'DÉTONATION',parry:'CONTRE ACTIF',mobility:'DÉPLACEMENT',buff:'ÉTAT TEMPORAIRE',heal:'RÉCUPÉRATION LIMITÉE',mark:'REPÉRAGE',reload:'RECHARGEMENT',recover:'RÉCUPÉRATION DE RESSOURCE'};
+ function escape45(x){return String(x??'').replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v]));}
+ function techF45(){return running&&state?(techWho45?state.b.f:state.a.f):FIGHTERS[techWho45?p2:p1];}
+-function openTech45(who=0){techWho45=who;if(techOpen45){buildTech45();$('#techClose45').focus();return;}techOpen45=true;for(const el of $$('.screen'))el.inert=true;techPaused45=paused;techPauseRevision60=pauseRevision60;if(running){pause43(true,'modal');$('#pause43').classList.add('hidden');}$('#tech45').classList.remove('hidden');$('#tech45').setAttribute('aria-hidden','false');buildTech45();$('#techClose45').focus();}
+-function closeTech45(resume=true){if(!techOpen45)return;techOpen45=false;for(const el of $$('.screen'))el.inert=finishOpen46;$('#tech45').classList.add('hidden');$('#tech45').setAttribute('aria-hidden','true');if(running&&resume){pause43(techPauseRevision60===pauseRevision60?techPaused45:true,'restore');last=performance.now();}clearKeys60();pressed.clear();}
++function openTech45(who=0){if(!techOpen45)techReturnR9=document.activeElement;techWho45=who;if(techOpen45){buildTech45();$('#techClose45').focus();return;}techOpen45=true;for(const el of $$('.screen'))el.inert=true;techPaused45=paused;techPauseRevision60=pauseRevision60;if(running){pause43(true,'modal');$('#pause43').classList.add('hidden');}$('#tech45').classList.remove('hidden');$('#tech45').setAttribute('aria-hidden','false');buildTech45();$('#techClose45').focus();}
++function closeTech45(resume=true){if(!techOpen45)return;techOpen45=false;for(const el of $$('.screen'))el.inert=finishOpen46;$('#tech45').classList.add('hidden');$('#tech45').setAttribute('aria-hidden','true');if(running&&resume){pause43(techPauseRevision60===pauseRevision60?techPaused45:true,'restore');last=performance.now();}clearKeys60();pressed.clear();if(resume)restoreFocusR9(techReturnR9);techReturnR9=null;}
+ function buildTech45(){const f=techF45(),p=f.combat,ds=p.moves,m=ds[techSlot45]||ds.special;techSlot45=m.slot;
+  $('#techName45').textContent=f.name;$('#techEp45').textContent=f.ep+' · '+p.role;$('#techBadge45').textContent=evidence45[p.evidence]||evidence45.adaptation;
+  $('#techP145').classList.toggle('chosen',techWho45===0);$('#techP245').classList.toggle('chosen',techWho45===1);drawPortrait($('#techPortrait45'),f);
+@@ -273,7 +329,7 @@ function buildTech45(){const f=techF45(),p=f.combat,ds=p.moves,m=ds[techSlot45]|
+  const reverse=['heat','cost'].includes(p.resource.kind);$('#resourceDesc45').textContent=p.resource.kind==='ammo'?'Les tirs consomment des munitions. L / H recharge ; un impact avant le remplissage l’interrompt.':reverse?'Les techniques augmentent la jauge. Attendre ou utiliser L / H pour la réduire. À pleine jauge, les coups normaux restent disponibles.':'Les techniques consomment une réserve. Elle revient après une pause ; L / H accélère la reprise.';
+  const cmds=techWho45?inputNamesP245:inputNames45;
+  $('#techMoves45').innerHTML=Combat.SLOTS.map(slot=>`<button data-slot="${slot}" class="move-row45 ${slot===techSlot45?'chosen':''}"><kbd>${cmds[slot]}</kbd><span><b>${escape45(ds[slot].name)}</b><small>${mechanism45[ds[slot].kind]||ds[slot].kind}</small></span></button>`).join('');
+- for(const b of $$('#techMoves45 button'))b.onclick=()=>{techSlot45=b.dataset.slot;buildTech45();};
++ for(const b of $$('#techMoves45 button'))b.onclick=()=>{techSlot45=b.dataset.slot;buildTech45();$('#techMoves45 [data-slot="'+techSlot45+'"]').focus();};
+  $('#confirm45').disabled=!(m.damage>0);$('#moveName45').textContent=m.name;$('#moveInput45').textContent=cmds[m.slot];$('#moveTiming45').textContent=`${m.startup} / ${m.active} / ${m.recovery}`;
+  $('#moveDamage45').textContent=m.damage?m.damage+(m.count>1?' × '+m.count:''):'—';$('#moveCost45').textContent=(m.cost?m.cost+' '+p.resource.label:'SANS COÛT')+(m.meter?' + '+m.meter+' TACTIC':'');
+  $('#moveCounter45').textContent=m.counterplay;$('#moveMechanism45').textContent=describeMove45(m,p);const moveEvidence=m.evidence||m.lore||'simulation';$('#moveEvidence45').className='lore-'+moveEvidence;$('#moveEvidence45').textContent=evidence45[moveEvidence]||evidence45.simulation;$('#moveLore45').textContent=(m.loreBasis||p.basis)+' '+(m.adaptation||'Les valeurs de combat restent adaptées au moteur 2D.');
+@@ -306,14 +362,16 @@ function wire45(){
+  $('#finishSelect46').onclick=()=>openFinishers46(activeSlot===1?0:1);$('#finishFight46').onclick=()=>openFinishers46(0);$('#finishClose46').onclick=()=>closeFinishers46(true);$('#finishP146').onclick=()=>{finishWho46=0;buildFinishers46()};$('#finishP246').onclick=()=>{finishWho46=1;buildFinishers46()};$('#finishArchive46').onclick=()=>{const uid=running&&state?(finishWho46?state.b.f.uid:state.a.f.uid):FIGHTERS[finishWho46?p2:p1].uid;const link=document.createElement('a');link.href='../finishers.html?uid='+encodeURIComponent(uid);link.target='_top';link.click()};$('#skipFinish46').onclick=standardWin46;$('#finishMode46').value=finishSettings46.mode;$('#finishMode46').onchange=e=>{finishSettings46.mode=e.target.value;saveFinish46()};
+  $('#techClose45').onclick=()=>closeTech45(true);$('#techP145').onclick=()=>{techWho45=0;buildTech45();};$('#techP245').onclick=()=>{techWho45=1;buildTech45();};$('#techFight45').onclick=()=>openTech45(0);$('#techSelect45').onclick=()=>openTech45(activeSlot===1?0:1);
+  $('#practice45').onclick=()=>practice45('execute');$('#confirm45').onclick=()=>practice45('confirm');$('#link45').onclick=()=>practice45('link');
+- document.addEventListener('keydown',e=>{if(techOpen45&&e.key==='Tab'){const els=[...$('#tech45').querySelectorAll('button:not([disabled]),a,summary')].filter(x=>x.offsetParent!==null);const first=els[0],last=els[els.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
++
+  document.addEventListener('click',e=>{const b=e.target.closest('.read-tech45');if(b)openTech45(b.closest('#p2Info')?1:0);});
+  $('#freeResource45').onchange=e=>{dojo.freeResource=e.target.checked;saveDojo();};
+  for(const b of $$('#touch45 button')){const held=new Map(),action=Object.keys(DEFAULT_BINDINGS48.p1).find(k=>DEFAULT_BINDINGS48.p1[k]===b.dataset.code),dispatch=(code,down,id)=>{const event=new KeyboardEvent(down?'keydown':'keyup',{code,key:code,bubbles:true,cancelable:true});event.cqcInputSource60='pointer:'+id;window.dispatchEvent(event);};const release=e=>{e.preventDefault();const code=held.get(e.pointerId);if(!code)return;held.delete(e.pointerId);dispatch(code,false,e.pointerId);};b.onpointerdown=e=>{e.preventDefault();if(held.has(e.pointerId))return;const code=bindings48.p1[action]||b.dataset.code;held.set(e.pointerId,code);b.setPointerCapture(e.pointerId);dispatch(code,true,e.pointerId);};b.onpointerup=release;b.onpointercancel=release;b.onlostpointercapture=release;}
+ 
+ }
+ 
+-wire45();try{const uid=localStorage.getItem('re-bow-v046-selected-finisher-fighter');const i=FIGHTERS.findIndex(f=>f.uid===uid);if(i>=0){p1=i;localStorage.removeItem('re-bow-v046-selected-finisher-fighter')}}catch{}
++function platformStatusR9(){const e=$('#platformStatusR9');if(e)e.textContent=safetyR9.diagnostics().messages.map(m=>m.text).join(' ');}
++window.addEventListener('re:platformstatus',platformStatusR9);
++wire45();platformStatusR9();try{const uid=localStorage.getItem('re-bow-v046-selected-finisher-fighter');const i=FIGHTERS.findIndex(f=>f.uid===uid);if(i>=0){p1=i;localStorage.removeItem('re-bow-v046-selected-finisher-fighter')}}catch{}
+ buildFilters();buildRoster();updateSides();
+ window.__CQC053Versus={fighters:FIGHTERS,stages:STAGES,finishers:FIN46,version:'0.53',visual:'RE_REFERENCE_RENDER',engine:Combat,
+ getState:()=>state,getCamera:()=>camera59,resetCamera:resetCamera59,getCoach:()=>coach59?.describe(),selectExercise:id=>{coach59?.select(id);refreshCoach59(true);return coach59?.describe();},getPresentation:()=>({frame:resultFrame59,defeat:window.CQC_DEFEAT_060?.describe(state,{localSlot:state?.a.ai||state?.options.mode==='local'?null:0,finishPending:!!finishWindow46||!!finishScene46,frame:resultFrame59,reducedMotion:!!state?.options.reducedMotion55})}),getMatchConfig:getMatchConfig59,restartMatch:restartMatch59,dojo,resetDojo,advance:advance43,pause:pause43,draw:()=>{if(state){drawGame();drawDojo($('#game').getContext('2d'));}},
+@@ -321,7 +379,7 @@ start:(a,b,st=0,mode='cpu')=>{const find=x=>FIGHTERS.findIndex(f=>f.uid===x||f.i
+ select:(a,b)=>{p1=typeof a==='number'?a:FIGHTERS.findIndex(x=>x.uid===a||x.id===a);p2=typeof b==='number'?b:FIGHTERS.findIndex(x=>x.uid===b||x.id===b);if(p1<0||p2<0)throw Error('Unknown fighter');buildRoster();updateSides();},
+ tech:(who=0,slot='special')=>{techSlot45=slot;openTech45(who);},closeTech:closeTech45,practice:practice45,
+ gallery:(i)=>{galleryIndex=i;$('#openGallery').click()},openFinishers:openFinishers46,beginFinisher:()=>{if(!state?.finished)return false;return beginFinishWindow46(state.winner===0?state.a:state.b)},startFinisher:(i=0)=>{if(state?.finished&&!finishWindow46)beginFinishWindow46(state.winner===0?state.a:state.b);startFinisher46(i)},setFinisherMode:(mode='stylized')=>{finishSettings46.mode=['off','stylized','cinematic'].includes(mode)?mode:'stylized';const select=$('#finishMode46');if(select)select.value=finishSettings46.mode;saveFinish46();return finishSettings46.mode},getFinisherState:()=>({window:finishWindow46,scene:finishScene46,settings:finishSettings46,progress:finishProgress46}),drawPortrait,
+-getBindings:getBindings48,setBinding:setBinding48,resetBindings:resetBindings48,getGamepads:()=>[...(navigator.getGamepads?.()||[])].map((g,i)=>g?{index:i,id:g.id,connected:g.connected,mapping:g.mapping}:null).filter(Boolean),
++getBindings:getBindings48,setBinding:setBinding48,resetBindings:resetBindings48,getPlatformStatus:()=>safetyR9.diagnostics(),getGamepads:()=>safetyR9.gamepads().map((g,i)=>g?{index:i,id:g.id,connected:g.connected,mapping:g.mapping}:null).filter(Boolean),
+ getReplayState:getReplayState60,getReplays:replayHistory48,clearReplays:clearReplays48,getLastReplay:()=>replay48.last,startReplay:(rep)=>beginReplay48(rep,null),startGhost:(rep,ghostSlot=1)=>beginReplay48(rep,ghostSlot)};
+ window.__CQC053Versus.aiProfiles=AI_PROFILES49;window.__CQC053Versus.mutators=MUTATORS49;window.__CQC048Versus=window.__CQC053Versus;window.__V040=window.__CQC053Versus;window.__V043=window.__CQC053Versus;window.__CQC044Versus=window.__CQC053Versus;window.__CQC045Versus=window.__CQC053Versus;window.__CQC046Versus=window.__CQC053Versus;window.__CQC047Versus=window.__CQC053Versus;
+ const story55=new URLSearchParams(location.search).get('embed')==='story55'||window.frameElement?.dataset?.story55==='1',link55={token:null,starts:0,results:0,rejected:0};const q48=new URLSearchParams(location.search),externalEmbed48=story55||['arcade','battle','replay','academy','story55'].includes(q48.get('embed'))||window.frameElement?.dataset?.arcade==='1';
+diff --git a/tests/browser-audit-r9.mjs b/tests/browser-audit-r9.mjs
+new file mode 100644
+index 0000000..c10b49b
+--- /dev/null
++++ b/tests/browser-audit-r9.mjs
+@@ -0,0 +1,33 @@
++/** Real HTTP and browser keyboard/audio. Injected storage faults, policy header,
++ * accelerated CPU simulation and synthetic lifecycle events are labelled. */
++import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import{spawn}from'node:child_process';import{fileURLToPath}from'node:url';import{chromium}from'playwright';
++const R=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),out=path.join(R,'qa-audit-r9'),checks=[];fs.mkdirSync(out,{recursive:true});
++const port=5199,base='http://127.0.0.1:'+port,server=spawn(process.execPath,['scripts/dev.mjs'],{cwd:R,env:{...process.env,RE_BOW_PORT:String(port)},stdio:'ignore'});let browser;
++const cfg={p1:'re3r-nemesis',p2:'re1-hunter',mode:'local',rounds:2,seconds:99,finishers:'stylized'};
++async function ready(){for(let i=0;i<90;i++){try{if((await fetch(base+'/index.html')).ok)return;}catch{}await new Promise(r=>setTimeout(r,100));}throw Error('HTTP server missing');}
++async function run(id,width,fn){try{const detail=await fn();checks.push({id,width,pass:true,...detail});console.log('PASS '+id+' '+width);}catch(e){checks.push({id,width,pass:false,error:e.stack});console.error(e.stack);throw e;}}
++try{
++ await ready();browser=await chromium.launch({headless:true,...(process.env.CHROME_BIN?{executablePath:process.env.CHROME_BIN}:{}),args:['--no-sandbox']});
++ for(const width of [1440,390]){
++  let ctx=await browser.newContext({viewport:{width,height:1000}}),page=await ctx.newPage(),errors=[];
++  page.on('pageerror',e=>errors.push(e.message));
++  // Actual Permissions Policy on this test response; never shipped in the game.
++  await ctx.route('**/modules/versus.html',async route=>{const response=await route.fetch();await route.fulfill({response,headers:{...response.headers(),'permissions-policy':'gamepad=()'}});});
++  await page.addInitScript(()=>{if(!sessionStorage.getItem('r9Injected')){localStorage.setItem('re-bow-v048-bindings','{"p1":"wrong","p2":"wrong"}');localStorage.setItem('re-bow-v046-finishers','{"done":null,"history":[]}');localStorage.setItem('r9CampaignSentinel','unchanged');sessionStorage.setItem('r9Injected','yes');}});
++  await page.goto(base+'/modules/versus.html',{waitUntil:'networkidle'});await page.evaluate(c=>__CQC053Versus.startExternal(c),cfg);
++  await run('AUD-02-03',width,async()=>{await page.waitForFunction(()=>__CQC053Versus.getState().phase==='fight');assert(await page.evaluate(()=>__CQC053Versus.getPlatformStatus().gamepadDenied));assert.equal(await page.evaluate(()=>__CQC053Versus.getBindings().p1.r),'ArrowRight');const before=await page.evaluate(()=>__CQC053Versus.getState().a.x);await page.keyboard.down('ArrowRight');await page.waitForFunction(x=>__CQC053Versus.getState().a.x>x,before);await page.keyboard.up('ArrowRight');assert.equal(await page.evaluate(()=>localStorage.getItem('r9CampaignSentinel')),'unchanged');return{actualPolicyDenied:true,corruptPreferencesInjected:true,nativeKeyboardWorked:true};});
++  await run('AUD-01',width,async()=>{await page.click('#pauseBtn');assert.equal(await page.evaluate(()=>document.activeElement.id),'resume43');await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),'resume43');await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement.id),'game');await page.keyboard.press('F1');const first=await page.evaluate(()=>document.activeElement.id);await page.keyboard.press('Tab');assert(await page.evaluate(()=>!!document.activeElement.closest('#tech45')));assert.notEqual(await page.evaluate(()=>document.activeElement.id),first);await page.keyboard.press('Shift+Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),first);await page.screenshot({path:path.join(out,'techniques-clavier-'+width+'.png')});await page.keyboard.press('Escape');assert.equal(await page.evaluate(()=>document.activeElement.id),'game');assert(!await page.evaluate(()=>__CQC053Versus.diagnostics().paused));return{nativeTab:true,nativeShiftTab:true,nativeEnter:true,focusRestored:true};});
++  await run('AUD-04',width,async()=>{const r=await page.evaluate(()=>{const a=__CQC053Versus;a.pause(true);const s=a.getState();s.finished=true;s.winner=0;s.a.wins=2;s.b.life=0;a.beginFinisher();a.startFinisher(0);a.startFinisher(1);return{scene:!!a.getFinisherState().scene,history:a.getFinisherState().progress.history.length};});assert(r.scene);assert.equal(r.history,1);assert.deepEqual(errors,[]);return{preparedFinalVerdict:true,corruptDoneRecovered:true,duplicateCredit:false};});
++  await ctx.close();
++  ctx=await browser.newContext({viewport:{width,height:1000}});page=await ctx.newPage();errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/catalog-duel.html',{waitUntil:'networkidle'});
++  await run('AUD-05',width,async()=>{await page.evaluate(()=>{document.getElementById('trialMode').value='cpu';RE_CATALOG_DUEL.reset(true);RE_CATALOG_DUEL.tick(7000);});assert(await page.evaluate(()=>RE_CATALOG_DUEL.getState().finished));const combat=await page.evaluate(()=>JSON.stringify(RE_CATALOG_DUEL.getState()));await page.waitForFunction(()=>RE_CATALOG_DUEL.getPresentation().frame>=90);await page.click('#trialPause');const tick=await page.evaluate(()=>RE_CATALOG_DUEL.getPresentation().frame);await page.waitForTimeout(140);assert.equal(await page.evaluate(()=>RE_CATALOG_DUEL.getPresentation().frame),tick);assert.equal(await page.evaluate(()=>JSON.stringify(RE_CATALOG_DUEL.getState())),combat);assert.match(await page.locator('#trialCommandState').textContent(),/SORTIE DU VAINQUEUR|DUEL INDÉCIS/);await page.click('#trialStep');assert.equal(await page.evaluate(()=>RE_CATALOG_DUEL.getPresentation().frame),tick+1);assert.equal(await page.evaluate(()=>localStorage.length),0);await page.screenshot({path:path.join(out,'outro-pause-'+width+'.png')});assert.deepEqual(errors,[]);return{naturalCPUResult:true,simulationAccelerated:true,finalFrame:tick,presentationPause:true,combatFrozen:true};});await ctx.close();
++  // Native history navigation is tested under Playwright defaults. Playwright
++  // does not support BFCache lifecycle tracking; persisted events are tested
++  // explicitly below, without claiming a real BFCache restoration.
++  ctx=await browser.newContext({viewport:{width,height:1000}});page=await ctx.newPage();errors=[];page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>{window.__r9Shows=[];addEventListener('pageshow',e=>window.__r9Shows.push(e.persisted));});await page.goto(base+'/modules/versus.html',{waitUntil:'networkidle'});
++  await run('AUD-06',width,async()=>{await page.click('#selectScreen .audio-open58');await page.click('#audioToggle58');await page.waitForFunction(()=>__CQC053Versus.host.audio.diagnostics().unlocked);await page.click('#audioClose58');await page.evaluate(c=>__CQC053Versus.startExternal(c),cfg);await page.goto(base+'/index.html',{waitUntil:'networkidle'});await page.goBack({waitUntil:'load'});await page.waitForFunction(()=>!!window.__CQC053Versus);const persisted=await page.evaluate(()=>window.__r9Shows.includes(true));const disposed=await page.evaluate(()=>__CQC053Versus.host.audio.diagnostics().disposed);assert.equal(disposed,false);
++   // Regardless of BFCache eligibility, verify the root failure using the real
++   // Web Audio instance and explicitly synthetic persisted events.
++   await page.evaluate(c=>__CQC053Versus.startExternal(c),cfg);await page.evaluate(()=>{dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));});assert(await page.evaluate(()=>__CQC053Versus.diagnostics().paused));assert(!await page.evaluate(()=>__CQC053Versus.host.audio.diagnostics().disposed));await page.click('#fightScreen .audio-open58');await page.click('#audioToggle58');await page.waitForFunction(()=>__CQC053Versus.host.audio.diagnostics().unlocked);await page.screenshot({path:path.join(out,'audio-reactivable-'+width+'.png')});assert.deepEqual(errors,[]);return{actualAudioContext:true,trustedButtonUnlock:true,actualHistoryNavigation:true,actualBFCache:persisted,syntheticPersistedRegression:true};});await ctx.close();
++ }
++}catch(e){process.exitCode=1;if(!checks.some(x=>!x.pass))checks.push({pass:false,error:e.stack});console.error(e.stack);}finally{await browser?.close();server.kill('SIGTERM');const r={suite:'audit-r9-http',passed:checks.filter(x=>x.pass).length,failed:checks.filter(x=>!x.pass).length,physicalDevices:false,checks};fs.writeFileSync(path.join(out,'BROWSER_AUDIT_R9_RESULTS.json'),JSON.stringify(r,null,2)+'\n');console.log(JSON.stringify({passed:r.passed,failed:r.failed}));}
+diff --git a/tests/r8-baseline.mjs b/tests/r8-baseline.mjs
+index 1327ebd..57892ed 100644
+--- a/tests/r8-baseline.mjs
++++ b/tests/r8-baseline.mjs
+@@ -1,4 +1,5 @@
++import {r9Expected} from './r9-baseline.mjs';
+ /* Historical expectations are preserved; only the documented R8 successor pair
+  * may replace a known digest. No blanket skip of preservation checks. */
+ import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
+-export function r8Expected(root,file,previous){const p=path.join(root,'docs/SEQUENCES_R8_CHANGES.json');if(!fs.existsSync(p))return previous;const e=JSON.parse(fs.readFileSync(p,'utf8')).changed[file];if(!e)return previous;assert.equal(e.before,previous,'Unexpected R8 baseline '+file);return e.after;}
++export function r8Expected(root,file,previous){const p=path.join(root,'docs/SEQUENCES_R8_CHANGES.json');if(!fs.existsSync(p))return r9Expected(root,file,previous);const e=JSON.parse(fs.readFileSync(p,'utf8')).changed[file];if(!e)return r9Expected(root,file,previous);assert.equal(e.before,previous,'Unexpected R8 baseline '+file);return r9Expected(root,file,e.after);}
+diff --git a/tests/r9-baseline.mjs b/tests/r9-baseline.mjs
+new file mode 100644
+index 0000000..095adbe
+--- /dev/null
++++ b/tests/r9-baseline.mjs
+@@ -0,0 +1,2 @@
++import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';
++export function r9Expected(root,file,previous){const p=path.join(root,'docs/AUDIT_R9_CHANGES.json');if(!fs.existsSync(p))return previous;const e=JSON.parse(fs.readFileSync(p,'utf8')).changed[file];if(!e)return previous;assert.equal(e.before,previous,'Unexpected R9 predecessor '+file);return e.after;}
+diff --git a/tests/reproduce-audit-r8-r9.cjs b/tests/reproduce-audit-r8-r9.cjs
+new file mode 100644
+index 0000000..a0be49e
+--- /dev/null
++++ b/tests/reproduce-audit-r8-r9.cjs
+@@ -0,0 +1,14 @@
++/* Verify the six original audit symptoms against an exact archived R8 tree. */
++const fs=require('fs'),path=require('path'),R=path.resolve(process.argv[2]),out=path.resolve(process.argv[3]||'.');
++const{loadGame}=require(path.join(R,'tests/engine-vm.cjs')),checks=[];
++const cfg={p1:'re3r-nemesis',p2:'re1-hunter',mode:'local',rounds:2,seconds:99,finishers:'stylized'};
++async function check(id,fn,storage,page='modules/versus.html'){const e=await loadGame(path.join(R,page),{storage});try{checks.push({id,...await fn(e,e.api())});}finally{e.dispose();}}
++(async()=>{
++await check('AUD-01',(e,a)=>{a.startExternal(cfg);e.key('F1');const before=e.document.activeElement;const event=new e.window.KeyboardEvent('keydown',{key:'Tab',code:'Tab',target:before});e.window.dispatchEvent(event);return{reproduced:event.defaultPrevented&&e.document.activeElement===before};});
++await check('AUD-02',(e,a)=>{e.window.navigator.getGamepads=()=>{const x=Error('Injected policy denial');x.name='SecurityError';throw x;};try{a.startExternal(cfg);return{reproduced:false};}catch(x){return{reproduced:x.name==='SecurityError',injection:'Gamepad policy denial'};}});
++await check('AUD-03',(e,a)=>({reproduced:typeof a.getBindings().p1==='string',injection:'invalid persisted bindings'}),new Map([['re-bow-v048-bindings','{"p1":"wrong","p2":"wrong"}']]));
++await check('AUD-04',(e,a)=>{a.startExternal(cfg);const s=a.getState();s.finished=true;s.winner=0;s.a.wins=2;s.b.life=0;try{a.beginFinisher();a.startFinisher(0);return{reproduced:false};}catch(x){return{reproduced:/null/.test(x.message),injection:'prepared verdict + done:null'};}},new Map([['re-bow-v046-finishers','{"done":null,"history":[]}']]));
++await check('AUD-05',(e)=>{const a=e.window.RE_CATALOG_DUEL,s=a.getState(),seen=[],M=e.window.RE_MATCH_SEQUENCES;e.window.RE_MATCH_SEQUENCES={...M,pose:(s,p,o)=>{seen.push(o.finalTick);return M.pose(s,p,o);}};s.finished=true;s.winner=0;a.tick(1);for(let i=0;i<120;i++){e.window.dispatchEvent({type:'re:assetstatus'});e.tick(17);}return{reproduced:seen.length>0&&seen.every(x=>x===0),injection:'prepared verdict',renderSamples:seen.length};},undefined,'catalog-duel.html');
++await check('AUD-06',(e,a)=>{a.startExternal(cfg);e.window.dispatchEvent({type:'pagehide',persisted:true});e.window.dispatchEvent({type:'pageshow',persisted:true});a.restartMatch();return{reproduced:a.host.audio.diagnostics().disposed,injection:'synthetic persisted lifecycle'};});
++fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'AUDIT_R8_BEFORE_R9.json'),JSON.stringify({baseCommit:'ba4e3cc82f2c9af7c7324420a0cc4409c599fd1a',reproduced:checks.filter(c=>c.reproduced).length,checks},null,2)+'\n');console.log(checks);if(checks.length!==6||checks.some(c=>!c.reproduced))process.exitCode=1;
++})().catch(e=>{console.error(e.stack);process.exitCode=1;});
+diff --git a/tests/verify-audit-r9.mjs b/tests/verify-audit-r9.mjs
+new file mode 100644
+index 0000000..7a3136f
+--- /dev/null
++++ b/tests/verify-audit-r9.mjs
+@@ -0,0 +1,51 @@
++/** R9 audit closures. Fault injection and prepared verdicts are explicitly marked.
++ * Full integration uses the repository's controlled DOM/native Canvas harness. */
++import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import assert from 'node:assert/strict';import crypto from 'node:crypto';import{createRequire}from'node:module';import{fileURLToPath}from'node:url';
++const R=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),read=p=>fs.readFileSync(path.join(R,p),'utf8'),copy=x=>JSON.parse(JSON.stringify(x)),checks=[];
++const box={navigator:{},console,CustomEvent:class{constructor(type,o){this.type=type;this.detail=o?.detail;}},dispatchEvent(){}};box.globalThis=box;vm.createContext(box);vm.runInContext(read('src/platform-safety-r9.js'),box);
++const S=box.RE_PLATFORM_SAFETY;
++const defaults={p1:{left:'ArrowLeft',right:'ArrowRight',light:'KeyJ'},p2:{left:'KeyA',right:'KeyD',light:'KeyF'}};
++const profiles={one:{fighterName:'Fixture',finishers:[{id:'one::fin1',name:'Fixture conclusion'}]}},date='2026-10-18T12:00:00.000Z';
++async function test(id,name,fn){try{const detail=await fn();checks.push({id,name,pass:true,detail});console.log('PASS '+id+' '+name);}catch(e){checks.push({id,name,pass:false,error:e.stack});console.error('FAIL '+id+' '+name+'\n'+e.stack);}}
++await test('AUD-03','Malformed bindings repair to usable defaults without modifying their input',()=>{for(const raw of ['wrong',[],2,false,{p1:null,p2:'bad'},{p1:{left:'Tab'},p2:[]}]){const old=JSON.stringify(raw),v=S.bindings(raw,defaults);assert.deepEqual(copy(v.value),defaults);assert(v.repaired);assert.equal(JSON.stringify(raw),old);}});
++await test('AUD-03','Valid individual remaps survive and missing actions inherit defaults',()=>{const v=S.bindings({p1:{light:'KeyZ'},p2:{}},defaults);assert.equal(v.value.p1.light,'KeyZ');assert.equal(v.value.p1.right,'ArrowRight');assert.equal(v.value.p2.light,'KeyF');assert(!v.repaired);});
++await test('AUD-03','Reserved, oversized and duplicate codes cannot silently disable another action',()=>{for(const code of ['Tab','Escape','Enter','F1','KeyZZ','KeyJ'.repeat(100),null,{},'__proto__'])assert(!S.validCode(code));const v=S.bindings({p1:{light:'ArrowRight'},p2:{}},defaults);assert(v.repaired);assert.deepEqual(copy(v.value),defaults);});
++await test('AUD-04','Malformed conclusion objects normalize before a scene may be published',()=>{for(const raw of [{done:null,history:[]},{done:[],history:'bad'},[],42,'wrong'])assert.deepEqual(copy(S.finishProgress(raw,profiles).value),{done:{},history:[]});});
++await test('AUD-04','Valid history survives and unknown ids/dates cannot enter the repaired ledger',()=>{const value={done:{'one::fin1':date,bad:date},history:[{id:'one::fin1',date,fighter:'untrusted',name:'untrusted'},{id:'bad',date}]};const v=S.finishProgress(value,profiles).value;assert.deepEqual(Object.keys(v.done),['one::fin1']);assert.equal(v.history.length,1);assert.equal(v.history[0].name,'Fixture conclusion');assert.equal(value.history[0].name,'untrusted');assert.equal(S.finishProgress({done:{},history:Array(300).fill(value.history[0])},profiles).value.history.length,120);});
++await test('AUD-04','Finisher settings reject infinite duration and preserve valid choices',()=>{for(const window of [null,'300',0,-2,1e99,Infinity])assert.equal(S.finishSettings({window}).window,300);assert.deepEqual(copy(S.finishSettings({window:600,mode:'off',captions:false})),{window:600,mode:'off',captions:false});});
++await test('AUD-02','Gamepad denial is contained once, then optional retry can recover it',()=>{let calls=0;box.navigator.getGamepads=()=>{calls++;throw Error('SecurityError fixture');};for(let k=0;k<100;k++)assert.equal(S.gamepads().length,0);assert.equal(calls,1);assert(S.diagnostics().gamepadDenied);box.navigator.getGamepads=()=>[];assert.equal(S.retryGamepads().length,0);assert(!S.diagnostics().gamepadDenied);});
++await test('AUD-02','Absent API, sparse arrays and disconnected or malformed gamepads remain safe',()=>{delete box.navigator.getGamepads;assert.equal(S.gamepads().length,0);box.navigator.getGamepads=()=>[null,{index:1,id:'test',connected:false,axes:[NaN,Infinity,.5],buttons:[null,{pressed:true}]}];const p=S.gamepads();assert.equal(p[0],null);assert.equal(p[1].connected,false);assert.deepEqual(copy(p[1].axes),[0,0,.5]);assert.equal(p[1].buttons[0].pressed,false);box.navigator.getGamepads=()=>({length:100000});assert.equal(S.gamepads().length,0);});
++await test('AUD-03','Malformed JSON and unavailable storage report fallback without any write',()=>{let writes=0;box.localStorage={getItem:()=>'{',setItem(){writes++;}};assert.equal(S.readPreference('test'),undefined);box.localStorage.getItem=()=>{throw Error('storage denied');};assert.equal(S.readPreference('test2'),undefined);assert.equal(writes,0);assert(S.diagnostics().messages.some(m=>m.id==='pref:test'));});
++if(!process.argv.includes('--pure')){
++const require=createRequire(import.meta.url),{loadGame}=require('./engine-vm.cjs');
++const cfg={p1:'re3r-nemesis',p2:'re1-hunter',mode:'local',rounds:2,seconds:99,finishers:'stylized'};
++async function main(fn,storage){const e=await loadGame(path.join(R,'modules/versus.html'),{storage});try{await fn(e,e.api());}finally{e.dispose();}}
++function key(e,code,opts={}){const k=new e.window.KeyboardEvent('keydown',{key:code,code,target:e.document.activeElement,...opts});e.window.dispatchEvent(k);return k;}
++function verdict(api){const s=api.getState();s.finished=true;s.winner=0;s.a.wins=2;s.b.life=0;return s;}
++await test('AUD-01','Pause Tab stays in its menu; Enter and Space retain native button activation',()=>main((e,a)=>{a.startExternal(cfg);a.pause(true);const resume=e.document.getElementById('resume43');resume.focus();key(e,'Tab');assert.equal(e.document.activeElement,resume);assert(!key(e,'Enter').defaultPrevented);assert(!key(e,'Space').defaultPrevented);const s=a.getState(),before=JSON.stringify(s);key(e,'KeyJ');a.advance(100);assert.equal(JSON.stringify(s),before);resume.click();assert(!a.diagnostics().paused);assert.equal(e.document.activeElement.id,'game');}));
++await test('AUD-01','Techniques Tab and Shift+Tab move inside the modal and Escape restores the arena',()=>main((e,a)=>{a.startExternal(cfg);key(e,'F1');assert(a.diagnostics().paused);const first=e.document.activeElement;key(e,'Tab');assert.notEqual(e.document.activeElement,first);assert(e.document.activeElement.closest('#tech45'));key(e,'Tab',{shiftKey:true});assert.equal(e.document.activeElement,first);key(e,'Escape');assert(!a.diagnostics().paused);assert.equal(e.document.activeElement.id,'game');}));
++await test('AUD-01','A modal opened from pause returns to pause rather than restarting combat',()=>main((e,a)=>{a.startExternal(cfg);a.pause(true);key(e,'F1');key(e,'Escape');assert(a.diagnostics().paused);assert.equal(e.document.activeElement.id,'resume43');key(e,'Escape');assert(!a.diagnostics().paused);}));
++await test('AUD-01','F2 uses its own focus sequence and guarded browser modifiers cannot fire attacks',()=>main((e,a)=>{a.startExternal(cfg);key(e,'F2');key(e,'Tab');assert(e.document.activeElement.closest('#finishers46'));key(e,'Escape');a.getState().phase='fight';a.getState().phaseT=0;const starts=a.getState().a.stats.starts;key(e,'KeyJ',{ctrlKey:true});a.advance(17);assert.equal(a.getState().a.stats.starts,starts);}));
++await test('AUD-02','Denied gamepad cannot leave a half-started controller and keyboard still moves',()=>main((e,a)=>{let reads=0;e.window.navigator.getGamepads=()=>{reads++;const x=Error('Policy test');x.name='SecurityError';throw x;};assert.doesNotThrow(()=>a.startExternal(cfg));const s=a.getState();s.phase='fight';s.phaseT=0;const x=s.a.x;key(e,'ArrowRight');for(let k=0;k<20;k++)a.advance(17);e.key('ArrowRight',false);assert(s.a.x>x);assert.equal(reads,1);assert.equal(a.getGamepads().length,0);assert.match(e.document.getElementById('platformStatusR9').textContent,/Manette indisponible/);}));
++await test('AUD-03','Corrupt persisted mappings load repaired controls without deleting campaign data',()=>main((e,a)=>{a.startExternal(cfg);assert.equal(a.getBindings().p1.r,'ArrowRight');assert.equal(e.storage.get('campaign'),'preserved');assert.match(e.document.getElementById('platformStatusR9').textContent,/Raccourcis invalides/);assert(!a.setBinding(0,'r','Tab'));assert(!a.setBinding(2,'r','KeyZ'));assert(a.setBinding(0,'r','KeyZ'));assert.equal(a.getBindings().p1.r,'KeyZ');},new Map([['re-bow-v048-bindings','{"p1":"wrong","p2":"wrong"}'],['campaign','preserved']])));
++await test('AUD-04','Corrupt done:null no longer throws after scene creation and credit is not duplicated',()=>main((e,a)=>{a.startExternal(cfg);verdict(a);assert(a.beginFinisher());assert.doesNotThrow(()=>a.startFinisher(0));const scene=a.getFinisherState().scene;assert(scene);assert.equal(a.getFinisherState().progress.history.length,1);a.startFinisher(1);assert.equal(a.getFinisherState().scene,scene);assert.equal(a.getFinisherState().progress.history.length,1);},new Map([['re-bow-v046-finishers','{"done":null,"history":[]}']])));
++await test('AUD-04','Storage write refusal keeps a valid single conclusion in memory and reports the limit',()=>main((e,a)=>{e.window.localStorage.setItem=()=>{throw Error('quota fixture');};a.startExternal(cfg);verdict(a);a.beginFinisher();a.startFinisher(0);assert(a.getFinisherState().scene);assert.equal(a.getFinisherState().progress.history.length,1);assert.match(e.document.getElementById('platformStatusR9').textContent,/uniquement en mémoire/);}));
++await test('AUD-04','Directly damaged in-memory history is repaired before changing the conclusion window',()=>main((e,a)=>{a.startExternal(cfg);verdict(a);a.getFinisherState().progress.done=null;a.getFinisherState().progress.history='broken';a.beginFinisher();a.startFinisher(0);assert.equal(a.getFinisherState().progress.history.length,1);}));
++await test('AUD-06','Persisted page lifecycle retains one useful audio host and one paused render loop',()=>main((e,a)=>{a.startExternal(cfg);e.window.dispatchEvent({type:'pagehide',persisted:true});assert.equal(a.host.audio.diagnostics().disposed,false);assert.equal(e.rafs.size,0);e.window.dispatchEvent({type:'pageshow',persisted:true});e.window.dispatchEvent({type:'pageshow',persisted:true});assert.equal(e.rafs.size,1);assert(a.diagnostics().paused);const frame=a.getState().frame;e.tick(1000);assert.equal(a.getState().frame,frame);a.restartMatch();assert.equal(a.host.audio.diagnostics().disposed,false);assert.equal(e.rafs.size,1);}));
++await test('AUD-06','Discarded page disposes audio permanently instead of leaking its context',()=>main((e,a)=>{a.startExternal(cfg);e.window.dispatchEvent({type:'pagehide',persisted:false});assert.equal(a.host.audio.diagnostics().disposed,true);}));
++async function trial(fn){const e=await loadGame(path.join(R,'catalog-duel.html'));try{await fn(e,e.window.RE_CATALOG_DUEL);}finally{e.dispose();}}
++function completeTrial(e,a){e.document.getElementById('trialMode').value='cpu';a.reset(true);a.tick(7000);assert(a.getState().finished);return JSON.stringify(a.getState());}
++await test('AUD-05','Natural full-health CPU end advances victory to outro without advancing combat or replay',()=>trial((e,a)=>{const before=completeTrial(e,a),replay=JSON.stringify(a.exportReplay());for(let i=0;i<20;i++)a.advancePresentation(100);assert(a.getPresentation().frame>=90);assert.equal(a.getPresentation().description.state,a.getState().winner===-1?'matchDraw':'outro');assert.equal(JSON.stringify(a.getState()),before);assert.equal(JSON.stringify(a.exportReplay()),replay);assert.equal(e.storage.size,0);}));
++await test('AUD-05','Final sequence pauses, steps by one tick, resumes and has a bounded duration',()=>trial((e,a)=>{completeTrial(e,a);e.document.getElementById('trialPause').click();assert(a.getPresentation().paused);a.advancePresentation(100);assert.equal(a.getPresentation().frame,0);e.document.getElementById('trialStep').click();assert.equal(a.getPresentation().frame,1);e.document.getElementById('trialPause').click();for(let i=0;i<110;i++)a.advancePresentation(100);assert.equal(a.getPresentation().frame,a.getPresentation().max);assert(a.getPresentation().paused);}));
++await test('AUD-05','Replay seek/restart resets only presentation and a rejected import preserves both states',()=>trial((e,a)=>{completeTrial(e,a);const v=a.exportReplay();a.installReplay(v);a.tick(v.frames);assert(a.getState().finished);const seek=e.document.getElementById('trialReplaySeek');seek.value=String(v.frames);seek.dispatchEvent({type:'change'});assert.equal(a.getPresentation().frame,0);assert(a.getPresentation().paused);e.document.getElementById('trialPause').click();a.advancePresentation(100);const before=JSON.stringify(a.getState()),p=copy(a.getPresentation());assert.throws(()=>a.installReplay('{'));assert.equal(JSON.stringify(a.getState()),before);assert.deepEqual(copy(a.getPresentation()),p);e.document.getElementById('trialReplayRestart').click();assert.equal(a.getState().frame,0);assert(!a.getPresentation().active);}));
++await test('AUD-05','Focus loss freezes final presentation, and a partial recording never becomes a final sequence',()=>trial((e,a)=>{a.reset(true);a.tick(20);const v=a.exportReplay();a.installReplay(v);a.tick(v.frames);assert(!a.getPresentation().active);assert.equal(a.getPresentation().frame,0);completeTrial(e,a);e.window.dispatchEvent({type:'blur'});const before=a.getPresentation().frame;for(let k=0;k<30;k++)a.advancePresentation(100);assert.equal(a.getPresentation().frame,before);}));
++}
++// Pure audio lifecycle with a declared minimal Web Audio fixture; real browser
++// trusted unlock and actual AudioContext are exercised in browser-audit-r9.mjs.
++await test('AUD-06','Audio parking suspends rather than disposes, preserves volumes and can unlock again',async()=>{
++ const ctx={console};ctx.globalThis=ctx;vm.createContext(ctx);vm.runInContext(read('src/combat-audio-v060.js'),ctx);
++ let instances=0;class Audio{constructor(){instances++;this.state='running';this.destination={};this.currentTime=0;this.sampleRate=8000;}createGain(){return{gain:{value:1},connect(){},disconnect(){}};}suspend(){this.state='suspended';return Promise.resolve();}resume(){this.state='running';return Promise.resolve();}close(){this.state='closed';return Promise.resolve();}}
++ const a=ctx.CQC_AUDIO_058.create({AudioContext:Audio,settings:{master:.4,effects:.3,ambience:.2}});assert(await a.unlock({type:'click',isTrusted:true}));await a.park();assert(!a.diagnostics().disposed);assert.equal(a.diagnostics().contextState,'suspended');assert.equal(a.diagnostics().settings.master,.4);assert(await a.unlock({type:'click',isTrusted:true}));assert.equal(instances,1);assert.equal(a.diagnostics().voices,0);a.dispose();assert(!await a.unlock({type:'click',isTrusted:true}));
++});
++await test('PRESERVATION','All fighter definitions, art and stage assets remain byte-identical to R8',()=>{const m=JSON.parse(read('docs/AUDIT_R9_PRESERVATION.json'));for(const[file,expected]of Object.entries(m.files))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(R,file))).digest('hex'),expected,file);const assets=[];function walk(dir){for(const d of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,d.name);if(d.isDirectory())walk(p);else assets.push(p);}}walk(path.join(R,'assets'));const h=crypto.createHash('sha256');for(const p of assets.sort())h.update(path.relative(R,p).split(path.sep).join('/')+'\0'+crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex')+'\n');assert.equal(assets.length,m.assetCount);assert.equal(h.digest('hex'),m.assetSetSha256);return{files:Object.keys(m.files).length,assets:assets.length};});
++const report={suite:'audit-closures-r9',baseCommit:'ba4e3cc82f2c9af7c7324420a0cc4409c599fd1a',passed:checks.filter(t=>t.pass).length,failed:checks.filter(t=>!t.pass).length,pureOnly:process.argv.includes('--pure'),scope:'Real source; controlled DOM and declared policy/storage failures/prepared final verdicts. No new art or canon claim.',checks};fs.writeFileSync(path.join(R,process.argv.includes('--pure')?'docs/AUDIT_R9_PURE_TESTS.json':'docs/AUDIT_R9_TESTS.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:report.passed,failed:report.failed}));if(report.failed)process.exitCode=1;
