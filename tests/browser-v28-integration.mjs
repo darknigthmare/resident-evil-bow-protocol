@@ -1,5 +1,6 @@
-/** Shared gallery recipe: V28 by default, V29 only with --release=V29.
+/** Shared gallery recipe: V28 by default, V29/V30 only with their explicit --release options.
  * V29 extends this V28 recipe and moves the unknown-lot sentinel to V99; old reports are untouched.
+ * V30 adds its own closed profile and V29/V30 navigation to this same recipe; historical reports stay unchanged.
  * V27 uses its unchanged separate recipe. Invalid-resource/scheduling fixtures never rewrite real media. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -12,9 +13,9 @@ import {fileURLToPath} from 'node:url';
 const checkout = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argument = name => process.argv.find(value => value.startsWith(name + '='))?.slice(name.length + 1);
 const release = argument('--release') ?? 'V28';
-assert(['V28', 'V29'].includes(release), 'This shared recipe accepts only V28 or V29; V27 has its own unchanged recipe.');
-const previousRelease = release === 'V29' ? 'V28' : 'V27';
-const knownReleases = ['V27', 'V28', 'V29'];
+assert(['V28', 'V29', 'V30'].includes(release), 'This shared recipe accepts only V28, V29 or V30; V27 has its own unchanged recipe.');
+const previousRelease = {V28: 'V27', V29: 'V28', V30: 'V29'}[release];
+const knownReleases = ['V27', 'V28', 'V29', 'V30'];
 const owner = 'rec-' + release.toLowerCase(), previousOwner = 'rec-' + previousRelease.toLowerCase();
 const evidenceDirectory = 'qa-' + release.toLowerCase();
 const root = path.resolve(checkout, argument('--root') || '.');

@@ -7,7 +7,8 @@ import {releaseProfile, validateManifest, localPath, loadManifest, AssetImage, f
 const v27 = JSON.parse(await readFile(new URL('../modules/rec-content-v27/manifest.json', import.meta.url), 'utf8'));
 // V29 explicitly extends this recipe. V99 replaces the formerly unknown V29 sentinel;
 // historical V28 reports are not rewritten or described as byte-identical to this test.
-const knownReleases = ['V27', 'V28', 'V29'];
+// V30 adds a fourth explicit profile and the actual new registry; old reports stay untouched.
+const knownReleases = ['V27', 'V28', 'V29', 'V30'];
 // Explicit test fixture only. It never writes a replacement registry or claims a generated asset.
 const fixture = release => {
   const manifest = structuredClone(v27), profile = releaseProfile(release);
@@ -16,7 +17,7 @@ const fixture = release => {
   return manifest;
 };
 
-test('known immutable profiles preserve the V27 defaults and separate V28/V29 schema, paths and budget owner', () => {
+test('known immutable profiles preserve the V27 defaults and separate V28/V29/V30 schema, paths and budget owner', () => {
   assert.equal(releaseProfile(), releaseProfile('V27'));
   for (const release of knownReleases) {
     const profile = releaseProfile(release);
@@ -115,7 +116,7 @@ test('an image reader refuses another lot before fetch or decode, and unknown co
   } finally {globalThis.fetch = original;}
 });
 
-test('V28 and V29 retain the same explicit certification, identity, integrity and source restrictions', () => {
+test('V28, V29 and V30 retain the same explicit certification, identity, integrity and source restrictions', () => {
   const mutations = [
     manifest => {manifest.assets[0].id = 123;},
     manifest => {manifest.assets[0].sha256 = 123;},
@@ -128,22 +129,23 @@ test('V28 and V29 retain the same explicit certification, identity, integrity an
   for (const flag of ['combatAdmission', 'canonicalFidelityCertified', 'originalGameFrames', 'nativeAnimationCertified']) {
     mutations.push(manifest => {manifest[flag] = true;});
   }
-  for (const release of ['V28', 'V29']) {
+  for (const release of knownReleases.slice(1)) {
     for (const mutate of mutations) {const manifest = fixture(release); mutate(manifest); assert.throws(() => validateManifest(manifest, release));}
     const empty = fixture(release); empty.assets = [];
     assert.doesNotThrow(() => validateManifest(empty, release)); assert.deepEqual(filterAssets(empty.assets), []);
   }
 });
 
-for (const release of ['V28', 'V29']) test('the actual ' + release + ' registry is separate from earlier lots and contains complete proportion-preserving assets', async () => {
+for (const release of knownReleases.slice(1)) test('the actual ' + release + ' registry is separate from earlier lots and contains complete proportion-preserving assets', async () => {
   const actual = JSON.parse(await readFile(new URL('../' + releaseProfile(release).manifestPath, import.meta.url), 'utf8'));
   validateManifest(actual, release); assert(actual.assets.length > 0);
   assert.throws(() => validateManifest(actual));
-  assert(actual.assets.every(asset => !v27.assets.some(old => old.id === asset.id || old.path === asset.path)));
-  if (release === 'V29') {
-    const v28 = JSON.parse(await readFile(new URL('../modules/rec-content-v28/manifest.json', import.meta.url), 'utf8'));
-    assert.throws(() => validateManifest(actual, 'V28'));
-    assert(actual.assets.every(asset => !v28.assets.some(old => old.id === asset.id || old.path === asset.path)));
+  for (const previous of knownReleases.slice(0, knownReleases.indexOf(release))) {
+    const registry = previous === 'V27' ? v27
+      : JSON.parse(await readFile(new URL('../' + releaseProfile(previous).manifestPath, import.meta.url), 'utf8'));
+    assert.throws(() => validateManifest(actual, previous));
+    assert(actual.assets.every(asset => !registry.assets.some(old => old.id === asset.id || old.path === asset.path)),
+      release + ' must not reuse an ID or PNG path from ' + previous);
   }
   for (const asset of actual.assets) {
     assert.equal(asset.alpha, asset.kind !== 'stage');

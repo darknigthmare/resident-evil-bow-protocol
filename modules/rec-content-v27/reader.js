@@ -3,14 +3,14 @@ import {boundedBytes} from '../rec-animation-v26/reader.js';
 export {boundedBytes};
 
 const root = new URL('../../', import.meta.url);
-const profiles = Object.freeze(Object.fromEntries(['V27', 'V28', 'V29'].map(release => {
+const profiles = Object.freeze(Object.fromEntries(['V27', 'V28', 'V29', 'V30'].map(release => {
   const suffix = release.toLowerCase(), prefix = 'modules/rec-content-' + suffix + '/';
   return [release, Object.freeze({release, schema: 'rec.content-' + suffix + '/1',
     prefix, manifestPath: prefix + 'manifest.json', owner: 'rec-' + suffix})];
 })));
 /** A caller selects a known lot. Untrusted manifest contents never select their own profile. */
 export function releaseProfile(release = 'V27') {
-  if (typeof release !== 'string' || !Object.hasOwn(profiles, release)) throw Error('Lot inconnu. Choisissez V27, V28 ou V29.');
+  if (typeof release !== 'string' || !Object.hasOwn(profiles, release)) throw Error('Lot inconnu. Choisissez V27, V28, V29 ou V30.');
   return profiles[release];
 }
 const kinds = ['character', 'costume', 'stage'];
