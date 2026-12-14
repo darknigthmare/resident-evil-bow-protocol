@@ -8,13 +8,13 @@ Six nouveaux PNG individuels complètent six clés V24 réutilisées octet pour 
 
 Les douze images consommées sont dans `modules/rec-animation-v26/assets/`, chemin distribué par le build statique existant. L’atelier `modules/rec-animation-v26/index.html` est accessible depuis le centre DEV. Il propose trois fonds, trois vitesses, lecture volontaire, parcours image par image, repères du corps et liens vers le dossier et le duel prototype correspondant. Le chargement contrôle les empreintes des fichiers. Les pixels, orientations et alpha sont conservés sans miroir ni interpolation.
 
-Le [manifeste](ASSET_MANIFEST_V26.json), les [prompts complets](creatures/prompts/GENERATIONS.json) et le [registre du lecteur](../../../../modules/rec-animation-v26/manifest.json) conservent références, dimensions, hashes et limites. Les références natives tierces téléchargées pour comparaison ne sont pas redistribuées.
+Le [manifeste](ASSET_MANIFEST_V26.json), les [prompts complets](creatures/prompts/GENERATIONS.json) et le [registre du lecteur](../../../modules/rec-animation-v26/manifest.json) conservent références, dimensions, hashes et limites. Les références natives tierces téléchargées pour comparaison ne sont pas redistribuées.
 
 ## Gameplay existant complété
 
 Le contrôleur `modules/operations-v26/controller.js` est monté dans le parcours Opérations déjà présent. Le Boss Rush choisit désormais les arènes selon les dossiers ou l’épisode du sujet. L’adversaire, l’arène et le parcours sont visibles. Un résultat est lié à la requête active, aux participants, à l’arène et à la manche, puis consommé une seule fois. Une interruption de chargement, de navigation ou du cadre de combat propose la relance depuis le point de reprise.
 
-Le [rapport gameplay](../../../../docs/BOSS_RUSH_V26.md) détaille les cas vérifiés. Les sources historiques du moteur, du coffre, des données et des contrats de replay restent inchangées. Parmi les 67 profils marqués boss, 28 ont une arène déjà associée, 35 une arène adaptée du même épisode et 4 un lieu encore absent, explicitement signalé.
+Le [rapport gameplay](../../../docs/BOSS_RUSH_V26.md) détaille les cas vérifiés. Les sources historiques du moteur, du coffre, des données et des contrats de replay restent inchangées. Parmi les 67 profils marqués boss, 28 ont une arène déjà associée, 35 une arène adaptée du même épisode et 4 un lieu encore absent, explicitement signalé.
 
 ## Vérification reproductible
 
