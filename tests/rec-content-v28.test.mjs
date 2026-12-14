@@ -8,7 +8,8 @@ const v27 = JSON.parse(await readFile(new URL('../modules/rec-content-v27/manife
 // V29 explicitly extends this recipe. V99 replaces the formerly unknown V29 sentinel;
 // historical V28 reports are not rewritten or described as byte-identical to this test.
 // V30 adds a fourth explicit profile and the actual new registry; old reports stay untouched.
-const knownReleases = ['V27', 'V28', 'V29', 'V30'];
+// V31 adds a fifth closed profile; this shared recipe evolves without rewriting prior evidence.
+const knownReleases = ['V27', 'V28', 'V29', 'V30', 'V31'];
 // Explicit test fixture only. It never writes a replacement registry or claims a generated asset.
 const fixture = release => {
   const manifest = structuredClone(v27), profile = releaseProfile(release);
@@ -17,7 +18,7 @@ const fixture = release => {
   return manifest;
 };
 
-test('known immutable profiles preserve the V27 defaults and separate V28/V29/V30 schema, paths and budget owner', () => {
+test('known immutable profiles preserve the V27 defaults and separate V28/V29/V30/V31 schema, paths and budget owner', () => {
   assert.equal(releaseProfile(), releaseProfile('V27'));
   for (const release of knownReleases) {
     const profile = releaseProfile(release);
@@ -116,7 +117,7 @@ test('an image reader refuses another lot before fetch or decode, and unknown co
   } finally {globalThis.fetch = original;}
 });
 
-test('V28, V29 and V30 retain the same explicit certification, identity, integrity and source restrictions', () => {
+test('V28, V29, V30 and V31 retain the same explicit certification, identity, integrity and source restrictions', () => {
   const mutations = [
     manifest => {manifest.assets[0].id = 123;},
     manifest => {manifest.assets[0].sha256 = 123;},

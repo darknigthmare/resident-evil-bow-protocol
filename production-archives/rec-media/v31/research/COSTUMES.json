@@ -1,0 +1,208 @@
+{
+  "schema": "rec.v31.costume-research/1",
+  "release": "V31",
+  "baseline": "f5eef3f032c5538277d1697c616ede0d7be0fc1d",
+  "status": "three native-source candidates qualified; no generation or runtime admission performed by this research",
+  "scope": {
+    "edition": "Resident Evil Revelations HD, PC, 2013",
+    "audit": "Full baseline Git tree; readable inventories, prompt/refusal records and runtime/asset manifests V21 through V30",
+    "commonLimits": [
+      "Source-guided generated presentation candidate only: canonicalFidelityCertified, combatAdmission, originalGameFrames and nativeAnimationCertified must remain false.",
+      "The 2013 PC screenshot is the sole authority for the pose and visible clothing. Do not mix in a 3DS, 2017, promotional, mirrored or neutral pose.",
+      "The native menu's translucent Lv.27 strip intersects the lower footwear. Both outer silhouettes are visible, but fine shoe pixels under this strip cannot be certified or recovered exactly.",
+      "Face, badges, small lettering, fine material structure and surfaces not visible in the master are not high-resolution canonical evidence.",
+      "Absence means no individually named matching PNG in the full Git tree and readable V21–V30 inventory/runtime records, not an exhaustive visual audit of old opaque V3/V4 packs."
+    ]
+  },
+  "candidates": [
+    {
+      "id": "keith_rev1_home_base_v31",
+      "person": "Keith Lumley",
+      "costume": "Home Base",
+      "officialName": "Home Base",
+      "edition": "Resident Evil Revelations HD — PC (2013)",
+      "status": "qualified_for_generation_with_footwear_occlusion_reservation",
+      "absenceAudit": {
+        "samePersonExisting": [
+          "modules/rec-content-v30/assets/keith_rev1_ninja_v30.png"
+        ],
+        "result": "No Home Base / HQ / equivalent individually named image in the baseline full Git tree or readable V21–V30 records. Ninja V30 is distinct and remains unchanged."
+      },
+      "refusalAudit": {
+        "explicitMatchingRefusalFound": false,
+        "note": "No Keith Home Base, Keith Snowy Mountain or Keith-specific refusal in the searched root_refusals/provenance records. The rejected historical incarnations specified by root are not retried."
+      },
+      "sources": [
+        {
+          "page": "https://steamcommunity.com/sharedfiles/filedetails/?id=149010776",
+          "image": "https://images.steamusercontent.com/ugc/615019541068083522/BC7189357FCFAC27CFA186D0EB9709650D4AC6AB/",
+          "role": "Native PC 2013 Raid character-selection screenshot; sole pose and visible costume authority",
+          "localPath": "/workspace/scratch/310aab2e7385/v31-costume-references/keith-rev1-home-base-native-pc.jpg",
+          "width": 1680,
+          "height": 1050,
+          "bytes": 193168,
+          "sha256": "285ec995e4af3a43a178150ada03023035f44250b8a6851bd813f3f72c5f13a9",
+          "visuallyInspected": true,
+          "inspection": "Complete figure present; translucent native Lv.27 strip intersects lower footwear; no crop of the head, hands or outer foot silhouette."
+        },
+        {
+          "page": "https://news.capcomusa.com/lets/browse/the-weird-and-wild-raid-mode-costumes-of-resident-evil-revelations",
+          "role": "Capcom publisher confirmation of the Home Base costume name; 23 August 2017 article, not the pose/edition master",
+          "date": "2017-08-23"
+        }
+      ],
+      "visualObservations": [
+        "Green knit cap, narrow dark-haired face with facial hair, dark olive long-sleeve top and hanging rectangular chest passes.",
+        "Loose green camouflage knee-length/cropped cargo trousers, exposed tattooed lower legs and olive boots with colored edging.",
+        "Head and torso tilted toward image left, open hand low on image left and other hand extended high toward image right; fingers remain exposed. Preserve the source glove/cuff boundaries without inventing closed gloves or finer hand details.",
+        "No held firearm. Do not substitute the bare torso, mask, blades or sash of Ninja V30."
+      ],
+      "poseAuthority": "/workspace/scratch/310aab2e7385/v31-costume-references/keith-rev1-home-base-native-pc.jpg",
+      "referencePathsForGeneration": [
+        "/workspace/scratch/310aab2e7385/v31-costume-references/keith-rev1-home-base-native-pc.jpg"
+      ],
+      "corroboratingReferencePaths": [],
+      "prompt": "Create one transparent-background full-body production-image candidate from the attached single native 2013 PC screenshot. Isolate only the named adult game character in the EXACT pose, handedness, body proportions, visible costume and camera view of that screenshot. Remove the entire menu, text, portraits, selection panel, level strip and background. Do not copy menu lettering onto the costume. Do not mirror, rotate the character, mix poses, add a weapon, invent logos or manufacture readable badge text. Preserve the visible shapes of small markings without inventing their content. The level strip partly obscures the footwear; retain the visible shoe outline and stance conservatively rather than inventing a different foot position. Place the ENTIRE figure, hands, head, footwear and all carried equipment on a portrait RGBA canvas, preferably 1024×1536, with at least 6% genuinely transparent clear margin on EACH of the four sides; scale the whole figure uniformly to fit, never crop or stretch it. No floor, shadow rectangle, UI, decorative frame, captions, background fragments or added glow. This is a generated source-guided presentation candidate, not an extracted native frame or a claim of exact unseen details. The subject is Keith Lumley, official Home Base costume, Resident Evil Revelations HD PC 2013. Keep the green knit cap, hanging chest passes, olive shirt, loose camouflaged cropped cargo trousers, tattooed shins, distinctive boots and the exact asymmetric open-hand menu pose, exposed fingers and source glove/cuff boundaries. Do not replace the tattoo patterns with writing or use the Ninja outfit."
+    },
+    {
+      "id": "keith_rev1_snowy_mountain_v31",
+      "person": "Keith Lumley",
+      "costume": "Snowy Mountain",
+      "officialName": "Snowy Mountain",
+      "edition": "Resident Evil Revelations HD — PC (2013)",
+      "status": "qualified_for_generation_with_footwear_occlusion_reservation",
+      "absenceAudit": {
+        "samePersonExisting": [
+          "modules/rec-content-v30/assets/keith_rev1_ninja_v30.png"
+        ],
+        "result": "No Snowy Mountain / Snow Gear / equivalent individually named Keith image in the baseline full Git tree or readable V21–V30 records. The Home Base source is a distinct outfit, not a second view to blend."
+      },
+      "refusalAudit": {
+        "explicitMatchingRefusalFound": false,
+        "note": "No matching Keith winter incarnation refusal found; no Chris RE5 or other historically blocked target is used."
+      },
+      "sources": [
+        {
+          "page": "https://steamcommunity.com/sharedfiles/filedetails/?id=149010776",
+          "image": "https://images.steamusercontent.com/ugc/615019541068058939/E613D0088C4835279E777E47CFAAC1D25B3AE1C6/",
+          "role": "Native PC 2013 Raid character-selection screenshot; sole pose and visible costume authority",
+          "localPath": "/workspace/scratch/310aab2e7385/v31-costume-references/keith-rev1-snowy-native-pc.jpg",
+          "width": 1680,
+          "height": 1050,
+          "bytes": 198744,
+          "sha256": "85d6ff0d561aaf5c10e710a46a007a0fc5a09eb75021d5496beb2c785fa5fa97",
+          "visuallyInspected": true,
+          "inspection": "Complete figure present; translucent native Lv.27 strip intersects lower footwear; no crop of the head, hands or outer foot silhouette."
+        },
+        {
+          "page": "https://news.capcomusa.com/lets/browse/the-weird-and-wild-raid-mode-costumes-of-resident-evil-revelations",
+          "role": "Capcom publisher confirmation of the Snowy Mountain costume name; 23 August 2017 article, not the pose/edition master",
+          "date": "2017-08-23"
+        }
+      ],
+      "visualObservations": [
+        "Olive winter hood/cap close to the head, high-collared dark winter jacket and heavy tactical vest with multiple rectangular pouches.",
+        "Gloved open hands, wide belt with rectangular buckle, straps and thigh equipment, cropped camouflage trousers over covered lower legs and green boots.",
+        "Distinct light rectangular attachments and asymmetric visible carried equipment must retain their master-side placement; unreadable labels stay unreadable.",
+        "The master shows the same character's native leaning/open-hand stance, but the winter source alone controls pose and equipment."
+      ],
+      "poseAuthority": "/workspace/scratch/310aab2e7385/v31-costume-references/keith-rev1-snowy-native-pc.jpg",
+      "referencePathsForGeneration": [
+        "/workspace/scratch/310aab2e7385/v31-costume-references/keith-rev1-snowy-native-pc.jpg"
+      ],
+      "corroboratingReferencePaths": [],
+      "prompt": "Create one transparent-background full-body production-image candidate from the attached single native 2013 PC screenshot. Isolate only the named adult game character in the EXACT pose, handedness, body proportions, visible costume and camera view of that screenshot. Remove the entire menu, text, portraits, selection panel, level strip and background. Do not copy menu lettering onto the costume. Do not mirror, rotate the character, mix poses, add a weapon, invent logos or manufacture readable badge text. Preserve the visible shapes of small markings without inventing their content. The level strip partly obscures the footwear; retain the visible shoe outline and stance conservatively rather than inventing a different foot position. Place the ENTIRE figure, hands, head, footwear and all carried equipment on a portrait RGBA canvas, preferably 1024×1536, with at least 6% genuinely transparent clear margin on EACH of the four sides; scale the whole figure uniformly to fit, never crop or stretch it. No floor, shadow rectangle, UI, decorative frame, captions, background fragments or added glow. This is a generated source-guided presentation candidate, not an extracted native frame or a claim of exact unseen details. The subject is Keith Lumley, official Snowy Mountain costume, Resident Evil Revelations HD PC 2013. Preserve the close winter hood/cap, high collar, layered olive tactical jacket and vest, each visible belt/strap/pouch and light rectangular attachment, dark gloves, camouflage cropped trousers, covered lower legs and both boots. Preserve the exact asymmetry and open-hand leaning stance in THIS winter master. No borrowed details from Home Base or Ninja."
+    },
+    {
+      "id": "jessica_rev1_winter_v31",
+      "person": "Jessica Sherawat",
+      "costume": "Tenue d’hiver",
+      "officialName": null,
+      "officialNameQualification": "Descriptive French label for the Russian-style winter wear explicitly described by Capcom. Snowy Mountain is a common indexed alias, not asserted here as an official 2013 menu title.",
+      "edition": "Resident Evil Revelations HD — PC (2013)",
+      "status": "qualified_for_generation_with_descriptive_name_and_footwear_occlusion_reservations",
+      "absenceAudit": {
+        "samePersonExisting": [
+          "production-archives/rec-media/v21/assets/jessica_revelations_hd2013_scuba_left.png",
+          "production-archives/rec-media/v21/assets/jessica_revelations_hd2013_scuba_right.png",
+          "production-archives/rec-media/v21/assets/jessica_revelations_hd2013_scuba_portrait.png",
+          "production-archives/rec-media/v21/assets/jessica_revelations_hd2013_scuba_right_trial01.png"
+        ],
+        "result": "V21 records explicitly identify Scuba equipment / mission wetsuit, not winter or FBC uniform. V22 preserves that edition reconciliation. No individually named winter PNG in the baseline full Git tree or readable V21–V30 records."
+      },
+      "refusalAudit": {
+        "explicitMatchingRefusalFound": false,
+        "note": "Historical jessica_edition is an edition-reconciliation hold, explicitly outside the V5 refusal rows; it is not an authorization to conflate PC 2013 and 2017 portraits. This separate winter reference uses only native PC 2013."
+      },
+      "sources": [
+        {
+          "page": "https://steamcommunity.com/sharedfiles/filedetails/?id=149010776",
+          "image": "https://images.steamusercontent.com/ugc/615019541068165712/698383C25B9C058AF7EB1112BABBA3B60922B4A2/",
+          "role": "Native PC 2013 Raid character-selection screenshot; sole pose and visible costume authority",
+          "localPath": "/workspace/scratch/310aab2e7385/v31-costume-references/jessica-rev1-snowy-native-pc.jpg",
+          "width": 1680,
+          "height": 1050,
+          "bytes": 189443,
+          "sha256": "51a4c2d720cc3046e7091ada66157d3226c222c62ce4d0ca772681621f05ce32",
+          "visuallyInspected": true,
+          "inspection": "Complete figure present; translucent native Lv.27 strip intersects lower footwear; no crop of the head, hands or outer foot silhouette."
+        },
+        {
+          "page": "https://game.capcom.com/residentevil/en/umbrella-20210312110000.html",
+          "role": "Capcom Resident Evil Portal: Dressed to Kill, 12 March 2021; explicitly identifies Jessica's Russian-style winter wear, distinct from her wetsuit",
+          "date": "2021-03-12"
+        },
+        {
+          "page": "https://news.capcomusa.com/lets/browse/re-revelations-raid-mode-casting-call-jessica-and-parker",
+          "image": "https://cdn.capcom-unity.com/capcom-unity.com/user/gregaman/blog_photos/880876f5e5f44d59fa568983d67a785d.jpg?v=216000",
+          "role": "Capcom publisher corroboration of Jessica's winter clothing in 2011 pre-release 3DS Raid imagery; not a pose, face or HD edition master",
+          "localPath": "/workspace/scratch/310aab2e7385/v31-costume-references/jessica-snowy-capcom-2011.jpg",
+          "width": 600,
+          "height": 360,
+          "bytes": 70924,
+          "sha256": "5e23ba2f93eaddc11cc72bddf6c33a6216535175176aac47916a30c447dc7af2",
+          "visuallyInspected": true,
+          "inspection": "Close rear/side aiming shot, partial body; winter hat, fur collar and belted coat recognizable. Rejected as pose master because not full body and edition differs."
+        }
+      ],
+      "visualObservations": [
+        "Fur winter hat, long brown hair, fur collar and cuffs on a short structured belted winter coat; purple fitted trousers/leggings and fur-trimmed boots.",
+        "Wide stance, head tilted, one gloved hand raised close to the face and the other on the hip. Preserve the native pose, not an aiming or neutral stance.",
+        "Thigh holster and pouches on image left retain their visible placement. The coat is closed in the master; do not replace it with a wetsuit or expose the Scuba costume's bare leg.",
+        "2011 Capcom image corroborates only the winter design. Its weapon, close camera and 3DS geometry are not to be transferred."
+      ],
+      "poseAuthority": "/workspace/scratch/310aab2e7385/v31-costume-references/jessica-rev1-snowy-native-pc.jpg",
+      "referencePathsForGeneration": [
+        "/workspace/scratch/310aab2e7385/v31-costume-references/jessica-rev1-snowy-native-pc.jpg"
+      ],
+      "corroboratingReferencePaths": [
+        "/workspace/scratch/310aab2e7385/v31-costume-references/jessica-snowy-capcom-2011.jpg"
+      ],
+      "prompt": "Create one transparent-background full-body production-image candidate from the attached single native 2013 PC screenshot. Isolate only the named adult game character in the EXACT pose, handedness, body proportions, visible costume and camera view of that screenshot. Remove the entire menu, text, portraits, selection panel, level strip and background. Do not copy menu lettering onto the costume. Do not mirror, rotate the character, mix poses, add a weapon, invent logos or manufacture readable badge text. Preserve the visible shapes of small markings without inventing their content. The level strip partly obscures the footwear; retain the visible shoe outline and stance conservatively rather than inventing a different foot position. Place the ENTIRE figure, hands, head, footwear and all carried equipment on a portrait RGBA canvas, preferably 1024×1536, with at least 6% genuinely transparent clear margin on EACH of the four sides; scale the whole figure uniformly to fit, never crop or stretch it. No floor, shadow rectangle, UI, decorative frame, captions, background fragments or added glow. This is a generated source-guided presentation candidate, not an extracted native frame or a claim of exact unseen details. The subject is Jessica Sherawat in her official winter clothing from Resident Evil Revelations HD PC 2013. Keep the winter fur hat, long brown hair, fur collar and cuffs, short structured closed belted coat, purple leggings, visible thigh holster and pouches, and both fur-trimmed boots. Keep the exact wide-legged native menu stance, head tilt, gloved hand near the face and other hand on the hip. Do not blend in the V21 Scuba wetsuit, exposed leg, 2011 aiming pose, a different face or any firearm."
+    }
+  ],
+  "notSelected": [
+    {
+      "target": "Jessica Diver / Scuba",
+      "reason": "Existing V21 individual left/right/portrait PNGs; not a missing V31 variant."
+    },
+    {
+      "target": "Keith Ninja",
+      "reason": "Delivered V30; retain its media and provenance unchanged."
+    },
+    {
+      "target": "Parker FBC and Wetsuit",
+      "reason": "FBC V30 and Wetsuit V21 already have individual candidates; no new generation."
+    },
+    {
+      "target": "Historically refused Chris RE5 / Leon / Carlos / Moira incarnations and January V28",
+      "reason": "Explicit root exclusion respected; no renamed prompt or new attempt."
+    }
+  ],
+  "rejectedOrUnneededDownloads": [
+    {
+      "file": "/workspace/scratch/310aab2e7385/v31-costume-references/jessica-snowy-capcom-2011.jpg",
+      "reason": "Retained only as publisher corroboration, not for generation; body incomplete and pre-release 3DS edition differs."
+    }
+  ]
+}

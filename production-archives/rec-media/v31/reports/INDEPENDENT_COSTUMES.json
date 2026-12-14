@@ -1,0 +1,459 @@
+{
+  "schema": "rec.v31.independent-costumes/1",
+  "release": "V31",
+  "baseline": "f5eef3f032c5538277d1697c616ede0d7be0fc1d",
+  "reviewer": "qa_integration",
+  "scope": "Independent static image and real-alpha composite review against one native PC 2013 master per costume; no runtime, animation, GPU-memory or browser certification.",
+  "method": {
+    "nativeReferenceImagesVisuallyInspected": true,
+    "generatedPNGDecodedBy": "Pillow (read only)",
+    "composition": "Pillow-decoded RGBA fed unchanged to @napi-rs/canvas ImageData, uniformly scaled for side-by-side dark/light QA previews; source PNG bytes never edited.",
+    "compositionBackgrounds": [
+      "#0d141e",
+      "#eeeae1"
+    ],
+    "compositionSize": [
+      1200,
+      960
+    ],
+    "browserExecutedLocally": false,
+    "marginsOrder": [
+      "left",
+      "top",
+      "right",
+      "bottom"
+    ],
+    "minimumRequestedMarginPercent": 6,
+    "alphaThresholds": [
+      1,
+      16,
+      128
+    ],
+    "interpretation": "Alpha>=16 is a descriptive visible-outline threshold, not an artistic pass threshold; alpha>=1 records all nonzero residue."
+  },
+  "canonicalFidelityCertified": false,
+  "combatAdmission": false,
+  "originalGameFrames": false,
+  "nativeAnimationCertified": false,
+  "results": [
+    {
+      "id": "keith_rev1_home_base_v31",
+      "person": "Keith Lumley",
+      "costume": "Home Base",
+      "edition": "Resident Evil Revelations HD — PC (2013)",
+      "generatedPath": "/workspace/scratch/310aab2e7385/generated_images/exec-e2d8d825-4865-43fd-91bd-7eba3e8c6404.png",
+      "nativeMaster": {
+        "path": "/workspace/scratch/310aab2e7385/v31-costume-references/keith-rev1-home-base-native-pc.jpg",
+        "page": "https://steamcommunity.com/sharedfiles/filedetails/?id=149010776",
+        "image": "https://images.steamusercontent.com/ugc/615019541068083522/BC7189357FCFAC27CFA186D0EB9709650D4AC6AB/",
+        "sha256": "285ec995e4af3a43a178150ada03023035f44250b8a6851bd813f3f72c5f13a9"
+      },
+      "metrics": {
+        "mode": "RGBA",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 1668163,
+        "sha256": "bc9f9e49bbe11255a34d57180733f041da39f8a35f25d2cb6b0ff337fcb7abec",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "bounds": {
+          "1": {
+            "box": [
+              21,
+              23,
+              1010,
+              1536
+            ],
+            "marginsPixels": [
+              21,
+              23,
+              14,
+              0
+            ],
+            "marginsPercent": [
+              2.05078125,
+              1.4973958333333333,
+              1.3671875,
+              0.0
+            ],
+            "allFourMarginsAtLeastSixPercent": false
+          },
+          "16": {
+            "box": [
+              195,
+              28,
+              791,
+              1522
+            ],
+            "marginsPixels": [
+              195,
+              28,
+              233,
+              14
+            ],
+            "marginsPercent": [
+              19.04296875,
+              1.8229166666666667,
+              22.75390625,
+              0.9114583333333334
+            ],
+            "allFourMarginsAtLeastSixPercent": false
+          },
+          "128": {
+            "box": [
+              196,
+              29,
+              790,
+              1522
+            ],
+            "marginsPixels": [
+              196,
+              29,
+              234,
+              14
+            ],
+            "marginsPercent": [
+              19.140625,
+              1.8880208333333333,
+              22.8515625,
+              0.9114583333333334
+            ],
+            "allFourMarginsAtLeastSixPercent": false
+          }
+        },
+        "edgeMax": {
+          "top": 0,
+          "right": 0,
+          "bottom": 1,
+          "left": 0
+        },
+        "edgePixelsAlpha16": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "allFourEdgesTransparent": false,
+        "fullyTransparentPixels": 1127556,
+        "fullyOpaquePixels": 0
+      },
+      "composite": {
+        "path": "/workspace/scratch/310aab2e7385/qa-v31/costumes/keith-home-base-alpha-composite.png",
+        "bytes": 425513,
+        "sha256": "bd907eaee652fdc8b77e7f753d71867d38db54359ee643a757a1e51797ffed9b",
+        "visuallyInspected": true
+      },
+      "observations": [
+        "The native leaning torso, head tilt and asymmetric open-hand pose are recognizable; head, fingers and both shoes are inside the frame.",
+        "Knit cap, hanging badge, olive shirt, camouflage cropped cargo trousers, shin tattoos and green boots with red/orange edging are retained.",
+        "The fingers remain exposed. The low-resolution native wrist/glove boundaries do not support a precise glove-construction certification; no extra digit is visually apparent.",
+        "Tattoo placement and angular motifs remain recognizable, but exact high-resolution linework is not certified. Face, clothing folds and unreadable badge details are generated interpretations.",
+        "The native HUD strip covered part of the footwear. Generated shoe surfaces under that strip are reconstruction, even though no shoe is visibly amputated.",
+        "Dark/light Canvas composites show no conspicuous opaque background rectangle or broad halo. Tiny alpha-1 residue reaches the lower canvas edge; the other three edges are zero."
+      ],
+      "recommendation": "retain_as_generated_presentation_candidate_with_documented_reservations",
+      "sixPercentMarginRequestMet": false,
+      "visibleFrameClippingObserved": false,
+      "blockingVisualDefectObserved": false,
+      "fineCanonicalFidelityCertified": false,
+      "selectionAuthority": "Root selects and copies the runtime PNG; this report itself does not admit a fighter, costume or animation into combat.",
+      "limits": [
+        "The requested 6 percent clear margin is not met at the measured thresholds; do not describe the prompt as obeyed.",
+        "Native menu partially occludes lower footwear; hidden details and high-resolution face/material work remain reconstructed.",
+        "No claim of original game frame, complete character, exact animation, final combat integration or global 1:1 fidelity."
+      ],
+      "runtimeCopy": {
+        "path": "modules/rec-content-v31/assets/keith_rev1_home_base_v31.png",
+        "bytes": 1668163,
+        "sha256": "bc9f9e49bbe11255a34d57180733f041da39f8a35f25d2cb6b0ff337fcb7abec",
+        "identicalToReviewedOriginal": true,
+        "symlink": false,
+        "samePhysicalFile": true
+      }
+    },
+    {
+      "id": "keith_rev1_snowy_mountain_v31",
+      "person": "Keith Lumley",
+      "costume": "Snowy Mountain",
+      "edition": "Resident Evil Revelations HD — PC (2013)",
+      "generatedPath": "/workspace/scratch/310aab2e7385/generated_images/exec-96b91723-b1bd-491b-bfda-7c16030135db.png",
+      "nativeMaster": {
+        "path": "/workspace/scratch/310aab2e7385/v31-costume-references/keith-rev1-snowy-native-pc.jpg",
+        "page": "https://steamcommunity.com/sharedfiles/filedetails/?id=149010776",
+        "image": "https://images.steamusercontent.com/ugc/615019541068058939/E613D0088C4835279E777E47CFAAC1D25B3AE1C6/",
+        "sha256": "85d6ff0d561aaf5c10e710a46a007a0fc5a09eb75021d5496beb2c785fa5fa97"
+      },
+      "metrics": {
+        "mode": "RGBA",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 1754391,
+        "sha256": "597c1b91e336cd0f3bd8309729c52318674dfbdad886be3554a57d4457bf9a37",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "bounds": {
+          "1": {
+            "box": [
+              0,
+              19,
+              1024,
+              1536
+            ],
+            "marginsPixels": [
+              0,
+              19,
+              0,
+              0
+            ],
+            "marginsPercent": [
+              0.0,
+              1.2369791666666667,
+              0.0,
+              0.0
+            ],
+            "allFourMarginsAtLeastSixPercent": false
+          },
+          "16": {
+            "box": [
+              162,
+              45,
+              798,
+              1507
+            ],
+            "marginsPixels": [
+              162,
+              45,
+              226,
+              29
+            ],
+            "marginsPercent": [
+              15.8203125,
+              2.9296875,
+              22.0703125,
+              1.8880208333333333
+            ],
+            "allFourMarginsAtLeastSixPercent": false
+          },
+          "128": {
+            "box": [
+              163,
+              45,
+              797,
+              1506
+            ],
+            "marginsPixels": [
+              163,
+              45,
+              227,
+              30
+            ],
+            "marginsPercent": [
+              15.91796875,
+              2.9296875,
+              22.16796875,
+              1.953125
+            ],
+            "allFourMarginsAtLeastSixPercent": false
+          }
+        },
+        "edgeMax": {
+          "top": 0,
+          "right": 1,
+          "bottom": 1,
+          "left": 1
+        },
+        "edgePixelsAlpha16": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "allFourEdgesTransparent": false,
+        "fullyTransparentPixels": 1075064,
+        "fullyOpaquePixels": 0
+      },
+      "composite": {
+        "path": "/workspace/scratch/310aab2e7385/qa-v31/costumes/keith-snowy-alpha-composite.png",
+        "bytes": 521069,
+        "sha256": "aade68fb626e5a11606258e72dc2014ed90168cf6389e93f32496e10ca5d16c2",
+        "visuallyInspected": true
+      },
+      "observations": [
+        "Winter hood, high collar, layered jacket and tactical vest, open gloved hands and native leaning stance remain recognizable.",
+        "Pouches, broad belt, thigh straps, light rectangular attachments and visible carried equipment retain their observed sides; no held firearm or Ninja outfit was introduced.",
+        "Both gloves and shoes are visibly complete, with no evident additional finger or cut shoe. Fine glove construction, facial detail and unreadable markings remain below source-certification resolution.",
+        "The generated shoes reconstruct surfaces partly covered by the native menu strip; this is not recovery of original game pixels.",
+        "Dark/light Canvas composites show clean readable contours without a conspicuous opaque rectangle or broad halo. Tiny alpha-1 residue reaches left, right and bottom edges; the top edge is zero."
+      ],
+      "recommendation": "retain_as_generated_presentation_candidate_with_documented_reservations",
+      "sixPercentMarginRequestMet": false,
+      "visibleFrameClippingObserved": false,
+      "blockingVisualDefectObserved": false,
+      "fineCanonicalFidelityCertified": false,
+      "selectionAuthority": "Root selects and copies the runtime PNG; this report itself does not admit a fighter, costume or animation into combat.",
+      "limits": [
+        "The requested 6 percent clear margin is not met at the measured thresholds; do not describe the prompt as obeyed.",
+        "Native menu partially occludes lower footwear; hidden details and high-resolution face/material work remain reconstructed.",
+        "No claim of original game frame, complete character, exact animation, final combat integration or global 1:1 fidelity."
+      ],
+      "runtimeCopy": {
+        "path": "modules/rec-content-v31/assets/keith_rev1_snowy_mountain_v31.png",
+        "bytes": 1754391,
+        "sha256": "597c1b91e336cd0f3bd8309729c52318674dfbdad886be3554a57d4457bf9a37",
+        "identicalToReviewedOriginal": true,
+        "symlink": false,
+        "samePhysicalFile": true
+      }
+    },
+    {
+      "id": "jessica_rev1_winter_v31",
+      "person": "Jessica Sherawat",
+      "costume": "Tenue d’hiver",
+      "edition": "Resident Evil Revelations HD — PC (2013)",
+      "generatedPath": "/workspace/scratch/310aab2e7385/generated_images/exec-2ee9fa84-a652-49fc-b429-6d0ba4dc525b.png",
+      "nativeMaster": {
+        "path": "/workspace/scratch/310aab2e7385/v31-costume-references/jessica-rev1-snowy-native-pc.jpg",
+        "page": "https://steamcommunity.com/sharedfiles/filedetails/?id=149010776",
+        "image": "https://images.steamusercontent.com/ugc/615019541068165712/698383C25B9C058AF7EB1112BABBA3B60922B4A2/",
+        "sha256": "51a4c2d720cc3046e7091ada66157d3226c222c62ce4d0ca772681621f05ce32"
+      },
+      "metrics": {
+        "mode": "RGBA",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 1784062,
+        "sha256": "082fe8b140e951745bdfc010be2fdc553248d63baeff9d5e36915f077b2dc7d4",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "bounds": {
+          "1": {
+            "box": [
+              47,
+              21,
+              998,
+              1522
+            ],
+            "marginsPixels": [
+              47,
+              21,
+              26,
+              14
+            ],
+            "marginsPercent": [
+              4.58984375,
+              1.3671875,
+              2.5390625,
+              0.9114583333333334
+            ],
+            "allFourMarginsAtLeastSixPercent": false
+          },
+          "16": {
+            "box": [
+              143,
+              25,
+              886,
+              1520
+            ],
+            "marginsPixels": [
+              143,
+              25,
+              138,
+              16
+            ],
+            "marginsPercent": [
+              13.96484375,
+              1.6276041666666667,
+              13.4765625,
+              1.0416666666666667
+            ],
+            "allFourMarginsAtLeastSixPercent": false
+          },
+          "128": {
+            "box": [
+              145,
+              26,
+              884,
+              1520
+            ],
+            "marginsPixels": [
+              145,
+              26,
+              140,
+              16
+            ],
+            "marginsPercent": [
+              14.16015625,
+              1.6927083333333333,
+              13.671875,
+              1.0416666666666667
+            ],
+            "allFourMarginsAtLeastSixPercent": false
+          }
+        },
+        "edgeMax": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "edgePixelsAlpha16": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "allFourEdgesTransparent": true,
+        "fullyTransparentPixels": 1123123,
+        "fullyOpaquePixels": 1
+      },
+      "composite": {
+        "path": "/workspace/scratch/310aab2e7385/qa-v31/costumes/jessica-winter-alpha-composite.png",
+        "bytes": 434899,
+        "sha256": "4d7a56704be873ef5838ea2be64f79c2fcf72ed03b1deafd68addc20f14a9f3a",
+        "visuallyInspected": true
+      },
+      "observations": [
+        "The wide stance, tilted head, anatomical right hand near the face and anatomical left hand at the hip match the selected native pose.",
+        "Fur hat, collar/cuffs and boot trim, closed short belted coat and purple leggings remain recognizable; the Scuba V21 exposed-leg costume was not substituted.",
+        "Holster and pouches remain on the anatomical right thigh, on image left. There is no new firearm in either hand.",
+        "Raised gloved fingers and both footwear silhouettes appear complete; no obvious extra finger or clipped toe is visible. Hands partly hidden by the source pose are not independently certified.",
+        "Face, fur fibers, coat texture, button detail and fine equipment surfaces are generated interpretations. Lower shoe details were partly obscured by the native HUD strip.",
+        "Dark/light Canvas composites show no conspicuous opaque background rectangle or broad halo. All four outermost edges have alpha zero."
+      ],
+      "recommendation": "retain_as_generated_presentation_candidate_with_documented_reservations",
+      "sixPercentMarginRequestMet": false,
+      "visibleFrameClippingObserved": false,
+      "blockingVisualDefectObserved": false,
+      "fineCanonicalFidelityCertified": false,
+      "selectionAuthority": "Root selects and copies the runtime PNG; this report itself does not admit a fighter, costume or animation into combat.",
+      "limits": [
+        "The requested 6 percent clear margin is not met at the measured thresholds; do not describe the prompt as obeyed.",
+        "Native menu partially occludes lower footwear; hidden details and high-resolution face/material work remain reconstructed.",
+        "No claim of original game frame, complete character, exact animation, final combat integration or global 1:1 fidelity."
+      ],
+      "runtimeCopy": {
+        "path": "modules/rec-content-v31/assets/jessica_rev1_winter_v31.png",
+        "bytes": 1784062,
+        "sha256": "082fe8b140e951745bdfc010be2fdc553248d63baeff9d5e36915f077b2dc7d4",
+        "identicalToReviewedOriginal": true,
+        "symlink": false,
+        "samePhysicalFile": true
+      }
+    }
+  ],
+  "summary": {
+    "reviewed": 3,
+    "recommendedWithReservations": 3,
+    "visibleClippingObserved": 0,
+    "sixPercentMarginRequestMet": 0,
+    "sourcePNGsModified": false,
+    "runtimeCopiesVerified": true,
+    "runtimeCopiesMatched": 3
+  }
+}

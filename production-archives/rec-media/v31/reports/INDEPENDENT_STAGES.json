@@ -1,0 +1,428 @@
+{
+  "schema": "rec.independent-stage-review.v31/1",
+  "date": "2026-12-14",
+  "reviewer": "audit_gameplay",
+  "baseCommit": "f5eef3f032c5538277d1697c616ede0d7be0fc1d",
+  "scope": "Comparaison indépendante de chaque sortie V31 avec son master unique ; aucune modification PNG, aucune admission moteur.",
+  "overallResult": "accepted_as_source_guided_presentation_candidates_with_open_limits",
+  "expected_reviews": 3,
+  "completed_reviews": 3,
+  "pending_reviews": [],
+  "pending_corrections": [],
+  "pending_runtime_copy_verifications": [],
+  "pixelCertified1to1": false,
+  "engineAdmitted": false,
+  "guides": {
+    "reused": [
+      "create-game-assets",
+      "camera-systems",
+      "level-design"
+    ],
+    "revision": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9"
+  },
+  "checks": {
+    "all_four_selected_references_decoded_and_hash_verified": true,
+    "reviewed_outputs_decoded_and_hash_verified": true,
+    "output_bytes_equal_runtime_copies": true,
+    "bitmap_modification_performed": false,
+    "browser_playthrough_performed_by_this_review": false,
+    "gameplay_tests_performed_by_this_review": false,
+    "all_three_retained_runtime_copies_decoded_and_hash_verified": true,
+    "all_retained_runtime_files_are_regular_hardlinks_not_symlinks": true,
+    "rejected_initial_output_preserved_and_hash_verified": true,
+    "corrected_sign_inspected_at_native_crop_zoom": true,
+    "correction_outside_sign_pixels_identical": false,
+    "documentation_local_links_checked": 16,
+    "documentation_local_links_missing": [],
+    "documentation_trailing_whitespace_lines": [],
+    "documentation_final_newline": true
+  },
+  "reviews": [
+    {
+      "id": "resistance_abandoned_park_electric_chair_v31",
+      "reviewKey": "abandoned_park_corrected",
+      "asset": "modules/rec-content-v31/assets/resistance_abandoned_park_electric_chair_v31.png",
+      "original_generated_file": "exec-48e5dd72-f74b-401b-80dd-f05247551370.png",
+      "verified_output_path": "/workspace/scratch/310aab2e7385/generated_images/exec-48e5dd72-f74b-401b-80dd-f05247551370.png",
+      "format": "PNG",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 2573683,
+      "sha256": "616d9b657ed5d74ad3986b1e9db63904b384ff58659a517e49e1dac252962400",
+      "nativeOriginalImage": false,
+      "pixelCertified1to1": false,
+      "engineAdmitted": false,
+      "canMirror": false,
+      "visually_compared_to": [
+        "resistance_abandoned_park_electric_chair_gematsu.jpg",
+        "exec-fe146deb-fc79-4db8-96b8-6c64289cebce.png"
+      ],
+      "edition": "Resident Evil Resistance (2020), image environnementale du dossier de presse publié le 12 février 2020, avant la sortie commerciale ; plateforme et build précis non établis.",
+      "view": "Caméra oblique en hauteur, cadrage complet 1920×1080 ; statue égyptienne à gauche, escalier descendant central et exposition de chaise électrique à droite.",
+      "source_pages": [
+        {
+          "url": "https://www.gematsu.com/2020/02/resident-evil-resistance-adds-abandoned-park-and-casino-maps-alex-wesker-and-ozwell-e-spencer-masterminds",
+          "web_ref": "turn181066561view0",
+          "claim": "Article du 12 février 2020 attribuant les cartes et leurs captures à Capcom ; galerie liée et vignette003 correspondant au master."
+        },
+        {
+          "url": "https://www.capcomfrance.fr/masterminds/",
+          "web_ref": "turn231193952view0",
+          "claim": "Annonce officielle datée du 12 février 2020 du parc abandonné et de son thème horrifique ; autre salle montrée, aucune preuve de géométrie masquée de ce master."
+        }
+      ],
+      "reference_evidence": [
+        {
+          "name": "resistance_abandoned_park_electric_chair_gematsu.jpg",
+          "path": "/workspace/scratch/310aab2e7385/v31-stage-references/resistance_abandoned_park_electric_chair_gematsu.jpg",
+          "url": "https://www.gematsu.com/wp-content/uploads/2020/02/zp-264614_Resident-Evil-Resistance_2020_02-12-20_003.jpg",
+          "page": "https://www.gematsu.com/2020/02/resident-evil-resistance-adds-abandoned-park-and-casino-maps-alex-wesker-and-ozwell-e-spencer-masterminds",
+          "page_web_ref": "turn181066561view0",
+          "page_image_link_ref": "turn403393600view0",
+          "role": "Image environnementale du dossier de presse Capcom, diffusée par Gematsu le 12 février 2020 ; master unique complet.",
+          "reused_from_previous_research_not_previously_generated": "/workspace/scratch/310aab2e7385/v29-stage-references/resistance_gematsu_003.jpg",
+          "format": "JPEG",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "bytes": 387906,
+          "sha256": "d66ef09b5a263210300b0cc5839e14c60b60a9f66ee075bfd1e18d909311b5d6"
+        }
+      ],
+      "ratio": 1.7768331562167907,
+      "ratio_relative_error_vs_16_9": -0.0005313496280551222,
+      "result": "accepted_as_source_guided_presentation_candidate_with_open_limits",
+      "remaining_risks": [
+        "Vue de presse avant sortie ; ne certifie pas un preset de carte commercial, un numéro d’Area, une collision ou un placement d’ennemi.",
+        "Le nom du palier est descriptif, pas un nom canonique de salle confirmé.",
+        "Paliers, escalier descendant et rebords incompatibles avec une ligne de pieds horizontale commune non démontrée ; simple plaque cadrée, sans admission de stage."
+      ],
+      "generation_inputs": "Correction uses the initial generated plate and the same native master; no second camera is fused.",
+      "visible_geometry_preserved": [
+        "Cadre entier et grands repères de la première plaque conservés : statue/sceptre, porte, escalier, murets, estrade, chaise, consoles, bobine, fenêtre ogivale.",
+        "Lustres, coffret Umbrella, tapis, papiers, barils et ballots inertes restent présents ; leurs coupes de bord ne sont pas complétées hors champ.",
+        "Les deux lignes du petit panneau sont désormais lisibles « Please don’t » / « touch! ». La bannière HORROR NIGHTS / SCREAM PARK reste lisible."
+      ],
+      "reconstructed_regions": [
+        "Aucun acteur actif ni HUD dans le master ; le redessin de zones visibles ne peut pas être justifié par une suppression nécessaire.",
+        "Surfaces derrière statue, murets, ballots et lustre demeurent occultées."
+      ],
+      "observed_deviations": [
+        "Le panneau corrigé devient presque entièrement rouge brun ; le master conserve de larges marges claires au-dessus et dessous de sa bande rouge. Le contenu textuel est rétabli, pas la mise en page ni la matière exacte.",
+        "Reliefs de la statue, motifs du tapis, fissures du vitrail, papiers, petits débris, rouille et rehauts restent redessinés dans des zones visibles du master.",
+        "La correction modifie aussi des pixels hors du panneau : la comparaison RGB en lecture seule confirme que ces régions ne sont pas immuables. Ce contrôle ne mesure pas la fidélité artistique.",
+        "Raster 1672×941 proche du 16:9 des références mais non exactement égal à ce ratio ; conserver le rectangle réel entier."
+      ],
+      "correction_pixel_comparison": {
+        "method": "Read-only exact RGB comparison; sign ROI in generated PNG coordinates, no source modification. This is not a fidelity metric.",
+        "initial": "exec-fe146deb-fc79-4db8-96b8-6c64289cebce.png",
+        "corrected": "exec-48e5dd72-f74b-401b-80dd-f05247551370.png",
+        "sign_roi_xyxy": [
+          950,
+          433,
+          1040,
+          501
+        ],
+        "pixels_changed_total": 1563495,
+        "pixels_changed_outside_sign_roi": 1557390,
+        "pixels_outside_sign_roi": 1567232,
+        "outside_identical": false
+      },
+      "sign_zoom_diagnostics": [
+        "qa-v31/diagnostics/sign_master_zoom.png",
+        "qa-v31/diagnostics/sign_initial_zoom.png",
+        "qa-v31/diagnostics/sign_corrected_zoom.png"
+      ],
+      "runtime_copy_exists": true,
+      "runtime_copy_identical_to_generated_output": true,
+      "runtime_is_symlink": false,
+      "runtime_is_hardlink_to_generated_output": true,
+      "verified_runtime_path": "/workspace/scratch/310aab2e7385/resident-evil-bow-protocol/modules/rec-content-v31/assets/resistance_abandoned_park_electric_chair_v31.png",
+      "retained_runtime": true
+    },
+    {
+      "id": "rev2_wossek_entrance_interior_v31",
+      "asset": "modules/rec-content-v31/assets/rev2_wossek_entrance_interior_v31.png",
+      "original_generated_file": "exec-0929b388-1df4-4db3-9f05-d8aa594d75ba.png",
+      "verified_output_path": "/workspace/scratch/310aab2e7385/generated_images/exec-0929b388-1df4-4db3-9f05-d8aa594d75ba.png",
+      "format": "PNG",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 2296382,
+      "sha256": "24d5cdbdbb337cb7bd98df12a8ff3c15951202acd9a444ec1be48b3046a900af",
+      "runtime_copy_exists": true,
+      "runtime_copy_identical_to_generated_output": true,
+      "nativeOriginalImage": false,
+      "pixelCertified1to1": false,
+      "engineAdmitted": false,
+      "canMirror": false,
+      "visually_compared_to": [
+        "rev2_wossek_bar_gr.jpg"
+      ],
+      "edition": "Resident Evil Revelations 2 (2015), épisode 2 Contemplation / Regard, Claire et Moira ; plateforme de capture GamesRadar non précisée.",
+      "view": "Caméra native complète 16:9 depuis l’intérieur du bar, vers les doubles portes ouvertes et le trophée à bois ; début du parcours Claire/Moira avant le siège.",
+      "source_pages": [
+        {
+          "url": "https://www.gamesradar.com/resident-evil-revelations-2-collectibles-guide/10/",
+          "web_ref": "turn261350681search2",
+          "claim": "Début de l’épisode 2 Claire/Moira, bascule vers Moira puis sortie du Wossek pour observer son enseigne ; la capture retenue précède cette sortie."
+        },
+        {
+          "url": "https://www.jeuxvideo.com/wikis-soluce-astuces/420011/le-vossek.htm",
+          "web_ref": "turn534244748view1",
+          "claim": "Début dans le bar, puis batterie/carburant et siège ultérieur ; ne pas mélanger les dommages ou événements des phases ultérieures."
+        },
+        {
+          "url": "https://www.evilresource.com/resident-evil-revelations-2/miscellaneous-objects/fishing-village-map",
+          "web_ref": "turn895806974search16",
+          "claim": "La carte du village de pêcheurs se trouve dans le bar Wossek ; contexte de lieu, pas preuve de cette caméra."
+        }
+      ],
+      "reference_evidence": [
+        {
+          "name": "rev2_wossek_bar_gr.jpg",
+          "url": "https://cdn.mos.cms.futurecdn.net/427ec517c04c6978ded242153182a5cc.jpg",
+          "bytes": 216260,
+          "sha256": "d00850d042ca87d048b36a603b7e9d114ce0fa5e7cbd74ade7f53c0adfec8560",
+          "width": 1280,
+          "height": 720,
+          "format": "JPEG",
+          "mode": "RGB",
+          "path": "/workspace/scratch/310aab2e7385/v31-stage-references/rev2_wossek_bar_gr.jpg",
+          "page": "https://www.gamesradar.com/resident-evil-revelations-2-collectibles-guide/10/",
+          "page_web_ref": "turn261350681search2",
+          "role": "Capture native complète du début de l’épisode 2 Claire/Moira, avant la sortie du Wossek ; master unique."
+        },
+        {
+          "name": "rev2_wossek_exterior_gr.jpg",
+          "url": "https://cdn.mos.cms.futurecdn.net/c3bb0afd0dafb784a9564ce0017f7f0e.jpg",
+          "bytes": 240928,
+          "sha256": "e793afd867e1151e8acaf1df765c5f120fecbab1b2d693f00df1b171e8956a06",
+          "width": 1280,
+          "height": 720,
+          "format": "JPEG",
+          "mode": "RGB",
+          "path": "/workspace/scratch/310aab2e7385/v31-stage-references/rev2_wossek_exterior_gr.jpg",
+          "page": "https://www.gamesradar.com/resident-evil-revelations-2-collectibles-guide/10/",
+          "role": "Vue extérieure immédiatement suivante, enseigne Wossek et porte ouverte : identification du bâtiment et de la phase seulement ; aucune fusion de caméra ni preuve des surfaces cachées derrière Moira."
+        }
+      ],
+      "ratio": 1.7768331562167907,
+      "ratio_relative_error_vs_16_9": -0.0005313496280551222,
+      "result": "accepted_as_source_guided_presentation_candidate_with_open_limits",
+      "reviewKey": "wossek_initial",
+      "visible_geometry_preserved": [
+        "Cadre entier, proportions générales du mur/porte, charpente, positions des deux fenêtres rayonnantes et trophée à bois conservés.",
+        "Deux ampoules fixes présentes, gauche peu lumineuse et droite blanche plus forte ; Moira, sa lampe et le HUD retirés.",
+        "Petit élément sombre près de la fenêtre droite et appareil à bande verte présents ; ce dernier reste coupé par le bord droit.",
+        "Tables et mobilier restent dans le cadre ; doubles portes ouvertes et bâtiment extérieur conservés. Aucun siège, Pedro, incendie ou nouveau combattant visible."
+      ],
+      "reconstructed_regions": [
+        "Mur, encadrement gauche, lambris et sol derrière Moira reconstruits. La chaise et les tabourets maintenant visibles ne sont pas tous vérifiables dans le master.",
+        "Plafond sous minimap, mobilier et sol sous jauges reconstruits ; nombre et forme précise des sièges non certifiés.",
+        "Suppression de la lampe portée réinterprète la lumière sur le seuil et le sol extérieur, dont les valeurs sans lampe sont inconnues."
+      ],
+      "observed_deviations": [
+        "Motifs du papier peint, veines du bois, usure et détails de la toiture extérieure sont redessinés, souvent plus nets.",
+        "Forme fine des bois du trophée et contour du petit élément noir varient ; sa fonction exacte reste non établie.",
+        "Les halos des ampoules et contrastes changent malgré leur position générale conservée.",
+        "Les détails de l’appareil à bande verte sont recréés ; sa présence ne certifie pas ses dimensions ou inscriptions au pixel.",
+        "Raster 1672×941 proche du 16:9 sans lui être exactement égal."
+      ],
+      "remaining_risks": [
+        "Instant avant le siège et la mutation de Pedro ; ne pas ajouter de brèches, feu, barricades, ennemis ni dommages observés plus tard.",
+        "La caméra ne démontre ni présence d’un boss ni emplacement de spawn ; aucun fallback V26 fermé.",
+        "La façade corroborante inclut un dessin Kafka révélé par lampe : ce détail de l’autre caméra ne doit pas être transposé dans l’intérieur.",
+        "Tables, chaises et profondeur vers la porte demeurent ; aucune ligne de duel commune ni collisions démontrées. Présentation du cadre uniquement."
+      ],
+      "runtime_is_symlink": false,
+      "runtime_is_hardlink_to_generated_output": true,
+      "verified_runtime_path": "/workspace/scratch/310aab2e7385/resident-evil-bow-protocol/modules/rec-content-v31/assets/rev2_wossek_entrance_interior_v31.png",
+      "retained_runtime": true
+    },
+    {
+      "id": "re0hd_ecliptic_express_roof_v31",
+      "reviewKey": "ecliptic_roof_initial",
+      "asset": "modules/rec-content-v31/assets/re0hd_ecliptic_express_roof_v31.png",
+      "original_generated_file": "exec-a8ace93e-2f03-4e83-bc06-54b8dc41ce62.png",
+      "verified_output_path": "/workspace/scratch/310aab2e7385/generated_images/exec-a8ace93e-2f03-4e83-bc06-54b8dc41ce62.png",
+      "format": "PNG",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 1859501,
+      "sha256": "b3a1ce9041decfa42d7f3653f6245dc9441e540996715c8a72a5fcb446eed530",
+      "nativeOriginalImage": false,
+      "pixelCertified1to1": false,
+      "engineAdmitted": false,
+      "canMirror": false,
+      "visually_compared_to": [
+        "re0hd_ecliptic_express_roof_gematsu.jpg"
+      ],
+      "edition": "Resident Evil 0 HD Remaster (2016), image de présentation Capcom publiée le 8 juin 2015 avant la sortie commerciale ; plateforme et build précis non établis.",
+      "view": "Vue extérieure oblique complète 1920×1080 depuis une extrémité du toit, avec échelle au premier plan droit, train fuyant vers la gauche et forêt sombre sous la pluie.",
+      "source_pages": [
+        {
+          "url": "https://www.gematsu.com/2015/06/resident-evil-0-remaster-debut-trailer-screenshots",
+          "web_ref": "turn192553490view0",
+          "claim": "Annonce et fiche Capcom identifiant explicitement le remaster HD, les captures de juin 2015 et le train Ecliptic Express ; la galerie associée fournit le fichier nº008 complet."
+        },
+        {
+          "url": "https://www.gematsu.com/gallery/resident-evil-0/june-8-2015",
+          "web_ref": "turn192553490view1",
+          "claim": "Galerie datée du 8 juin 2015 ; attribut data-srcset du cliché nº008 donnant le raster 1920×1080 téléchargé."
+        }
+      ],
+      "reference_evidence": [
+        {
+          "path": "/workspace/scratch/310aab2e7385/v31-stage-references/re0hd_ecliptic_express_roof_gematsu.jpg",
+          "url": "https://www.gematsu.com/wp-content/uploads/2015/06/zp-2820_Resident-Evil-0_2015_06-08-15_008.jpg",
+          "bytes": 101541,
+          "sha256": "3f2fc714896289aca35499635bd777ff054fc05709ccc15147043cbdaac45e1d",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "format": "JPEG",
+          "name": "re0hd_ecliptic_express_roof_gematsu.jpg",
+          "page": "https://www.gematsu.com/2015/06/resident-evil-0-remaster-debut-trailer-screenshots",
+          "gallery": "https://www.gematsu.com/gallery/resident-evil-0/june-8-2015",
+          "page_web_ref": "turn192553490view0",
+          "gallery_web_ref": "turn192553490view1",
+          "role": "Capture du remaster HD diffusée par Capcom dans son annonce du 8 juin 2015, galerie native nº008 ; master complet et unique."
+        }
+      ],
+      "ratio": 1.7768331562167907,
+      "ratio_relative_error_vs_16_9": -0.0005313496280551222,
+      "result": "accepted_as_source_guided_presentation_candidate_with_open_limits",
+      "remaining_risks": [
+        "Vue promotionnelle du remaster HD, avant commercialisation ; aucune preuve d’un rendu de plateforme précis ou du build final.",
+        "Train encore visible sous la pluie dans sa séquence extérieure ; l’image ne certifie pas le numéro de voiture, la progression électrique ou l’instant exact d’une cinématique.",
+        "Aucune preuve d’apparition de boss, de spawn ou de collision ; les quatre fallbacks V26 restent ouverts.",
+        "Toit bombé étroit en forte perspective, structures saillantes et bord du train sans appui commun horizontal démontré ; conserver le cadre comme décor, sans dégager ni aplanir une ligne de duel."
+      ],
+      "visible_geometry_preserved": [
+        "Vue oblique, train fuyant vers la gauche, toit bombé et longue surélévation à petites baies conservés.",
+        "Tubes/arceaux, corniches, flanc rouge/brun, échelle métallique au premier plan droit et garde-corps coupé au bord restent présents.",
+        "Forêt sombre, voile gris à gauche, longues traînées de pluie et lumière humide nocturne conservés dans leur distribution générale.",
+        "Rebecca et Billy retirés. Aucun HUD, nouveau combattant, feu, neige, éclair lumineux nouveau ou ligne de duel artificiellement dégagée observé."
+      ],
+      "reconstructed_regions": [
+        "Portions de forêt, de toit et de sa corniche derrière les deux personnages reconstruites ; contours exacts inconnus dans le master.",
+        "Reflets et ombres locales précédemment liés aux silhouettes réinterprétés. Aucune autre caméra n’est utilisée pour dévoiler le toit."
+      ],
+      "observed_deviations": [
+        "Relief humide/granuleux, panneaux, coutures et petites fixations sont redessinés aussi dans les régions déjà visibles ; luisances souvent plus nettes et contrastées.",
+        "Les positions individuelles des traînées de pluie et les silhouettes floues de la forêt changent ; il s’agit d’un fond statique, sans simulation météo ni mouvement du train.",
+        "Les surfaces très noires de l’avant du toit deviennent localement plus lisibles ; identité photométrique non établie.",
+        "Raster 1672×941 proche du 16:9 du master mais non exactement égal à ce ratio ; conserver le rectangle réel entier."
+      ],
+      "runtime_copy_exists": true,
+      "runtime_copy_identical_to_generated_output": true,
+      "runtime_is_symlink": false,
+      "runtime_is_hardlink_to_generated_output": true,
+      "verified_runtime_path": "/workspace/scratch/310aab2e7385/resident-evil-bow-protocol/modules/rec-content-v31/assets/re0hd_ecliptic_express_roof_v31.png",
+      "retained_runtime": true
+    },
+    {
+      "id": "resistance_abandoned_park_electric_chair_v31",
+      "asset": null,
+      "original_generated_file": "exec-fe146deb-fc79-4db8-96b8-6c64289cebce.png",
+      "verified_output_path": "/workspace/scratch/310aab2e7385/generated_images/exec-fe146deb-fc79-4db8-96b8-6c64289cebce.png",
+      "format": "PNG",
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 2795770,
+      "sha256": "be332cf862a8e81d4c441b201f4deac7a85239ea5a1e6bd23e0d74eabb8df966",
+      "runtime_copy_exists": false,
+      "runtime_copy_identical_to_generated_output": false,
+      "nativeOriginalImage": false,
+      "pixelCertified1to1": false,
+      "engineAdmitted": false,
+      "canMirror": false,
+      "visually_compared_to": [
+        "resistance_abandoned_park_electric_chair_gematsu.jpg"
+      ],
+      "edition": "Resident Evil Resistance (2020), image environnementale du dossier de presse publié le 12 février 2020, avant la sortie commerciale ; plateforme et build précis non établis.",
+      "view": "Caméra oblique en hauteur, cadrage complet 1920×1080 ; statue égyptienne à gauche, escalier descendant central et exposition de chaise électrique à droite.",
+      "source_pages": [
+        {
+          "url": "https://www.gematsu.com/2020/02/resident-evil-resistance-adds-abandoned-park-and-casino-maps-alex-wesker-and-ozwell-e-spencer-masterminds",
+          "web_ref": "turn181066561view0",
+          "claim": "Article du 12 février 2020 attribuant les cartes et leurs captures à Capcom ; galerie liée et vignette003 correspondant au master."
+        },
+        {
+          "url": "https://www.capcomfrance.fr/masterminds/",
+          "web_ref": "turn231193952view0",
+          "claim": "Annonce officielle datée du 12 février 2020 du parc abandonné et de son thème horrifique ; autre salle montrée, aucune preuve de géométrie masquée de ce master."
+        }
+      ],
+      "reference_evidence": [
+        {
+          "name": "resistance_abandoned_park_electric_chair_gematsu.jpg",
+          "path": "/workspace/scratch/310aab2e7385/v31-stage-references/resistance_abandoned_park_electric_chair_gematsu.jpg",
+          "url": "https://www.gematsu.com/wp-content/uploads/2020/02/zp-264614_Resident-Evil-Resistance_2020_02-12-20_003.jpg",
+          "page": "https://www.gematsu.com/2020/02/resident-evil-resistance-adds-abandoned-park-and-casino-maps-alex-wesker-and-ozwell-e-spencer-masterminds",
+          "page_web_ref": "turn181066561view0",
+          "page_image_link_ref": "turn403393600view0",
+          "role": "Image environnementale du dossier de presse Capcom, diffusée par Gematsu le 12 février 2020 ; master unique complet.",
+          "reused_from_previous_research_not_previously_generated": "/workspace/scratch/310aab2e7385/v29-stage-references/resistance_gematsu_003.jpg",
+          "format": "JPEG",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "bytes": 387906,
+          "sha256": "d66ef09b5a263210300b0cc5839e14c60b60a9f66ee075bfd1e18d909311b5d6"
+        }
+      ],
+      "ratio": 1.7768331562167907,
+      "ratio_relative_error_vs_16_9": -0.0005313496280551222,
+      "result": "rejected_visible_sign_typography_inaccurate",
+      "reviewKey": "abandoned_park_initial",
+      "visible_geometry_preserved": [
+        "Composition oblique, statue égyptienne/sceptre, porte ouverte et escalier descendant, balustrades, estrade, chaise, consoles, bobine et fenêtre ogivale restent reconnaissables.",
+        "Lustres central et coupé à droite, malle Umbrella au bas gauche, barils/petits récipients et ballots inertes à droite présents ; aucune suppression pour dégager le sol.",
+        "Bannière HORROR NIGHTS / SCREAM PARK conservée et lisible. Petit panneau présent mais texte altéré."
+      ],
+      "reconstructed_regions": [
+        "Aucun acteur actif ni HUD dans le master ; le redessin de zones visibles ne peut pas être justifié par une suppression nécessaire.",
+        "Surfaces derrière statue, murets, ballots et lustre demeurent occultées."
+      ],
+      "observed_deviations": [
+        "Le petit panneau devant la bobine ne restitue pas fidèlement les deux lignes « Please don’t » / « touch! » ; lettres déformées constatées.",
+        "Reliefs de la statue, motifs du tapis, fissures du vitrail, feuilles et petits débris, matériaux et rehauts sont globalement redessinés.",
+        "Le rendu est plus net et localement plus contrasté ; aucune identité photométrique ou géométrique au pixel.",
+        "Raster 1672×941 proche du 16:9 sans lui être exactement égal."
+      ],
+      "remaining_risks": [
+        "Vue de presse avant sortie ; ne certifie pas un preset de carte commercial, un numéro d’Area, une collision ou un placement d’ennemi.",
+        "Le nom du palier est descriptif, pas un nom canonique de salle confirmé.",
+        "Paliers, escalier descendant et rebords incompatibles avec une ligne de pieds horizontale commune non démontrée ; simple plaque cadrée, sans admission de stage."
+      ],
+      "rejection_reason": "Visible text on small source sign is distorted. Root prepares a bounded image-generation correction; initial preserved for traceability.",
+      "replacement_pending": false,
+      "proposed_asset": "modules/rec-content-v31/assets/resistance_abandoned_park_electric_chair_v31.png",
+      "retained_runtime": false,
+      "replacement_original_generated_file": "exec-48e5dd72-f74b-401b-80dd-f05247551370.png",
+      "replacement_sha256": "616d9b657ed5d74ad3986b1e9db63904b384ff58659a517e49e1dac252962400",
+      "preserved_original_verified": true
+    }
+  ],
+  "accepted_reviews": 3,
+  "generated_outputs_reviewed": 4,
+  "rejected_outputs": 1,
+  "integration_decision": {
+    "engineAdmitted": false,
+    "canMirror": false,
+    "pixelCertified1to1": false,
+    "reason": "Présentation guidée du cadre, sans preuve de collision, ligne commune de pieds ou apparition de boss. Les quatre fallbacks V26 restent ouverts."
+  },
+  "doc": "docs/STAGES_V31.md",
+  "retained_output_bytes": 6729566
+}
