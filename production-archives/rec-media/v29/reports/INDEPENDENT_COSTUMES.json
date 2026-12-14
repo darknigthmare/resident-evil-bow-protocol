@@ -1,0 +1,553 @@
+{
+  "schema": "rec.v29.costume-visual-review/1",
+  "reviewer": "audit_assets",
+  "date": "2026-12-14",
+  "baseline": "d21fbcbd6d3860fd07c0cfddce0e26865ae1f2aa",
+  "status": "Final: three selected static costume candidates independently reviewed; initial Barry pose mix rejected and corrected output selected with explicit residual/source limits",
+  "method": {
+    "pixelDecode": "Pillow 13.0.0 read-only RGBA decode",
+    "composition": "@napi-rs/canvas and shared drawRectangle, native figure crop for comparison plus full generated dark/light panels",
+    "backgrounds": [
+      "#101719",
+      "#e4e6e3"
+    ],
+    "originalFilesModified": false,
+    "browserExecution": false
+  },
+  "assets": [
+    {
+      "id": "claire_rev2_rodeo_v29",
+      "person": "Claire Redfield",
+      "edition": "Resident Evil Revelations 2 (2015)",
+      "costume": "Rodeo",
+      "path": "modules/rec-content-v29/assets/claire_rev2_rodeo_v29.png",
+      "sha256": "e451ada420244b6dd5b242443aa17c7f04c17d1b6d495cdf81b429387faee29f",
+      "bytes": 1620085,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "sourceReferences": [
+        {
+          "page": "https://store.steampowered.com/app/320360/Claires_Rodeo_Costume/",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/320360/ss_c3f72ba07fbe67afe8ac13d8d2dd87071d26db01.1920x1080.jpg?t=1702607075",
+          "local": "/workspace/scratch/310aab2e7385/v29-costume-references/claire-rev2-rodeo-steam-0.jpg",
+          "role": "Publisher-provided official costume name and native promotional face/hat/shirt detail; cropped portrait, not full-body reference.",
+          "width": 616,
+          "height": 353,
+          "bytes": 168921,
+          "sha256": "2b583f4d7ce6676f8328b8d0f2d9229843671395f5592a1bea8c48d7aa171b0c",
+          "inspected": true
+        },
+        {
+          "page": "https://www.mobygames.com/game/72563/resident-evil-revelations-2-claires-rodeo-costume/screenshots/playstation-4/779480/",
+          "image": "https://cdn.mobygames.com/screenshots/10028232-resident-evil-revelations-2-claires-rodeo-costume-playstation-4-.jpg",
+          "local": "/workspace/scratch/310aab2e7385/v29-costume-references/claire-rodeo-native-figurine.jpg",
+          "role": "Native PS4 Figurines menu screenshot hosted by MobyGames; complete selected Claire [Rodeo] figure from hat to both boots. Public displayed 1200px image, not the paid original.",
+          "width": 1200,
+          "height": 675,
+          "bytes": 98930,
+          "sha256": "04a61d1bbbd7ab186d30cfbd7055e08219245f34e9f39c82a8ed2620c2273a62",
+          "inspected": true
+        }
+      ],
+      "sourceFilesIndependentlyInspectedWithViewImage": [
+        "/workspace/scratch/310aab2e7385/v29-costume-references/claire-rev2-rodeo-steam-0.jpg",
+        "/workspace/scratch/310aab2e7385/v29-costume-references/claire-rodeo-native-figurine.jpg"
+      ],
+      "png": {
+        "allChunkCRCsValid": true,
+        "badCRC": [],
+        "trailingBytes": 0
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 1221004,
+        "boundsByThreshold": {
+          "1": [
+            33,
+            14,
+            1010,
+            1536
+          ],
+          "16": [
+            266,
+            17,
+            801,
+            1526
+          ],
+          "128": [
+            266,
+            17,
+            800,
+            1526
+          ],
+          "250": [
+            269,
+            19,
+            799,
+            1525
+          ]
+        },
+        "visibleMarginsAt128": {
+          "left": 266,
+          "top": 17,
+          "right": 224,
+          "bottom": 10
+        },
+        "edgeMax": {
+          "top": 0,
+          "bottom": 2,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "reviewStatus": "reviewed_static_candidate_with_source_resolution_limits",
+      "hardStructuralDefectIdentified": false,
+      "opaqueBackgroundOrMassiveHaloObserved": false,
+      "observations": [
+        {
+          "severity": "retained_identity",
+          "detail": "White cowboy hat with dark crossed stitches, partly shaded face, red/dark plaid shirt, blue denim shorts, light belt, right-thigh holster and strap, handgun near the upper body and two complete light cowboy boots agree with the native figurine."
+        },
+        {
+          "severity": "retained_pose",
+          "detail": "The three-quarter standing silhouette, arm crossing near the chest, side of the thigh holster and orientations of the two boots are preserved without mirroring."
+        },
+        {
+          "severity": "source_resolution_limit",
+          "detail": "The native PS4 figure is only about 400 pixels high. Face microdetail, denim grain, engraved belt/holster detail and boot embroidery in the output are generated reconstruction; the low-resolution source cannot certify them as exact."
+        },
+        {
+          "severity": "measured_limit",
+          "detail": "At alpha>=128 there are 10 source pixels below the lowest boot. The hat, both boots and visible soles remain complete. A faint alpha<=2 fringe reaches the final row."
+        }
+      ],
+      "comparison": {
+        "path": "qa-v29/claire-rodeo-native-comparison.png",
+        "sha256": "900dbefea63753eb1575142c881e58c0d8f8c06f96a9d7ae79effd689e49cc32",
+        "inspectedWithViewImage": true,
+        "nativeReferenceCropForReviewOnly": [
+          510,
+          175,
+          190,
+          420
+        ],
+        "runtimeImageCropped": false
+      },
+      "sourcePNGModifiedByReviewer": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false,
+      "originalGeneratedImage": {
+        "path": "/workspace/scratch/310aab2e7385/generated_images/exec-f8f8b584-de9b-45a1-886e-ac19951a6a14.png",
+        "sha256": "e451ada420244b6dd5b242443aa17c7f04c17d1b6d495cdf81b429387faee29f",
+        "runtimeCopyByteIdentical": true
+      },
+      "selectedForRuntime": true
+    },
+    {
+      "id": "barry_rev2_commandant_v29",
+      "person": "Barry Burton",
+      "edition": "Resident Evil Revelations 2 (2015)",
+      "costume": "Commandant",
+      "path": "modules/rec-content-v29/assets/barry_rev2_commandant_v29.png",
+      "sha256": "64640c582d675a6b615646057ef2d9de4946f650fb0bc6162aa42dc394bfb69e",
+      "bytes": 1553901,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "png": {
+        "allChunkCRCsValid": true,
+        "badCRC": [],
+        "trailingBytes": 0
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 1101672,
+        "boundsByThreshold": {
+          "1": [
+            49,
+            18,
+            1010,
+            1536
+          ],
+          "16": [
+            210,
+            21,
+            775,
+            1530
+          ],
+          "128": [
+            211,
+            22,
+            774,
+            1529
+          ],
+          "250": [
+            213,
+            23,
+            773,
+            1528
+          ]
+        },
+        "visibleMarginsAt128": {
+          "left": 211,
+          "top": 22,
+          "right": 250,
+          "bottom": 7
+        },
+        "edgeMax": {
+          "top": 0,
+          "bottom": 3,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "sourceReferences": [
+        {
+          "page": "https://store.steampowered.com/app/320363/Barrys_Commandant_Costume/",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/320363/ss_5813aa01f98a1ce3ad9f3986dda1f00d9464bf1f.1920x1080.jpg?t=1702606957",
+          "local": "/workspace/scratch/310aab2e7385/v29-costume-references/barry-rev2-commandant-steam-0.jpg",
+          "role": "Publisher official costume name and native promotional face/coat portrait; not a full-body view.",
+          "width": 616,
+          "height": 353,
+          "bytes": 178988,
+          "sha256": "733115e77eda870d5d04adc08860337252136968aeaa805aecf7e9cd2db80bd6",
+          "inspected": true,
+          "independentlyInspectedByThisReviewer": true
+        },
+        {
+          "page": "https://www.mobygames.com/game/72561/resident-evil-revelations-2-barrys-commandant-costume/screenshots/playstation-4/779469/",
+          "image": "https://cdn.mobygames.com/screenshots/10033935-resident-evil-revelations-2-barrys-commandant-costume-playstatio.jpg",
+          "local": "/workspace/scratch/310aab2e7385/v29-costume-references/barry-commandant-native-figurine.jpg",
+          "role": "Native PS4 Figurines menu, Barry [Commandant] selected. Figure from head through dark shoes; lowest sole edge touches/overlaps the bottom menu bar and remains a detail reservation.",
+          "width": 1200,
+          "height": 675,
+          "bytes": 96665,
+          "sha256": "9d6e80103c59e62a3ef3c9d5f6eef8602bd11838107613b1233d54324af2816e",
+          "inspected": true,
+          "independentlyInspectedByThisReviewer": true
+        },
+        {
+          "page": "https://www.mobygames.com/game/72561/resident-evil-revelations-2-barrys-commandant-costume/screenshots/playstation-4/779470/",
+          "image": "https://cdn.mobygames.com/screenshots/10033938-resident-evil-revelations-2-barrys-commandant-costume-playstatio.jpg",
+          "local": "/workspace/scratch/310aab2e7385/v29-costume-references/barry-commandant-native-detail.jpg",
+          "role": "Native PS4 figure close-up for beard, slicked-back hair, epaulettes, coat closure and revolver.",
+          "width": 1200,
+          "height": 675,
+          "bytes": 118559,
+          "sha256": "b8d0bc1c1b71063e70fe7090de94d2d84ac0cfe289e2c17173ee134595b452dc",
+          "inspected": true,
+          "independentlyInspectedByThisReviewer": true
+        }
+      ],
+      "sourceFilesIndependentlyInspectedWithViewImage": [
+        "/workspace/scratch/310aab2e7385/v29-costume-references/barry-rev2-commandant-steam-0.jpg",
+        "/workspace/scratch/310aab2e7385/v29-costume-references/barry-commandant-native-figurine.jpg",
+        "/workspace/scratch/310aab2e7385/v29-costume-references/barry-commandant-native-detail.jpg"
+      ],
+      "reviewStatus": "reviewed_corrected_static_candidate_with_residual_pose_and_source_limits",
+      "selectedForRuntime": true,
+      "hardStructuralDefectIdentified": false,
+      "opaqueBackgroundOrMassiveHaloObserved": false,
+      "observations": [
+        {
+          "severity": "retained_identity",
+          "detail": "Mature bearded Barry with swept-back hair, blue-grey double-breasted thigh-length coat, two rows of brass buttons, turned high collar, shoulder epaulettes, dark trousers and black shoes remains identifiable as the Commandant costume."
+        },
+        {
+          "severity": "corrected_structural_defect",
+          "detail": "The initial mixed-view defect has been corrected: the barrel is directed toward the viewer, the two-handed aiming grip and the overlap between the weapon and the face return to the relationship shown in the full native figurine."
+        },
+        {
+          "severity": "residual_pose_difference",
+          "detail": "The corrected muzzle/hand unit still sits lower relative to the face than in the primary native figure, and the apparent barrel length differs. The pose is a reconstructed static candidate, not an exact reproduction of the native frame."
+        },
+        {
+          "severity": "source_occlusion_limit",
+          "detail": "The bottom menu bar partly hides the extreme native shoe/sole edge. The generated shoes are complete in the PNG, but the hidden source sole geometry is not verified."
+        },
+        {
+          "severity": "source_resolution_limit",
+          "detail": "Face microdetail, small shoulder insignia, coat texture and revolver surfaces are reconstructed from limited native rasters. The native close-up uses a different projection and cannot certify the primary pose."
+        },
+        {
+          "severity": "measured_limit",
+          "detail": "The corrected PNG has seven source pixels below the lowest alpha>=128 shoe contour. A faint alpha<=3 tail reaches the final row; no opaque background or massive halo was visible on either comparison background."
+        }
+      ],
+      "comparison": {
+        "path": "qa-v29/barry-commandant-correction-native-comparison.png",
+        "sha256": "abecca98e49ada4b993f37121785e5e28462559ac009ce0a1cefbe15aa41d0c5",
+        "inspectedWithViewImage": true,
+        "runtimeImageCropped": false,
+        "nativeReferenceCropForReviewOnly": [
+          480,
+          140,
+          220,
+          480
+        ]
+      },
+      "sourcePNGModifiedByReviewer": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false,
+      "originalGeneratedImage": {
+        "path": "/workspace/scratch/310aab2e7385/generated_images/exec-aebe0d05-19cd-4914-8a6f-51dd465b84b7.png",
+        "sha256": "64640c582d675a6b615646057ef2d9de4946f650fb0bc6162aa42dc394bfb69e",
+        "runtimeCopyByteIdentical": true
+      },
+      "poseAuthority": "The native full-figure PS4 Figurines screenshot is the exclusive pose authority. The secondary native close-up was inspected for identity/material context, not accepted as a substitute camera or pose.",
+      "priorAttemptIds": [
+        "barry_rev2_commandant_v29_attempt_1"
+      ]
+    },
+    {
+      "id": "jill_rev1_pirate_v29",
+      "person": "Jill Valentine",
+      "edition": "Resident Evil Revelations — HD console/PC edition (2013), Raid Mode",
+      "costume": "Pirate",
+      "path": "modules/rec-content-v29/assets/jill_rev1_pirate_v29.png",
+      "sha256": "e81c8ab23f705728a30b8e7e4d1c90fb4f3760bbbfa5cb415de2b38e8a9183ca",
+      "bytes": 1779603,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "png": {
+        "allChunkCRCsValid": true,
+        "badCRC": [],
+        "trailingBytes": 0
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 893069,
+        "boundsByThreshold": {
+          "1": [
+            0,
+            5,
+            1024,
+            1536
+          ],
+          "16": [
+            256,
+            13,
+            806,
+            1528
+          ],
+          "128": [
+            257,
+            14,
+            805,
+            1527
+          ],
+          "250": [
+            258,
+            15,
+            804,
+            1526
+          ]
+        },
+        "visibleMarginsAt128": {
+          "left": 257,
+          "top": 14,
+          "right": 219,
+          "bottom": 9
+        },
+        "edgeMax": {
+          "top": 0,
+          "bottom": 5,
+          "left": 1,
+          "right": 1
+        }
+      },
+      "sourceReferences": [
+        {
+          "page": "https://news.capcomusa.com/lets/browse/pirate-jill-and-chris-ninja-keith-costumes-unlockable-in-revelations",
+          "image": "https://cdn.capcom-unity.com/capcom-unity.com/user/brelston/resident_evil_revelations/e34a5d4b4d93ec995377d51100682535.jpg?v=86850",
+          "local": "/workspace/scratch/310aab2e7385/v29-costume-references/jill-revelations-pirate-capcom.jpg",
+          "role": "Official Capcom announcement dated 2013-05-14 and its complete promotional model render, from hat to both boot soles. Low source resolution, not a gameplay capture.",
+          "width": 193,
+          "height": 450,
+          "bytes": 29739,
+          "sha256": "5c6d453f6e0fdc0ef5eee326a42d1e4bf0cde9dc7654e53e50f3875fbab3fdac",
+          "inspected": true,
+          "independentlyInspectedByThisReviewer": true
+        },
+        {
+          "page": "https://steamcommunity.com/sharedfiles/filedetails/?id=149010776",
+          "image": "https://steamuserimages-a.akamaihd.net/ugc/615020259395711679/E30616F21B651C47A7FE6863CA0F679195972093/",
+          "local": "/workspace/scratch/310aab2e7385/v29-costume-references/jill-revelations-pirate-native-menu.jpg",
+          "role": "Native PC Revelations Raid Mode character menu, hosted by a user guide. Confirms the same shipped costume, color placements and side-specific gear; the UI partly overlays the lower footwear.",
+          "width": 1280,
+          "height": 720,
+          "bytes": 137957,
+          "sha256": "186310c69396722a76022fc32ca0bd11897b6b7d41da53b458313c1f1efb8f0d",
+          "inspected": true,
+          "independentlyInspectedByThisReviewer": true
+        }
+      ],
+      "sourceFilesIndependentlyInspectedWithViewImage": [
+        "/workspace/scratch/310aab2e7385/v29-costume-references/jill-revelations-pirate-capcom.jpg",
+        "/workspace/scratch/310aab2e7385/v29-costume-references/jill-revelations-pirate-native-menu.jpg"
+      ],
+      "reviewStatus": "reviewed_static_candidate_with_source_resolution_limits",
+      "selectedForRuntime": true,
+      "hardStructuralDefectIdentified": false,
+      "opaqueBackgroundOrMassiveHaloObserved": false,
+      "observations": [
+        {
+          "severity": "retained_identity",
+          "detail": "The red/gold pirate hat, dark curled hair, blue/gold bodice, cream/red puff sleeves, layered blue/red skirt with pale frill, belts, gloves, long teal ties and blue boots with broad red/gold cuffs preserve the official 2013 HD Revelations Pirate costume."
+        },
+        {
+          "severity": "retained_asymmetry",
+          "detail": "The eyepatch and yellow/blue parrot remain on anatomical left, at image right. The opposite thigh straps, raised gloved hand, lower firearm and belt ties retain their source sides without mirroring."
+        },
+        {
+          "severity": "retained_pose",
+          "detail": "The crossed-leg standing pose follows the full-body Capcom promotional render. The separate PC Raid menu is used as costume confirmation rather than replacing that pose with its different idle stance."
+        },
+        {
+          "severity": "source_resolution_limit",
+          "detail": "The complete official promotional image is only 193 by 450 pixels. Face features, hat emblem, feathers, fine seams, buckles and other microdetail are generated reconstruction, not verified 1:1 detail."
+        },
+        {
+          "severity": "measured_limit",
+          "detail": "The complete hat, parrot, hands, firearm, ties and visible boot soles fit in the image. At alpha>=128 the lower margin is nine source pixels. Very faint edge pixels reach alpha5 at the bottom and alpha1 at the sides; no opaque backdrop or massive halo was seen on dark/light composition."
+        }
+      ],
+      "comparison": {
+        "path": "qa-v29/jill_rev1_pirate_v29-native-comparison.png",
+        "sha256": "d451b798533c209b560796ee54db5387498fd21e833c0283c8e5d87e9813af65",
+        "inspectedWithViewImage": true,
+        "runtimeImageCropped": false
+      },
+      "sourcePNGModifiedByReviewer": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false,
+      "originalGeneratedImage": {
+        "path": "/workspace/scratch/310aab2e7385/generated_images/exec-58e9d503-8286-47a3-8565-c3352182beec.png",
+        "sha256": "e81c8ab23f705728a30b8e7e4d1c90fb4f3760bbbfa5cb415de2b38e8a9183ca",
+        "runtimeCopyByteIdentical": true
+      }
+    }
+  ],
+  "pending": [],
+  "limits": [
+    "Whole static costume presentation only, not a native frame, verified full animation or combat admission.",
+    "Source reference resolution and occlusion constrain the detail that can actually be verified.",
+    "Real PNG browser decoding is tested separately in the release workflow."
+  ],
+  "rejectedAttempts": [
+    {
+      "attemptId": "barry_rev2_commandant_v29_attempt_1",
+      "assetId": "barry_rev2_commandant_v29",
+      "path": "/workspace/scratch/310aab2e7385/generated_images/exec-48f9c87f-fea8-4013-910d-ecd0e2ac15e4.png",
+      "runtimePathAtInitialReview": "modules/rec-content-v29/assets/barry_rev2_commandant_v29.png",
+      "sha256": "edf966daf211865e38057c3764e9fc06e6da6cccba543ff35e423015a998bdbb",
+      "bytes": 1621170,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "png": {
+        "allChunkCRCsValid": true,
+        "badCRC": [],
+        "trailingBytes": 0
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 1086788,
+        "boundsByThreshold": {
+          "1": [
+            23,
+            15,
+            1018,
+            1536
+          ],
+          "16": [
+            229,
+            20,
+            778,
+            1526
+          ],
+          "128": [
+            229,
+            21,
+            777,
+            1525
+          ],
+          "250": [
+            232,
+            22,
+            776,
+            1524
+          ]
+        },
+        "visibleMarginsAt128": {
+          "left": 229,
+          "top": 21,
+          "right": 247,
+          "bottom": 11
+        },
+        "edgeMax": {
+          "top": 0,
+          "bottom": 1,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "selectedForRuntime": false,
+      "reviewStatus": "rejected_pose_mix",
+      "hardStructuralDefectIdentified": true,
+      "opaqueBackgroundOrMassiveHaloObserved": false,
+      "reason": "The upper-body projection and lateral revolver orientation followed the secondary close-up instead of the full-figure pose authority, removing the native gun/face overlap and combining incompatible views.",
+      "comparison": {
+        "path": "qa-v29/barry_rev2_commandant_v29-native-comparison.png",
+        "sha256": "fa57a6cefbffaafe4be404ac377feda23f89abd76e7600b0d73be186ea749a5b",
+        "inspectedWithViewImage": true,
+        "runtimeImageCropped": false,
+        "nativeReferenceCropForReviewOnly": [
+          480,
+          140,
+          220,
+          480
+        ]
+      },
+      "replacedBySHA256": "64640c582d675a6b615646057ef2d9de4946f650fb0bc6162aa42dc394bfb69e",
+      "originalPreserved": true,
+      "sourcePNGModifiedByReviewer": false
+    }
+  ],
+  "selectionSummary": {
+    "selectedAssets": 3,
+    "rejectedAttempts": 1,
+    "canonicalFidelityCertified": false,
+    "combatAdmission": false,
+    "originalGameFrames": false,
+    "nativeAnimationCertified": false
+  }
+}

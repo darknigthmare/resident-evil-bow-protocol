@@ -1,0 +1,309 @@
+{
+  "schema": "rec.independent-stage-review.v29/1",
+  "date": "2026-12-14",
+  "reviewer": "audit_gameplay",
+  "baseCommit": "d21fbcbd6d3860fd07c0cfddce0e26865ae1f2aa",
+  "scope": "Inspection visuelle indépendante des trois décors générés contre leurs masters officiels, vérification des fichiers et documentation. Aucun PNG modifié.",
+  "overallResult": "accepted_as_source_guided_presentation_candidates_with_open_limits",
+  "expected_reviews": 3,
+  "completed_reviews": 3,
+  "pending_reviews": [],
+  "pixelCertified1to1": false,
+  "engineAdmitted": false,
+  "guides": {
+    "names": [
+      "create-game-assets",
+      "camera-systems",
+      "level-design"
+    ],
+    "revision": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9"
+  },
+  "checks": {
+    "all_six_selected_references_decoded_and_hash_verified": true,
+    "all_three_outputs_decoded_and_hash_verified": true,
+    "output_bytes_equal_generation_sources": true,
+    "bitmap_modification_performed": false,
+    "documentation_local_links_checked": 16,
+    "documentation_local_links_missing": [],
+    "documentation_trailing_whitespace_lines": [],
+    "documentation_final_newline": true,
+    "browser_playthrough_performed_by_this_review": false,
+    "gameplay_tests_performed_by_this_review": false
+  },
+  "reviews": [
+    {
+      "id": "resistance_casino_bar_diner_v29",
+      "proposal_id": "resistance_casino_bar_diner_2020",
+      "asset": "modules/rec-content-v29/assets/resistance_casino_bar_diner_v29.png",
+      "original_generated_file": "exec-ddf2cb00-1be5-40d5-9c26-b26d40092403.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 2325490,
+      "sha256": "bf536f384761006c800545a13133934eb0913cc2523c39c61b37844e60a20aee",
+      "identical_to_generated_output": true,
+      "result": "accepted_as_source_guided_presentation_candidate_with_open_limits",
+      "nativeOriginalImage": false,
+      "pixelCertified1to1": false,
+      "engineAdmitted": false,
+      "canMirror": false,
+      "visually_compared_to": [
+        "resistance_casino_capcom_004.jpg",
+        "resistance_gematsu_005.jpg"
+      ],
+      "reference_relation": "Le corroborant est une reprise du même cadre de presse, pas une seconde caméra.",
+      "visible_geometry_preserved": [
+        "Bar et grandes enseignes SERVICE / Bar & Diner, deux bornes rouges/jaunes, table verte gauche.",
+        "Desserte centrale, sièges déplacés, garde-corps, escalier courbe et cloison vitrée droite.",
+        "Caméra et encombrement général conservés sans piste de duel artificiellement dégagée.",
+        "Aucun acteur ou HUD ajouté."
+      ],
+      "reconstructed_regions": [
+        "Aucun acteur ou HUD masquant des surfaces dans le master ; aucune zone de retrait spécifique à certifier.",
+        "La plaque entière reste générée ; conserver la composition ne certifie pas les pixels visibles ni les surfaces cachées derrière le mobilier."
+      ],
+      "observed_deviations": [
+        "Petites inscriptions, étiquettes, bouteilles, jetons/cartes et dessins de la moquette redessinés.",
+        "Reflets et rehauts locaux plus nets, matières et contraste réinterprétés.",
+        "Grandes enseignes reconnaissables mais sans certification de typographie ou texture pixel pour pixel.",
+        "Raster 1672x941 proche mais non mathématiquement égal au ratio 16:9 des références."
+      ],
+      "remaining_risks": [
+        "Référence officielle promotionnelle du 12 février 2020, avant sortie ; build commercial, plateforme et numéro d’Area non établis.",
+        "Encombrement et plusieurs niveaux de sol conservés : aucun appui horizontal commun ni collision de duel validés.",
+        "Pas de masque de premier plan, parallaxe, animation ou nouveau stageID."
+      ],
+      "ratio": 1.7768331562167907,
+      "ratio_relative_error_vs_16_9": -0.0005313496280551222,
+      "edition": "Resident Evil Resistance (2020), vue environnementale officielle de présentation publiée le 12 février 2020, avant la sortie commerciale. Plateforme et build précis non établis.",
+      "phase": "Vue environnementale vide, sans joueur ni HUD ; aucune manche ou numérotation d’Area n’est déduite du cadrage.",
+      "source_pages": [
+        {
+          "url": "https://www.capcomfrance.fr/masterminds/",
+          "web_ref": "turn916491621view0",
+          "role": "Source officielle datée du 12 février 2020, identifie la carte Casino et diffuse le master."
+        },
+        {
+          "url": "https://www.gematsu.com/gallery/resident-evil-resistance/february-12-2020",
+          "web_ref": "turn422436313view2",
+          "role": "Dossier de presse du même jour ; image 005 reprend le même cadre, image 006 montre une autre zone/caméra du Casino."
+        }
+      ],
+      "reference_evidence": [
+        {
+          "name": "resistance_casino_capcom_004.jpg",
+          "url": "https://www.capcomfrance.fr/wp-content/uploads/2020/02/RE-Resistance-Casino_004.jpg",
+          "bytes": 165606,
+          "sha256": "92037ffa1328513ac90688596cdca9e6acec2386fba7416c31cd46be131261ea",
+          "format": "JPEG",
+          "width": 1280,
+          "height": 720,
+          "mode": "RGB",
+          "role": "Caméra maîtresse, publication officielle Capcom France, cadre complet 1280x720."
+        },
+        {
+          "name": "resistance_gematsu_005.jpg",
+          "url": "https://www.gematsu.com/wp-content/uploads/2020/02/zp-264609_Resident-Evil-Resistance_2020_02-12-20_005.jpg",
+          "bytes": 433245,
+          "sha256": "65b25df11f72d041b68f261c8d5e8ea3c33335c4bf5ec639a206b976855e016c",
+          "format": "JPEG",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "role": "Reprise du même cadrage du dossier de presse, raster 1920x1080 ; corroboration de publication, PAS seconde caméra ni preuve de détails supplémentaires."
+        }
+      ]
+    },
+    {
+      "id": "resistance_abandoned_park_mannequin_workshop_v29",
+      "proposal_id": "resistance_abandoned_park_mannequin_workshop_2020",
+      "asset": "modules/rec-content-v29/assets/resistance_abandoned_park_mannequin_workshop_v29.png",
+      "original_generated_file": "exec-d40f41fd-915c-4687-adc3-20597a6c90d9.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 2247998,
+      "sha256": "4dd43c5079084cae05dc1e34601484166a38a759eca130e7906ee1eb93b88c71",
+      "identical_to_generated_output": true,
+      "result": "accepted_as_source_guided_presentation_candidate_with_open_limits",
+      "nativeOriginalImage": false,
+      "pixelCertified1to1": false,
+      "engineAdmitted": false,
+      "canMirror": false,
+      "visually_compared_to": [
+        "resistance_abandoned_park_capcom_002.jpg",
+        "resistance_gematsu_002.jpg"
+      ],
+      "reference_relation": "Le corroborant est une reprise du même cadre de presse, pas une seconde caméra.",
+      "visible_geometry_preserved": [
+        "Caméra plongeante et oblique conservée avec les étagères/bacs à gauche et l’établi à droite.",
+        "Groupes de mannequins et membres accessoires maintenus, grands mécanismes suspendus et chariots au fond.",
+        "Bâche centrale, limites jaunes/noires, conduites, câbles et principaux objets de sol présents.",
+        "Aucun groupe majeur supprimé comme acteur et aucune piste latérale dégagée. Aucun acteur/HUD ajouté."
+      ],
+      "reconstructed_regions": [
+        "Aucun acteur ou HUD à retirer dans le master ; les mannequins appartiennent au décor.",
+        "La plaque entière reste générée. Les surfaces cachées derrière accessoires et bâches ne sont pas prouvées par une vue indépendante."
+      ],
+      "observed_deviations": [
+        "Petits membres, articulations et contours des mannequins redessinés ; aucun inventaire unitaire exact de tous les accessoires certifié.",
+        "Outils, papiers, petites inscriptions et pièces sur les établis/bacs redessinés.",
+        "Plis, opacités et reflets de la bâche centrale plus nets et différents.",
+        "Veinage/brillance du plancher, matières et ombres locales réinterprétés.",
+        "Sortie 1672x941 alors que le master officiel est 3840x2160 ; la plaque générée ne peut pas être présentée comme une sortie 4K."
+      ],
+      "remaining_risks": [
+        "Référence officielle promotionnelle du 12 février 2020, avant sortie ; build commercial, plateforme et numéro d’Area non établis.",
+        "Abandoned Park ne doit pas être confondu avec Bemusement Park.",
+        "Caméra plongeante, mobilier et profondeurs conservés ; appuis et collision de duel non validés.",
+        "Aucun masque de premier plan, parallaxe, animation ou nouveau stageID."
+      ],
+      "ratio": 1.7768331562167907,
+      "ratio_relative_error_vs_16_9": -0.0005313496280551222,
+      "edition": "Resident Evil Resistance (2020), vue environnementale officielle de présentation publiée le 12 février 2020, avant sortie commerciale. Plateforme et build précis non établis.",
+      "phase": "Vue environnementale vide d’acteurs et de HUD. Les formes humaines visibles sont des mannequins et accessoires de décor ; aucune manche ou numérotation d’Area n’est déduite.",
+      "source_pages": [
+        {
+          "url": "https://www.capcomfrance.fr/masterminds/",
+          "web_ref": "turn916491621view0",
+          "role": "Source officielle datée du 12 février 2020, identifie Abandoned Park et diffuse le master de l’atelier."
+        },
+        {
+          "url": "https://www.gematsu.com/gallery/resident-evil-resistance/february-12-2020",
+          "web_ref": "turn422436313view2",
+          "role": "Dossier de presse du même jour ; image 002 reprend exactement la caméra de l’atelier, image 003 montre une autre pièce de la carte."
+        }
+      ],
+      "reference_evidence": [
+        {
+          "name": "resistance_abandoned_park_capcom_002.jpg",
+          "url": "https://www.capcomfrance.fr/wp-content/uploads/2020/02/RE-Resistance-Abandoned-park_002.jpg",
+          "bytes": 750849,
+          "sha256": "28855024b8f7c2baffdfed81c863fa1747639fbabf54ca3ca6ce94c18c870f16",
+          "format": "JPEG",
+          "width": 3840,
+          "height": 2160,
+          "mode": "RGB",
+          "role": "Caméra maîtresse, publication officielle Capcom France ; 3840x2160 complet."
+        },
+        {
+          "name": "resistance_gematsu_002.jpg",
+          "url": "https://www.gematsu.com/wp-content/uploads/2020/02/zp-264608_Resident-Evil-Resistance_2020_02-12-20_002.jpg",
+          "bytes": 348426,
+          "sha256": "43f2d066c62070e6e211155d5b887d6fa2f0a8f0ae9966ce4d486a4dda2c3274",
+          "format": "JPEG",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "role": "Reprise du même cadrage de presse en 1920x1080 ; corroboration de publication, PAS seconde caméra ni reconstruction indépendante."
+        }
+      ]
+    },
+    {
+      "id": "re0hd_church_altar_v29",
+      "proposal_id": "re0hd_church_altar_2016",
+      "asset": "modules/rec-content-v29/assets/re0hd_church_altar_v29.png",
+      "original_generated_file": "exec-f19667f8-412f-48ce-b90c-079a53f2d41b.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 2759058,
+      "sha256": "096224ea1752c9ff8833a1f926a3c7d4944b39a964aa3f7efc2c238f7e83aee7",
+      "result": "accepted_as_source_guided_presentation_candidate_with_open_limits",
+      "nativeOriginalImage": false,
+      "pixelCertified1to1": false,
+      "engineAdmitted": false,
+      "canMirror": false,
+      "visually_compared_to": [
+        "re0hd_church_altar_steam.jpg",
+        "re0_church_faxagate_3.webp"
+      ],
+      "reference_relation": "Le corroborant montre la porte latérale de la même église, avec carte et flèche éditoriales ; il ne révèle pas les surfaces de l’autel cachées par Rebecca.",
+      "visible_geometry_preserved": [
+        "Cadrage oblique, tableau central et encadrement rayonnant, grandes statues latérales et petites statues.",
+        "Candélabres/chandeliers, soubassement polygonal et marches, grande colonne droite et bancs latéraux.",
+        "Bord de banc au premier plan gauche conservé ; aucune nef supplémentaire ni piste latérale créée.",
+        "Rebecca et son équipement retirés ; statues et figures du tableau préservées comme décor. Aucun boss ou HUD ajouté."
+      ],
+      "reconstructed_regions": [
+        "Panneau de soubassement et marches derrière Rebecca.",
+        "Carrelage et ombres sous sa silhouette et son équipement.",
+        "La vue latérale ne certifie pas ces surfaces occultées."
+      ],
+      "observed_deviations": [
+        "Traits des figures peintes/sculptées redessinés ; aucune identité ou iconographie exacte certifiée pixel pour pixel.",
+        "Veines du marbre, motifs du carrelage, petites moulures, objets et reflets dorés redessinés.",
+        "Rendu plus net et contrasté ; diffusion de la lumière chaude et rehauts locaux différents.",
+        "Raster 1672x941 proche mais non mathématiquement égal au ratio 16:9 des références."
+      ],
+      "remaining_risks": [
+        "La référence fixe l’édition HD 2016, pas la présentation GameCube 2002 ou TRIAL.",
+        "L’instant avant/après le combat de la chauve-souris n’est pas établi par le master ; aucun boss visible.",
+        "Marches et bancs à plusieurs hauteurs/profondeurs : appuis de deux combattants et collision non validés.",
+        "Aucun masque de premier plan, parallaxe, animation ou nouveau stageID."
+      ],
+      "identical_to_generated_output": true,
+      "ratio": 1.7768331562167907,
+      "ratio_relative_error_vs_16_9": -0.0005313496280551222,
+      "edition": "Resident Evil 0 HD Remaster (2016), capture promotionnelle officielle publiée sur Steam ; plateforme de réalisation non précisée.",
+      "phase": "Rebecca devant l’autel, aucun ennemi visible dans ce cadrage. La position exacte avant/après le combat de la chauve-souris n’est pas établie par le master.",
+      "source_pages": [
+        {
+          "url": "https://store.steampowered.com/app/339340/Resident_Evil_0/",
+          "role": "Galerie produit officielle du remaster HD 2016, master complet récupéré depuis l’URL publiée dans appdetails."
+        },
+        {
+          "url": "https://www.faxagate.com/en/gaming/resident-evil-0-walkthrough-3-laboratory",
+          "web_ref": "turn138591106view0",
+          "role": "Parcours église et porte latérale ; guide avec captures natives annotées."
+        },
+        {
+          "url": "https://www.evilresource.com/resident-evil-zero/maps/laboratory/laboratory-1f/church",
+          "web_ref": "turn337638747view2",
+          "role": "Identifie Church, Laboratory 1F, et apparition de Giant Bat après visite de la pièce arrière. N’établit pas l’instant du master."
+        }
+      ],
+      "reference_evidence": [
+        {
+          "name": "re0hd_church_altar_steam.jpg",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_bb0c7e991eb99cbbae1b88f7cf7ac591944d3acb.1920x1080.jpg?t=1768953920",
+          "bytes": 659642,
+          "sha256": "533e74a03cc475355babf2826e3cc76c82e0ebff231d98225833667a3bf3f7dc",
+          "format": "JPEG",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "role": "Caméra maîtresse officielle HD, 1920x1080 complet, HUD absent."
+        },
+        {
+          "name": "re0_church_faxagate_3.webp",
+          "url": "https://www.faxagate.com/resources/-/gaming/resident-evil-0-walkthrough/3-laboratory/3.webp",
+          "bytes": 150076,
+          "sha256": "32ca8cea3a58df2f1026d6ca283ef5d02f1486d8db004d2931eddb26f8151508",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 1227,
+          "mode": "RGB",
+          "role": "Vue native de la porte latérale dans la même église avec carte/flèche éditoriales ; contexte et matériaux seulement, pas les pixels masqués de l’autel. Édition/plateforme non précisées."
+        }
+      ]
+    }
+  ],
+  "integration_decision": {
+    "current_wave": "Atelier partagé avec contain, dimensions réelles et cadre intégral, sans acteur ajouté.",
+    "combat_unchanged": "52 identifiants d’arène inchangés ; aucune collision, parallaxe ou rencontre ajoutée.",
+    "open_v26_fallbacks": [
+      "re0-proto-tyrant",
+      "re0-mimicry-marcus",
+      "rerev2-splasher",
+      "rerev2-ironhead"
+    ]
+  },
+  "doc": "docs/STAGES_V29.md"
+}

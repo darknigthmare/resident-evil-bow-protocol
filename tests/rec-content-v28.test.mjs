@@ -5,7 +5,10 @@ import {releaseProfile, validateManifest, localPath, loadManifest, AssetImage, f
   from '../modules/rec-content-v27/reader.js';
 
 const v27 = JSON.parse(await readFile(new URL('../modules/rec-content-v27/manifest.json', import.meta.url), 'utf8'));
-// Explicit test fixture only. It never writes a replacement registry or claims a generated V28 asset.
+// V29 explicitly extends this recipe. V99 replaces the formerly unknown V29 sentinel;
+// historical V28 reports are not rewritten or described as byte-identical to this test.
+const knownReleases = ['V27', 'V28', 'V29'];
+// Explicit test fixture only. It never writes a replacement registry or claims a generated asset.
 const fixture = release => {
   const manifest = structuredClone(v27), profile = releaseProfile(release);
   manifest.release = profile.release; manifest.schema = profile.schema;
@@ -13,9 +16,9 @@ const fixture = release => {
   return manifest;
 };
 
-test('known immutable profiles preserve the V27 defaults and separate V28 schema, paths and budget owner', () => {
+test('known immutable profiles preserve the V27 defaults and separate V28/V29 schema, paths and budget owner', () => {
   assert.equal(releaseProfile(), releaseProfile('V27'));
-  for (const release of ['V27', 'V28']) {
+  for (const release of knownReleases) {
     const profile = releaseProfile(release);
     assert(Object.isFrozen(profile)); assert.equal(profile.release, release);
     assert.equal(profile.schema, 'rec.content-' + release.toLowerCase() + '/1');
@@ -23,7 +26,7 @@ test('known immutable profiles preserve the V27 defaults and separate V28 schema
     assert.equal(profile.owner, 'rec-' + release.toLowerCase());
     assert.throws(() => {profile.prefix = 'https://other.invalid/';});
   }
-  for (const unknown of ['', null, 28, {}, ['V28'], 'v28', 'V29', '__proto__', 'constructor',
+  for (const unknown of ['', null, 28, {}, ['V28'], 'v28', 'V99', '__proto__', 'constructor',
     'https://other.invalid/manifest.json', '../rec-content-v28']) assert.throws(() => releaseProfile(unknown));
 });
 
@@ -33,24 +36,29 @@ test('a manifest cannot choose its own release or mix an asset path from another
   assert.doesNotThrow(() => validateManifest(v28, 'V28'));
   assert.throws(() => validateManifest(v28));
   assert.throws(() => validateManifest(v27, 'V28'));
-  for (const release of ['V27', 'V28']) {
-    const other = release === 'V27' ? 'V28' : 'V27';
-    const schema = fixture(release); schema.schema = releaseProfile(other).schema;
-    assert.throws(() => validateManifest(schema, release));
-    const path = fixture(release); path.assets[0].path = releaseProfile(other).prefix + 'assets/' + path.assets[0].id + '.png';
-    assert.throws(() => validateManifest(path, release));
+  for (const release of knownReleases) {
+    assert.doesNotThrow(() => validateManifest(fixture(release), release));
+    if (release !== 'V27') assert.throws(() => validateManifest(fixture(release)));
+    for (const other of knownReleases.filter(value => value !== release)) {
+      assert.throws(() => validateManifest(fixture(other), release));
+      const schema = fixture(release); schema.schema = releaseProfile(other).schema;
+      assert.throws(() => validateManifest(schema, release));
+      const path = fixture(release); path.assets[0].path = releaseProfile(other).prefix + 'assets/' + path.assets[0].id + '.png';
+      assert.throws(() => validateManifest(path, release));
+    }
   }
 });
 
 test('only the exact local manifest and PNG paths of the selected lot can be requested', () => {
-  for (const release of ['V27', 'V28']) {
-    const profile = releaseProfile(release), other = releaseProfile(release === 'V27' ? 'V28' : 'V27');
+  for (const release of knownReleases) {
+    const profile = releaseProfile(release);
+    const others = knownReleases.filter(value => value !== release).map(releaseProfile);
     assert(localPath(profile.manifestPath, 'json', release).endsWith('/' + profile.manifestPath));
     assert(localPath(profile.prefix + 'assets/a_valid-1.png', 'png', release).endsWith('/assets/a_valid-1.png'));
-    for (const path of [other.manifestPath, profile.manifestPath + '?lot=' + release, profile.prefix + '../manifest.json']) {
+    for (const path of [...others.map(other => other.manifestPath), profile.manifestPath + '?lot=' + release, profile.prefix + '../manifest.json']) {
       assert.throws(() => localPath(path, 'json', release));
     }
-    for (const path of [other.prefix + 'assets/a.png', profile.prefix + 'assets/a.png?x=1',
+    for (const path of [...others.map(other => other.prefix + 'assets/a.png'), profile.prefix + 'assets/a.png?x=1',
       profile.prefix + 'assets/../a.png', profile.prefix + 'assets/%2e%2e/a.png',
       profile.prefix + 'assets/a.png#x', 'https://other.invalid/a.png']) assert.throws(() => localPath(path, 'png', release));
     assert.throws(() => localPath(profile.prefix + 'assets/a.png', 'svg', release));
@@ -71,8 +79,15 @@ test('manifest fetches use the explicitly requested profile and validate the ret
     assert(requested[1].url.endsWith('/modules/rec-content-v27/manifest.json'));
     response = structuredClone(v27);
     assert.equal((await loadManifest(controller.signal)).release, 'V27');
+    for (const release of knownReleases) {
+      response = fixture(release);
+      assert.equal((await loadManifest(controller.signal, release)).release, release);
+      assert(requested.at(-1).url.endsWith('/' + releaseProfile(release).manifestPath));
+      assert.equal(requested.at(-1).signal, controller.signal);
+    }
     const before = requested.length;
     await assert.rejects(loadManifest(controller.signal, 'https://other.invalid/manifest.json'));
+    await assert.rejects(loadManifest(controller.signal, 'V99'));
     assert.equal(requested.length, before, 'Unknown profiles must fail before network access.');
   } finally {globalThis.fetch = original;}
 });
@@ -89,10 +104,18 @@ test('an image reader refuses another lot before fetch or decode, and unknown co
     assert.equal(requests, 0); assert.throws(() => new AssetImage({release: 'unknown'}));
     assert.deepEqual(reader27.state(), {cached: 0, loading: 0, decodedPixels: 0});
     assert.deepEqual(reader28.state(), reader27.state());
+    for (const release of knownReleases) {
+      const reader = new AssetImage({release});
+      assert.equal(reader.profile.owner, 'rec-' + release.toLowerCase());
+      for (const other of knownReleases.filter(value => value !== release)) await assert.rejects(reader.load(fixture(other).assets[0]));
+      reader.suspend(); await assert.rejects(reader.load(fixture(release).assets[0]), /suspendu/);
+      assert.deepEqual(reader.state(), {cached: 0, loading: 0, decodedPixels: 0});
+    }
+    assert.equal(requests, 0); assert.throws(() => new AssetImage({release: 'V99'}));
   } finally {globalThis.fetch = original;}
 });
 
-test('V28 retains the same explicit certification, identity, integrity and source restrictions', () => {
+test('V28 and V29 retain the same explicit certification, identity, integrity and source restrictions', () => {
   const mutations = [
     manifest => {manifest.assets[0].id = 123;},
     manifest => {manifest.assets[0].sha256 = 123;},
@@ -105,16 +128,23 @@ test('V28 retains the same explicit certification, identity, integrity and sourc
   for (const flag of ['combatAdmission', 'canonicalFidelityCertified', 'originalGameFrames', 'nativeAnimationCertified']) {
     mutations.push(manifest => {manifest[flag] = true;});
   }
-  for (const mutate of mutations) {const manifest = fixture('V28'); mutate(manifest); assert.throws(() => validateManifest(manifest, 'V28'));}
-  const empty = fixture('V28'); empty.assets = [];
-  assert.doesNotThrow(() => validateManifest(empty, 'V28')); assert.deepEqual(filterAssets(empty.assets), []);
+  for (const release of ['V28', 'V29']) {
+    for (const mutate of mutations) {const manifest = fixture(release); mutate(manifest); assert.throws(() => validateManifest(manifest, release));}
+    const empty = fixture(release); empty.assets = [];
+    assert.doesNotThrow(() => validateManifest(empty, release)); assert.deepEqual(filterAssets(empty.assets), []);
+  }
 });
 
-test('the actual V28 registry is separate from unchanged V27 and contains complete proportion-preserving assets', async () => {
-  const actual = JSON.parse(await readFile(new URL('../modules/rec-content-v28/manifest.json', import.meta.url), 'utf8'));
-  validateManifest(actual, 'V28'); assert(actual.assets.length > 0);
+for (const release of ['V28', 'V29']) test('the actual ' + release + ' registry is separate from earlier lots and contains complete proportion-preserving assets', async () => {
+  const actual = JSON.parse(await readFile(new URL('../' + releaseProfile(release).manifestPath, import.meta.url), 'utf8'));
+  validateManifest(actual, release); assert(actual.assets.length > 0);
   assert.throws(() => validateManifest(actual));
   assert(actual.assets.every(asset => !v27.assets.some(old => old.id === asset.id || old.path === asset.path)));
+  if (release === 'V29') {
+    const v28 = JSON.parse(await readFile(new URL('../modules/rec-content-v28/manifest.json', import.meta.url), 'utf8'));
+    assert.throws(() => validateManifest(actual, 'V28'));
+    assert(actual.assets.every(asset => !v28.assets.some(old => old.id === asset.id || old.path === asset.path)));
+  }
   for (const asset of actual.assets) {
     assert.equal(asset.alpha, asset.kind !== 'stage');
     const rectangle = drawRectangle(asset, 960, 640);

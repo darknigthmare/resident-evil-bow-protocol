@@ -1,5 +1,6 @@
-/** V28 data in the shared gallery, plus cross-lot integration. V27 recipe/proofs remain unchanged.
- * Invalid-resource and scheduling fixtures remain explicit and temporary; real media are never rewritten. */
+/** Shared gallery recipe: V28 by default, V29 only with --release=V29.
+ * V29 extends this V28 recipe and moves the unknown-lot sentinel to V99; old reports are untouched.
+ * V27 uses its unchanged separate recipe. Invalid-resource/scheduling fixtures never rewrite real media. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,9 +11,15 @@ import {fileURLToPath} from 'node:url';
 
 const checkout = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argument = name => process.argv.find(value => value.startsWith(name + '='))?.slice(name.length + 1);
+const release = argument('--release') ?? 'V28';
+assert(['V28', 'V29'].includes(release), 'This shared recipe accepts only V28 or V29; V27 has its own unchanged recipe.');
+const previousRelease = release === 'V29' ? 'V28' : 'V27';
+const knownReleases = ['V27', 'V28', 'V29'];
+const owner = 'rec-' + release.toLowerCase(), previousOwner = 'rec-' + previousRelease.toLowerCase();
+const evidenceDirectory = 'qa-' + release.toLowerCase();
 const root = path.resolve(checkout, argument('--root') || '.');
-const output = path.resolve(checkout, argument('--report') || 'qa-v28/browser.json');
-assert(output.startsWith(path.join(checkout, 'qa-v28') + path.sep), 'Keep new evidence under qa-v28.');
+const output = path.resolve(checkout, argument('--report') || evidenceDirectory + '/browser.json');
+assert(output.startsWith(path.join(checkout, evidenceDirectory) + path.sep), 'Keep this release evidence under ' + evidenceDirectory + '.');
 const require = createRequire(import.meta.url);
 let playwright, playwrightVersion;
 try {playwright = require('playwright'); playwrightVersion = require('playwright/package.json').version;}
@@ -22,15 +29,20 @@ catch (error) {
   playwrightVersion = require(path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES, 'playwright/package.json')).version;
 }
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-const modulePath = 'modules/rec-content-v28', manifestPath = modulePath + '/manifest.json';
+const modulePath = 'modules/rec-content-' + release.toLowerCase(), manifestPath = modulePath + '/manifest.json';
 const manifest = JSON.parse(fs.readFileSync(path.join(root, manifestPath)));
 const uiPath = 'modules/rec-content-v27';
 const route = '/' + uiPath + '/index.html';
-const v27ManifestPath = 'modules/rec-content-v27/manifest.json';
-const v27Manifest = JSON.parse(fs.readFileSync(path.join(root, v27ManifestPath)));
-const entry = route + '?lot=V28';
+const previousManifestPath = 'modules/rec-content-' + previousRelease.toLowerCase() + '/manifest.json';
+const previousManifest = JSON.parse(fs.readFileSync(path.join(root, previousManifestPath)));
+assert.equal(manifest.release, release); assert.equal(previousManifest.release, previousRelease);
+const entry = route + '?lot=' + release;
+const previousEntry = route + (previousRelease === 'V27' ? '' : '?lot=' + previousRelease);
+const withQuery = (url, query) => url + (url.includes('?') ? '&' : '?') + query;
+const awayPath = evidenceDirectory + '-away.html';
 const checks = [], pageErrors = [], serverErrors = [], fixtureResponses = [];
 const unavailable = new Set(), changedWhileServing = new Set(), served = new Map(), requests = new Map();
+const registryRequests = () => knownReleases.map(lot => requests.get('modules/rec-content-' + lot.toLowerCase() + '/manifest.json') || 0);
 const delays = new Map(), overrides = new Map(), screenshots = path.join(path.dirname(output), 'screenshots');
 const mime = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
@@ -49,9 +61,9 @@ const server = http.createServer(async (request, response) => {
   try {
     let relative = decodeURIComponent(new URL(request.url, 'http://localhost').pathname).replace(/^\/+/, '');
     if (relative === 'favicon.ico') {response.writeHead(204); response.end(); return;}
-    if (relative === 'qa-v28-away.html') {
+    if (relative === awayPath) {
       response.writeHead(200, {'Content-Type': mime['.html']});
-      response.end('<!doctype html><meta charset="utf-8"><title>V28 history fixture</title><p>Temporary target for actual browser history navigation.</p>'); return;
+      response.end('<!doctype html><meta charset="utf-8"><title>' + release + ' history fixture</title><p>Temporary target for actual browser history navigation.</p>'); return;
     }
     if (!relative || relative.endsWith('/')) relative += 'index.html';
     requests.set(relative, (requests.get(relative) || 0) + 1);
@@ -122,15 +134,16 @@ async function assertLot(page, release, asset) {
   assert.equal(observed.state.cache.decodedPixels, asset.width * asset.height);
   assert.equal(observed.budget.assets, 1); assert.equal(observed.budget.reservedPixels, asset.width * asset.height);
   assert.equal(observed.budget.owners['rec-' + release.toLowerCase()].assets, 1);
-  const other = release === 'V27' ? 'rec-v28' : 'rec-v27';
-  assert.equal(observed.budget.owners[other]?.assets || 0, 0);
+  for (const other of knownReleases.filter(value => value !== release)) {
+    assert.equal(observed.budget.owners['rec-' + other.toLowerCase()]?.assets || 0, 0);
+  }
   assert.equal(await page.locator('#lot').inputValue(), release);
   assert.match(await page.locator('#releaseName').innerText(), new RegExp(release + '$'));
   assert.equal(await page.locator('#manifestLink').getAttribute('href'), origin + '/modules/rec-content-' + release.toLowerCase() + '/manifest.json');
   assert.equal(await page.locator('#assetLink').getAttribute('href'), origin + '/' + asset.path);
   assert.equal(await page.locator('#downloadLink').getAttribute('href'), origin + '/' + asset.path);
   assert.equal(await page.locator('#downloadLink').getAttribute('download'), asset.id + '.png');
-  assert.equal(new URL(page.url()).searchParams.get('lot'), release === 'V27' ? null : 'V28');
+  assert.equal(new URL(page.url()).searchParams.get('lot'), release === 'V27' ? null : release);
   return observed;
 }
 async function failedImage(page) {
@@ -173,17 +186,17 @@ try {
     assert(manifest.assets.length > 0, 'This delivery must contain actual files; the reader separately supports empty registries.');
     const {context, page} = await open('/dev.html');
     try {
-      await page.locator('a[href="' + uiPath + '/index.html?lot=V28"]').click(); await ready(page);
+      await page.locator('a[href="' + uiPath + '/index.html?lot=' + release + '"]').click(); await ready(page);
       const before = await storage(page), renders = [];
       assert.equal(await page.locator('#assetList button').count(), manifest.assets.length);
-      assert.equal((await state(page)).release, 'V28');
-      assert.equal(await page.locator('#lot').inputValue(), 'V28');
+      assert.equal((await state(page)).release, release);
+      assert.equal(await page.locator('#lot').inputValue(), release);
       assert.equal(await page.locator('#manifestLink').getAttribute('href'), origin + '/' + manifestPath);
       for (const asset of manifest.assets) {
         await page.locator('[data-asset-id="' + asset.id + '"]').click(); await ready(page, asset.id);
         const observed = await page.evaluate(() => ({state: RE_REC_CONTENT.state(), budget: RE_IMAGE_BUDGET_R31.state(), draw: __v28Draws.at(-1)}));
         assert.equal(observed.state.cache.cached, 1); assert.equal(observed.state.cache.loading, 0);
-        assert.equal(observed.budget.owners['rec-v28'].assets, 1); assert.equal(observed.budget.assets, 1);
+        assert.equal(observed.budget.owners[owner].assets, 1); assert.equal(observed.budget.assets, 1);
         assert.equal(observed.draw.sourceWidth, asset.width); assert.equal(observed.draw.sourceHeight, asset.height);
         assert.equal(observed.draw.args.length, 4, 'drawImage must use the whole source image.');
         const [x, y, width, height] = observed.draw.args;
@@ -221,7 +234,7 @@ try {
       const query = costume.label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
       await page.locator('#search').fill(query); await ready(page, costume.id);
       assert((await state(page)).visible.includes(costume.id));
-      await page.locator('#search').fill('NO SUCH V28 FILE 927401');
+      await page.locator('#search').fill('NO SUCH ' + release + ' FILE 927401');
       await page.waitForFunction(() => RE_REC_CONTENT.state().selectedId === null);
       assert.equal(await page.locator('#assetList button').count(), 0);
       assert.equal(await page.locator('#empty').isVisible(), true);
@@ -241,7 +254,7 @@ try {
       assert.equal((await state(shared.page)).background, 'checker');
       await page.locator('[data-asset-id="' + manifest.assets[0].id + '"]').click(); await ready(page, manifest.assets[0].id);
       await page.goBack(); await ready(page, other.id); assert.equal(page.url(), url);
-      await page.goto(origin + entry + '&id=missing-v28-identity');
+      await page.goto(origin + entry + '&id=missing-' + release.toLowerCase() + '-identity');
       await page.waitForFunction(() => RE_REC_CONTENT?.state().ready && !RE_REC_CONTENT.state().loading);
       assert.equal((await state(page)).selectedId, null); assert.equal((await state(page)).paintedId, null);
       assert.match(await page.locator('#status').innerText(), /ne figure pas dans le registre/);
@@ -311,50 +324,51 @@ try {
     const {context, page} = await open();
     try {
       await ready(page); const selectedId = (await state(page)).selectedId;
-      await page.evaluate(() => RE_IMAGE_BUDGET_R31.clear('qa-v28-budget-fixture'));
+      await page.evaluate(label => RE_IMAGE_BUDGET_R31.clear(label), evidenceDirectory + '-budget-fixture');
       const evicted = await failedImage(page); assert.match(evicted.state.error, /libéré/);
       assert.equal((await pixels(page)).different, 0);
       await page.locator('#retry').click(); await ready(page, selectedId);
-      const budget = await page.evaluate(() => RE_IMAGE_BUDGET_R31.state()); assert.equal(budget.owners['rec-v28'].assets, 1);
+      const budget = await page.evaluate(() => RE_IMAGE_BUDGET_R31.state()); assert.equal(budget.owners[owner].assets, 1);
       return {selectedId, stalePixelsCleared: true, releasedReservations: 0, restoredReservations: 1,
         fixture: 'Explicit clear on the unchanged production budget manager'};
     } finally {await context.close();}
   });
 
-  await check('The lot selector and native history preserve old V27 URLs and restore each lot selection and filters', async () => {
-    const old = v27Manifest.assets.find(asset => asset.kind === 'costume'); assert(old);
+  await check('The lot selector and native history restore ' + previousRelease + ' and ' + release + ' selection, URLs and filters', async () => {
+    const old = previousManifest.assets.find(asset => asset.kind === 'costume'); assert(old);
     const current = manifest.assets.find(asset => asset.kind === 'costume'); assert(current);
     const query = old.label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
-    const {context, page} = await open(route + '?id=' + old.id + '&kind=costume&q=' + encodeURIComponent(query) + '&bg=checker');
+    const {context, page} = await open(withQuery(previousEntry, 'id=' + old.id + '&kind=costume&q=' + encodeURIComponent(query) + '&bg=checker'));
     try {
-      await assertLot(page, 'V27', old); const oldURL = page.url(), oldPixels = await pixels(page), beforeStorage = await storage(page);
+      await assertLot(page, previousRelease, old); const oldURL = page.url(), oldPixels = await pixels(page), beforeStorage = await storage(page);
       const beforeHistory = await page.evaluate(() => history.length);
-      await page.locator('#lot').focus(); await page.selectOption('#lot', 'V28');
-      await assertLot(page, 'V28', manifest.assets[0]);
+      await page.locator('#lot').focus(); await page.selectOption('#lot', release);
+      await assertLot(page, release, manifest.assets[0]);
       assert.equal(await page.evaluate(() => document.activeElement.id), 'lot', 'Loading the new lot must not move keyboard focus.');
       assert.equal(await page.locator('#search').inputValue(), '');
       assert.equal(await page.locator('#category').inputValue(), 'all');
       assert.equal((await state(page)).background, 'checker');
       await page.selectOption('#category', 'costume'); await ready(page, current.id);
       const currentQuery = current.label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
-      await page.locator('#search').fill(currentQuery); await assertLot(page, 'V28', current);
+      await page.locator('#search').fill(currentQuery); await assertLot(page, release, current);
       const currentURL = page.url(), currentPixels = await pixels(page);
       assert.equal(await page.evaluate(() => history.length), beforeHistory + 1);
-      await page.goBack(); await assertLot(page, 'V27', old);
+      await page.goBack(); await assertLot(page, previousRelease, old);
       assert.equal(page.url(), oldURL); assert.equal(await page.locator('#search').inputValue(), query);
       assert.equal(await page.locator('#category').inputValue(), 'costume'); assert.deepEqual(await pixels(page), oldPixels);
-      await page.goForward(); await assertLot(page, 'V28', current);
+      await page.goForward(); await assertLot(page, release, current);
       assert.equal(page.url(), currentURL); assert.equal(await page.locator('#search').inputValue(), currentQuery);
       assert.deepEqual(await pixels(page), currentPixels); assert.equal(await storage(page), beforeStorage);
-      return {defaultRelease: 'V27', oldURL, currentURL, backwardRelease: 'V27', forwardRelease: 'V28',
+      return {defaultRelease: 'V27', previousRelease, oldURL, currentURL, backwardRelease: previousRelease, forwardRelease: release,
         lotSwitchHistoryEntries: 1, focusRetained: true, globalImageBudget: 1, storageWrites: 0};
     } finally {await context.close();}
   });
 
-  await check('Unknown and ambiguous lots never fetch a registry; a V27 response cannot impersonate V28', async () => {
+  await check('Unknown and ambiguous lots never fetch a registry; a ' + previousRelease + ' response cannot impersonate ' + release, async () => {
     const rejected = [];
-    for (const query of ['lot=V29', 'lot=', 'lot=V27&lot=V28', 'lot=' + encodeURIComponent('https://other.invalid/manifest.json')]) {
-      const before = [requests.get(manifestPath) || 0, requests.get(v27ManifestPath) || 0];
+    for (const query of new Set(['lot=V99', 'lot=', 'lot=V27&lot=V28', 'lot=' + previousRelease + '&lot=' + release,
+      'lot=' + encodeURIComponent('https://other.invalid/manifest.json')])) {
+      const before = registryRequests();
       const {context, page} = await open(route + '?' + query);
       try {
         await page.waitForFunction(() => globalThis.RE_REC_CONTENT?.state().error);
@@ -363,79 +377,79 @@ try {
         assert.equal(observed.cache.cached, 0); assert.equal(await page.locator('#assetList button').count(), 0);
         assert.equal(await page.locator('#manifestLink').getAttribute('href'), null);
         assert.equal(await page.locator('#assetLink').getAttribute('href'), null);
-        assert.deepEqual([requests.get(manifestPath) || 0, requests.get(v27ManifestPath) || 0], before);
-        await page.selectOption('#lot', 'V28'); await assertLot(page, 'V28', manifest.assets[0]);
-        rejected.push({query, registryRequestsBeforeRecovery: 0, recoveredRelease: 'V28'});
+        assert.deepEqual(registryRequests(), before);
+        await page.selectOption('#lot', release); await assertLot(page, release, manifest.assets[0]);
+        rejected.push({query, registryRequestsBeforeRecovery: 0, recoveredRelease: release});
       } finally {await context.close();}
     }
-    registryFixture(v27Manifest, 'An actual V27 registry deliberately served at the V28 URL');
+    registryFixture(previousManifest, 'An actual ' + previousRelease + ' registry deliberately served at the ' + release + ' URL');
     const {context, page} = await open();
     try {
       await page.waitForFunction(() => globalThis.RE_REC_CONTENT?.state().error);
-      assert.equal((await state(page)).release, 'V28'); assert.equal((await state(page)).ready, false);
-      assert.match((await state(page)).error, /Registre V28 invalide/);
+      assert.equal((await state(page)).release, release); assert.equal((await state(page)).ready, false);
+      assert.match((await state(page)).error, new RegExp('Registre ' + release + ' invalide'));
       assert.equal(await page.locator('#assetList button').count(), 0);
-      overrides.delete(manifestPath); await page.locator('#retry').click(); await assertLot(page, 'V28', manifest.assets[0]);
-      await page.goto(origin + entry + '&id=' + v27Manifest.assets[0].id);
+      overrides.delete(manifestPath); await page.locator('#retry').click(); await assertLot(page, release, manifest.assets[0]);
+      await page.goto(origin + entry + '&id=' + previousManifest.assets[0].id);
       await page.waitForFunction(() => RE_REC_CONTENT?.state().ready && !RE_REC_CONTENT.state().loading);
       assert.equal((await state(page)).selectedId, null); assert.equal((await state(page)).paintedId, null);
       assert.equal((await state(page)).cache.cached, 0); assert.equal(await page.locator('#assetLink').getAttribute('href'), null);
       assert.match(await page.locator('#status').innerText(), /ne figure pas dans le registre/);
-      return {rejected, responseReleaseValidated: true, foreignAssetUsesFallback: false, actualV28RetryPassed: true};
+      return {rejected, responseReleaseValidated: true, foreignAssetUsesFallback: false, actualRegistryRetryPassed: true};
     } finally {await context.close();}
   });
 
-  await check('A late invalid V28 manifest cannot replace the current V27 registry, pixels, links or error state', async () => {
-    const {context, page} = await open(route); let delay;
+  await check('A late invalid ' + release + ' manifest cannot replace the active ' + previousRelease + ' registry, pixels, links or error state', async () => {
+    const {context, page} = await open(previousEntry); let delay;
     try {
-      await assertLot(page, 'V27', v27Manifest.assets[0]);
+      await assertLot(page, previousRelease, previousManifest.assets[0]);
       // Explicit scheduling fixture: let the real HTTP response finish even after
       // AbortController fires, so the reader must also reject the obsolete generation.
-      await page.evaluate(() => {
+      await page.evaluate(manifestPath => {
         const actualFetch = globalThis.fetch.bind(globalThis);
         globalThis.fetch = async (url, options) => {
-          if (!String(url).endsWith('/rec-content-v28/manifest.json')) return actualFetch(url, options);
+          if (!String(url).endsWith('/' + manifestPath)) return actualFetch(url, options);
           const response = await actualFetch(url, {...options, signal: undefined});
           await response.clone().arrayBuffer(); window.__v28LateManifestFinished = true; return response;
         };
-      });
-      registryFixture({schema: 'invalid-late-fixture'}, 'Late malformed V28 registry after the selected lot changes');
-      delay = delayResource(manifestPath); await page.selectOption('#lot', 'V28'); await requestSeen(delay);
-      const waiting = await state(page); assert.equal(waiting.release, 'V28'); assert.equal(waiting.ready, false);
+      }, manifestPath);
+      registryFixture({schema: 'invalid-late-fixture'}, 'Late malformed ' + release + ' registry after the selected lot changes');
+      delay = delayResource(manifestPath); await page.selectOption('#lot', release); await requestSeen(delay);
+      const waiting = await state(page); assert.equal(waiting.release, release); assert.equal(waiting.ready, false);
       assert.equal(waiting.cache.cached, 0); assert.equal(await page.locator('#assetLink').getAttribute('href'), null);
       assert.equal(await page.locator('#assetList button').count(), 0);
-      await page.selectOption('#lot', 'V27'); await assertLot(page, 'V27', v27Manifest.assets[0]);
+      await page.selectOption('#lot', previousRelease); await assertLot(page, previousRelease, previousManifest.assets[0]);
       const before = await pixels(page), expectedURL = page.url(); delay.release();
       await page.waitForFunction(() => window.__v28LateManifestFinished === true);
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-      await assertLot(page, 'V27', v27Manifest.assets[0]);
+      await assertLot(page, previousRelease, previousManifest.assets[0]);
       assert.equal((await state(page)).error, ''); assert.deepEqual(await pixels(page), before); assert.equal(page.url(), expectedURL);
-      return {lateResponseCompleted: true, lateResponse: 'Explicit invalid V28 registry', retainedRelease: 'V27',
+      return {lateResponseCompleted: true, lateResponse: 'Explicit invalid ' + release + ' registry', retainedRelease: previousRelease,
         staleCards: 0, staleErrors: 0, retainedPixelsAndLinks: true};
     } finally {delay?.release(); await context.close();}
   });
 
-  await check('A V28 PNG finishing after a lot change is cancelled without retaining its budget or replacing V27', async () => {
-    const old = manifest.assets[0], current = v27Manifest.assets[0];
-    const {context, page} = await open(route); let delay;
+  await check('A ' + release + ' PNG finishing after a lot change is cancelled without retaining its budget or replacing ' + previousRelease, async () => {
+    const old = manifest.assets[0], current = previousManifest.assets[0];
+    const {context, page} = await open(previousEntry); let delay;
     try {
-      await assertLot(page, 'V27', current);
-      delay = delayResource(old.path); await page.selectOption('#lot', 'V28'); await requestSeen(delay);
-      assert.equal((await state(page)).release, 'V28'); assert.equal((await state(page)).cache.cached, 0);
+      await assertLot(page, previousRelease, current);
+      delay = delayResource(old.path); await page.selectOption('#lot', release); await requestSeen(delay);
+      assert.equal((await state(page)).release, release); assert.equal((await state(page)).cache.cached, 0);
       assert.equal(await page.locator('#assetLink').getAttribute('href'), null);
-      await page.selectOption('#lot', 'V27'); await assertLot(page, 'V27', current);
+      await page.selectOption('#lot', previousRelease); await assertLot(page, previousRelease, current);
       const before = await pixels(page); delay.release(); await page.waitForTimeout(200);
-      await assertLot(page, 'V27', current); assert.deepEqual(await pixels(page), before);
+      await assertLot(page, previousRelease, current); assert.deepEqual(await pixels(page), before);
       assert.equal((await state(page)).error, '');
       return {delayedPNG: old.id, retainedPNG: current.id, cancelledHTTPResponseObserved: delay.disconnected,
-        activeOwner: 'rec-v27', releasedOwner: 'rec-v28', retainedPixels: true};
+        activeOwner: previousOwner, releasedOwner: owner, retainedPixels: true};
     } finally {delay?.release(); await context.close();}
   });
 
   await check('A real bitmap decoded before the lot changes is closed when its obsolete promise resolves', async () => {
-    const {context, page} = await open(route);
+    const {context, page} = await open(previousEntry);
     try {
-      const current = v27Manifest.assets[0], old = manifest.assets[0]; await assertLot(page, 'V27', current);
+      const current = previousManifest.assets[0], old = manifest.assets[0]; await assertLot(page, previousRelease, current);
       await page.evaluate(() => {
         const actualDecode = globalThis.createImageBitmap.bind(globalThis); let holdNext = true;
         globalThis.createImageBitmap = async (...args) => {
@@ -444,21 +458,21 @@ try {
           return new Promise(resolve => {window.__v28ReleaseBitmap = () => resolve(bitmap);});
         };
       });
-      await page.selectOption('#lot', 'V28');
+      await page.selectOption('#lot', release);
       await page.waitForFunction(() => !!window.__v28HeldBitmap && !!window.__v28ReleaseBitmap);
       const held = await page.evaluate(() => ({width: __v28HeldBitmap.width, height: __v28HeldBitmap.height,
         state: RE_REC_CONTENT.state(), budget: RE_IMAGE_BUDGET_R31.state()}));
       assert.equal(held.width, old.width); assert.equal(held.height, old.height);
-      assert.equal(held.state.release, 'V28'); assert.equal(held.state.loading, true);
+      assert.equal(held.state.release, release); assert.equal(held.state.loading, true);
       assert.equal(held.state.paintedId, null); assert.equal(held.state.cache.loading, 1);
-      assert.equal(held.budget.owners['rec-v28'].assets, 1); assert.equal(held.budget.assets, 1);
-      await page.selectOption('#lot', 'V27'); await assertLot(page, 'V27', current);
+      assert.equal(held.budget.owners[owner].assets, 1); assert.equal(held.budget.assets, 1);
+      await page.selectOption('#lot', previousRelease); await assertLot(page, previousRelease, current);
       const before = await pixels(page); await page.evaluate(() => __v28ReleaseBitmap());
       await page.waitForFunction(() => __v28HeldBitmap.width === 0 && __v28HeldBitmap.height === 0);
-      await assertLot(page, 'V27', current); assert.deepEqual(await pixels(page), before);
+      await assertLot(page, previousRelease, current); assert.deepEqual(await pixels(page), before);
       assert.equal((await state(page)).error, '');
       return {actualDecodedPNG: old.id, decodedBeforeSwitch: [held.width, held.height],
-        closedAfterObsoleteResolution: [0, 0], activeRelease: 'V27', globalImageBudget: 1,
+        closedAfterObsoleteResolution: [0, 0], activeRelease: previousRelease, globalImageBudget: 1,
         fixture: 'One real createImageBitmap result held until after the native lot selector changes'};
     } finally {await context.close();}
   });
@@ -470,7 +484,7 @@ try {
     try {
       await ready(page, asset.id); const documentId = await page.evaluate(() => __v28DocumentId);
       const expectedURL = page.url(), beforePixels = await pixels(page);
-      assert.equal((await state(page)).release, 'V28');
+      assert.equal((await state(page)).release, release);
       // Register after the real module and budget handlers. A microtask from an
       // init-script listener can run before later native listeners complete.
       await page.evaluate(() => {
@@ -488,8 +502,8 @@ try {
         message: event.exceptionDetails.exception?.description || event.exceptionDetails.text}));
       const initialHistory = await cdp.send('Page.getNavigationHistory');
       const target = initialHistory.entries[initialHistory.currentIndex]; assert.equal(target.url, expectedURL);
-      await page.goto(origin + '/qa-v28-away.html');
-      assert.equal(await page.evaluate(() => location.href), origin + '/qa-v28-away.html');
+      await page.goto(origin + '/' + awayPath);
+      assert.equal(await page.evaluate(() => location.href), origin + '/' + awayPath);
       const awayHistory = await cdp.send('Page.getNavigationHistory');
       assert.equal(awayHistory.currentIndex, initialHistory.currentIndex + 1);
       await cdp.send('Page.navigateToHistoryEntry', {entryId: target.id});
@@ -537,10 +551,10 @@ try {
       assert.equal(observed.href, expectedURL);
       const restored = {...observed, sameDocument: observed.documentId === documentId,
         persisted: observed.history.some(event => event.type === 'pageshow' && event.persisted && event.trusted)};
-      assert.equal(restored.state.release, 'V28');
+      assert.equal(restored.state.release, release);
       assert.equal(restored.state.background, 'light'); assert.equal(restored.state.cache.cached, 1);
       assert.equal(restored.state.cache.loading, 0); assert.equal(restored.budget.assets, 1);
-      assert.equal(restored.budget.owners['rec-v28'].assets, 1);
+      assert.equal(restored.budget.owners[owner].assets, 1);
       assert.equal(restored.state.cache.decodedPixels, asset.width * asset.height);
       assert.equal(restored.budget.reservedPixels, asset.width * asset.height);
       assert.equal(restored.assetLink, origin + '/' + asset.path); assert.equal(restored.downloadLink, restored.assetLink);
@@ -582,7 +596,7 @@ try {
   server.closeAllConnections(); await new Promise(resolve => server.close(resolve));
   const testBytes = fs.readFileSync(fileURLToPath(import.meta.url));
   served.set('tests/browser-v28-integration.mjs', {path: 'tests/browser-v28-integration.mjs', bytes: testBytes.length, sha256: hash(testBytes)});
-  const report = {schema: 'rec.v28.browser/1', createdAt: new Date().toISOString(),
+  const report = {schema: 'rec.' + release.toLowerCase() + '.browser/1', release, previousRelease, createdAt: new Date().toISOString(),
     environment: {node: process.version, playwright: playwrightVersion, chromium: browserVersion, platform: process.platform},
     root: path.relative(checkout, root) || '.', passed: checks.filter(item => item.pass).length,
     failed: checks.filter(item => !item.pass).length, skipped: 0, checks, pageErrors, serverErrors,
