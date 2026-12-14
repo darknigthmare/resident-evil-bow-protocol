@@ -296,8 +296,10 @@ try {
   await check('Real mobile history navigation restores selection and full-image proportions after pagehide', async () => {
     const asset = manifest.assets.find(item => item.kind === 'stage') || manifest.assets.at(-1);
     const {context, page} = await open(route + '?id=' + asset.id + '&bg=light', {width: 390, height: 844});
+    let cdp, observed = null;
     try {
       await ready(page, asset.id); const documentId = await page.evaluate(() => __v27DocumentId);
+      const expectedURL = page.url(), beforePixels = await pixels(page);
       // Register after the real module and budget handlers. A microtask from an
       // init-script listener can run before later native listeners complete.
       await page.evaluate(() => {
@@ -306,25 +308,91 @@ try {
             state: RE_REC_CONTENT_V27.state(), budget: RE_IMAGE_BUDGET_R31.state()};
         });
       });
-      await page.goto(origin + '/qa-v27-away.html'); await page.goBack(); await ready(page, asset.id);
-      const restored = await page.evaluate(id => ({sameDocument: id === __v27DocumentId,
-        persisted: __v27History.some(event => event.type === 'pageshow' && event.persisted && event.trusted),
-        history: __v27History, released: window.__v27Released, state: RE_REC_CONTENT_V27.state()}), documentId);
+      // Playwright explicitly does not support BFCache lifecycle tracking:
+      // https://playwright.dev/docs/navigations#backforward-cache-bfcache
+      // Keep BFCache enabled and inspect the real Chromium document directly.
+      cdp = await context.newCDPSession(page);
+      await cdp.send('Page.enable'); await cdp.send('Runtime.enable');
+      cdp.on('Runtime.exceptionThrown', event => pageErrors.push({route: expectedURL, observer: 'CDP BFCache return',
+        message: event.exceptionDetails.exception?.description || event.exceptionDetails.text}));
+      const initialHistory = await cdp.send('Page.getNavigationHistory');
+      const target = initialHistory.entries[initialHistory.currentIndex]; assert.equal(target.url, expectedURL);
+      await page.goto(origin + '/qa-v27-away.html');
+      assert.equal(await page.evaluate(() => location.href), origin + '/qa-v27-away.html');
+      const awayHistory = await cdp.send('Page.getNavigationHistory');
+      assert.equal(awayHistory.currentIndex, initialHistory.currentIndex + 1);
+      await cdp.send('Page.navigateToHistoryEntry', {entryId: target.id});
+      const expression = `(() => {
+        const state = globalThis.RE_REC_CONTENT_V27?.state();
+        const canvas = document.getElementById('canvas'), box = canvas?.getBoundingClientRect();
+        let pixels = null;
+        if (canvas && state?.paintedId === ${JSON.stringify(asset.id)}) {
+          const raw = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+          let digest = 2166136261, different = 0;
+          for (let offset = 0; offset < raw.length; offset += 4) {
+            digest = Math.imul(digest ^ raw[offset], 16777619);
+            digest = Math.imul(digest ^ raw[offset + 1], 16777619);
+            digest = Math.imul(digest ^ raw[offset + 2], 16777619);
+            if (raw[offset] !== 16 || raw[offset + 1] !== 23 || raw[offset + 2] !== 25) different++;
+          }
+          pixels = {width: canvas.width, height: canvas.height, digest: (digest >>> 0).toString(16), different};
+        }
+        return {href: location.href, documentId: window.__v27DocumentId, history: window.__v27History,
+          released: window.__v27Released, state, budget: globalThis.RE_IMAGE_BUDGET_R31?.state(), pixels,
+          assetLink: document.getElementById('assetLink')?.href,
+          downloadLink: document.getElementById('downloadLink')?.href,
+          downloadName: document.getElementById('downloadLink')?.download,
+          layout: box ? {width: box.width, height: box.height,
+            pageWidth: document.documentElement.scrollWidth, viewport: innerWidth} : null};
+      })()`;
+      const deadline = Date.now() + 20000;
+      for (;;) {
+        try {
+          const result = await cdp.send('Runtime.evaluate', {expression, returnByValue: true});
+          if (result.exceptionDetails) throw Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
+          observed = result.result.value;
+        } catch (error) {
+          if (!/Cannot find (?:default execution )?context|Execution context was destroyed/i.test(error.message)) throw error;
+        }
+        const s = observed?.state;
+        if (observed?.href === expectedURL && s?.ready && s.pageActive && !s.loading && !s.error
+          && s.selectedId === asset.id && s.paintedId === asset.id) break;
+        if (Date.now() >= deadline) throw Error('Native Chromium history return did not restore the expected ready PNG.');
+        await new Promise(resolve => setTimeout(resolve, 50));
+      }
+      const currentHistory = await cdp.send('Page.getNavigationHistory');
+      assert.equal(currentHistory.currentIndex, initialHistory.currentIndex);
+      assert.equal(currentHistory.entries[currentHistory.currentIndex].id, target.id);
+      assert.equal(observed.href, expectedURL);
+      const restored = {...observed, sameDocument: observed.documentId === documentId,
+        persisted: observed.history.some(event => event.type === 'pageshow' && event.persisted && event.trusted)};
       assert.equal(restored.state.background, 'light'); assert.equal(restored.state.cache.cached, 1);
+      assert.equal(restored.state.cache.loading, 0); assert.equal(restored.budget.assets, 1);
+      assert.equal(restored.budget.owners['rec-v27'].assets, 1);
+      assert.equal(restored.state.cache.decodedPixels, asset.width * asset.height);
+      assert.equal(restored.budget.reservedPixels, asset.width * asset.height);
+      assert.equal(restored.assetLink, origin + '/' + asset.path); assert.equal(restored.downloadLink, restored.assetLink);
+      assert.equal(restored.downloadName, asset.id + '.png'); assert.deepEqual(restored.pixels, beforePixels);
       if (restored.sameDocument) {
-        const hidden = restored.history.find(event => event.type === 'pagehide' && event.trusted);
-        assert(hidden); assert.equal(restored.released.trusted, true); assert.equal(restored.released.state.pageActive, false);
+        const hiddenIndex = restored.history.findIndex(event => event.type === 'pagehide' && event.trusted);
+        const shownIndex = restored.history.findIndex(event => event.type === 'pageshow' && event.persisted && event.trusted);
+        assert(hiddenIndex >= 0 && shownIndex > hiddenIndex, 'A trusted persisted pageshow must follow the actual pagehide.');
+        assert.equal(restored.released.trusted, true); assert.equal(restored.released.state.pageActive, false);
         assert.equal(restored.released.state.cache.cached, 0); assert.equal(restored.released.budget.reservedPixels, 0);
       }
-      const layout = await page.locator('#canvas').evaluate(canvas => {
-        const box = canvas.getBoundingClientRect(); return {width: box.width, height: box.height,
-          pageWidth: document.documentElement.scrollWidth, viewport: innerWidth};
-      });
+      const layout = restored.layout;
       assert(Math.abs(layout.width / layout.height - 1.5) < .02);
       assert(layout.pageWidth <= layout.viewport + 2, 'The actual mobile page must not overflow horizontally.');
-      await page.screenshot({path: path.join(screenshots, 'atelier-mobile.png'), fullPage: true});
-      return {layout, restored, scope: restored.persisted ? 'Actual BFCache restoration observed.' : 'Actual history return observed; BFCache eligibility was not demonstrated in this run.'};
-    } finally {await context.close();}
+      const metrics = await cdp.send('Page.getLayoutMetrics');
+      const shot = await cdp.send('Page.captureScreenshot', {format: 'png', fromSurface: true, captureBeyondViewport: true,
+        clip: {x: 0, y: 0, width: Math.ceil(metrics.cssContentSize.width), height: Math.ceil(metrics.cssContentSize.height), scale: 1}});
+      fs.writeFileSync(path.join(screenshots, 'atelier-mobile.png'), Buffer.from(shot.data, 'base64'));
+      return {layout, restored, nativeHistoryEntry: target.id, canvasBefore: beforePixels,
+        scope: restored.sameDocument && restored.persisted ? 'Actual BFCache restoration observed through native Chromium history and Runtime inspection.'
+          : 'Actual history return observed; this run did not demonstrate same-document BFCache restoration.'};
+    } catch (error) {
+      throw new Error(error.message + '\nLast direct Chromium state: ' + JSON.stringify(observed), {cause: error});
+    } finally {await cdp?.detach().catch(() => {}); await context.close();}
   });
 
   await check('Normal requests use unchanged delivered files and every registered PNG is served without uncaught errors', async () => {
