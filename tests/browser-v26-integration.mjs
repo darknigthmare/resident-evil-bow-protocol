@@ -182,13 +182,30 @@ try {
   await check('Native keyboard playback is single-activation, advances keys and pauses on real focus loss', async () => {
     const {context, page} = await open('/modules/rec-animation-v26/');
     try {
+      const other = await context.newPage(); await other.goto(origin + '/qa-v26-away.html');
+      await page.bringToFront();
       await readyAnimation(page); await page.locator('#play').focus();
       await page.keyboard.down('Enter'); await page.keyboard.down('Enter'); await page.keyboard.up('Enter');
       assert.equal((await animation(page)).playing, true);
       await page.waitForFunction(() => RE_REC_ANIMATION_V26.state().frame > 0);
       assert.equal(await page.locator('#play').getAttribute('aria-pressed'), 'true');
-      const other = await context.newPage(); await other.goto(origin + '/qa-v26-away.html'); await other.bringToFront();
-      await page.waitForFunction(() => !RE_REC_ANIMATION_V26.state().playing);
+      // Playwright may restore focus emulation during navigation or input. Match the
+      // established R32/R34 recipe at the actual boundary, on both live documents.
+      for (const target of [page, other]) {
+        const cdp = await context.newCDPSession(target);
+        await cdp.send('Emulation.setFocusEmulationEnabled', {enabled: false});
+      }
+      await page.bringToFront();
+      await page.waitForFunction(() => document.hasFocus(), null, {polling: 50});
+      assert.equal((await animation(page)).playing, true, 'Playback must still be active before the real focus transition.');
+      const previous = await page.evaluate(() => __v26History.length);
+      await other.bringToFront();
+      // A background document can stop RAF; wall-clock polling must still observe
+      // the trusted browser event and the production pause handler's result.
+      await page.waitForFunction(index => __v26History.slice(index).some(event => event.type === 'blur' && event.trusted)
+        && !document.hasFocus() && !RE_REC_ANIMATION_V26.state().playing, previous, {polling: 50});
+      const focusTransition = await page.evaluate(index => ({events: __v26History.slice(index),
+        focused: document.hasFocus(), hidden: document.hidden, playing: RE_REC_ANIMATION_V26.state().playing}), previous);
       await page.bringToFront(); await other.close();
       const paused = (await animation(page)).frame; await page.waitForTimeout(300);
       assert.equal((await animation(page)).frame, paused); assert.equal((await animation(page)).playing, false);
@@ -197,7 +214,11 @@ try {
       await page.keyboard.press('End'); assert.equal((await animation(page)).paintedFrame, 3);
       assert(await page.evaluate(() => __v26Keys.some(event => event.trusted && event.repeat && event.code === 'Enter')));
       return {nativeRepeatObserved: true, manualReducedMotionPlayback: true, pausedFrame: paused,
-        realBlurObserved: await page.evaluate(() => __v26History.some(event => event.type === 'blur' && event.trusted))};
+        realBlurObserved: true, focusTransition};
+    } catch (error) {
+      const observed = await page.evaluate(() => ({state: RE_REC_ANIMATION_V26?.state(),
+        focused: document.hasFocus(), hidden: document.hidden, events: __v26History, keys: __v26Keys})).catch(() => null);
+      throw new Error(error.message + '\nObserved real browser state: ' + JSON.stringify(observed), {cause: error});
     } finally { await context.close(); }
   });
 
