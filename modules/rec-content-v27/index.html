@@ -7,11 +7,12 @@
   <a class="skip" href="#main">Aller à l’atelier</a>
   <header><a class="brand" href="../../index.html">B.O.W. PROTOCOL</a><nav aria-label="Navigation"><a href="../../dev.html">Centre DEV</a><a href="../rec-animation-v26/index.html">Atelier des créatures</a></nav></header>
   <main id="main">
-    <p class="eyebrow">PRODUCTION / V27</p>
+    <p class="eyebrow" id="releaseName">PRODUCTION / V27</p>
     <h1>Personnages, costumes et décors</h1>
     <p class="intro">Parcourez les nouveaux visuels, comparez leur édition et retrouvez les références de chaque création.</p>
     <div class="filters" aria-label="Filtrer les fichiers">
-      <label>Catégorie<select id="category" disabled><option value="all">Tout le lot</option><option value="character">Personnages</option><option value="costume">Costumes</option><option value="stage">Décors</option></select></label>
+      <label class="lot">Lot<select id="lot"><option value="" disabled hidden>Choisir</option><option value="V27" selected>V27</option><option value="V28">V28</option></select></label>
+      <label class="category">Catégorie<select id="category" disabled><option value="all">Tout le lot</option><option value="character">Personnages</option><option value="costume">Costumes</option><option value="stage">Décors</option></select></label>
       <label class="search">Rechercher<input id="search" type="search" maxlength="120" placeholder="Nom, costume ou édition…" disabled></label>
       <button id="clearFilters" type="button" disabled>Effacer les filtres</button>
     </div>
@@ -35,7 +36,7 @@
           </div>
           <div><h3>État du visuel</h3><p id="scope">Les images générées sont des propositions statiques pour le projet. La fidélité exacte et leur emploi en combat restent à qualifier.</p><ul id="notes" class="notes"></ul></div>
         </div>
-        <details id="provenance"><summary>Provenance du fichier</summary><dl><dt>Identifiant</dt><dd id="assetId">—</dd><dt>Empreinte SHA-256</dt><dd id="checksum">—</dd><dt>Vérification à l’ouverture</dt><dd id="verification">Aucun fichier chargé</dd></dl><a href="manifest.json">Ouvrir le registre V27</a></details>
+        <details id="provenance"><summary>Provenance du fichier</summary><dl><dt>Identifiant</dt><dd id="assetId">—</dd><dt>Empreinte SHA-256</dt><dd id="checksum">—</dd><dt>Vérification à l’ouverture</dt><dd id="verification">Aucun fichier chargé</dd></dl><a id="manifestLink" href="manifest.json">Ouvrir le registre V27</a></details>
       </section>
     </div>
     <p class="footnote">Cet atelier présente les fichiers du lot. Choisir un visuel ici change l’aperçu ; l’admission d’un personnage, d’un costume ou d’une arène dans le jeu se vérifie séparément.</p>

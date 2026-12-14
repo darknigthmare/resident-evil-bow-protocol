@@ -1,0 +1,219 @@
+{
+  "schema": "rec.independent-stage-review.v28/1",
+  "date": "2026-12-14",
+  "reviewer": "audit_gameplay",
+  "baseCommit": "714d78156c9aac5898a10669642af50a4267df83",
+  "scope": "Inspection visuelle indépendante des deux décors générés contre les captures natives sélectionnées, preuves de fichiers et documentation. Aucun PNG modifié.",
+  "overallResult": "accepted_as_source_guided_presentation_candidates_with_open_limits",
+  "pixelCertified1to1": false,
+  "engineAdmitted": false,
+  "guides": {
+    "names": [
+      "create-game-assets",
+      "camera-systems",
+      "level-design"
+    ],
+    "revision": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9"
+  },
+  "checks": {
+    "all_four_selected_references_decoded_and_hash_verified": true,
+    "both_outputs_decoded_and_hash_verified": true,
+    "output_bytes_equal_generation_sources": true,
+    "bitmap_modification_performed": false,
+    "browser_playthrough_performed_by_this_review": false,
+    "gameplay_tests_performed_by_this_review": false,
+    "documentation_local_links_checked": 11,
+    "documentation_local_links_missing": [],
+    "documentation_trailing_whitespace_lines": [],
+    "documentation_final_newline": true
+  },
+  "reviews": [
+    {
+      "id": "re0hd_restaurant_car_2f_v28",
+      "proposal_id": "re0hd_restaurant_car_2f_2016",
+      "asset": "modules/rec-content-v28/assets/re0hd_restaurant_car_2f_v28.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 2413951,
+      "sha256": "9ef7e2d876d0ef1e12bf13519016ad46ec7558f7ae192b6d74156daf8165da9a",
+      "ratio": 1.7768331562167907,
+      "ratio_relative_error_vs_16_9": -0.0005313496280551222,
+      "identical_to_generated_output": true,
+      "original_generated_file": "exec-0a436606-9fa2-4347-b771-2183520c0981.png",
+      "edition": "Resident Evil 0 HD Remaster (2016). Publication Steam officielle ; plateforme de capture non établie.",
+      "scene": "Ecliptic Express, voiture-restaurant 2F, première rencontre de Mimicry Marcus.",
+      "result": "accepted_as_source_guided_presentation_candidate_with_open_limits",
+      "nativeOriginalImage": false,
+      "pixelCertified1to1": false,
+      "engineAdmitted": false,
+      "canMirror": false,
+      "visually_compared_to": [
+        "re0_steam_3.jpg",
+        "re0_train_faxagate_3.webp"
+      ],
+      "visible_geometry_preserved": [
+        "Plafond cintré, deux lustres et disposition générale des tables et rideaux.",
+        "Fenêtre de secours décentrée vers la gauche et grandes tables tronquées au premier plan.",
+        "Relations de perspective et principaux objets au sol. Aucun élargissement manifeste de la voiture observé.",
+        "Nappe orange conservée sans nouvelle flamme ni fumée."
+      ],
+      "reconstructed_regions": [
+        "Allée et sol derrière Mimicry Marcus.",
+        "Sol, pieds et portions de mobilier derrière Rebecca.",
+        "Surfaces cachées non entièrement révélées par le corroborant plus rapproché."
+      ],
+      "observed_deviations": [
+        "Contraste et netteté supérieurs, diffusion chaude et voile atmosphérique redessinés.",
+        "Microtextures du bois, du tapis et des nappes, plis, objets et ombres redessinés aussi dans les régions visibles du master.",
+        "Lettrage de secours et étiquettes non reproduits/certifiés pixel pour pixel.",
+        "Raster 1672x941 proche mais non mathématiquement égal au ratio 16:9 des références."
+      ],
+      "remaining_risks": [
+        "La ligne horizontale de combat y=568 traverse du mobilier ; allée en profondeur non validée pour deux acteurs.",
+        "Pas de preuve de collision, volume, masque de premier plan, parallaxe ou animation.",
+        "La variante HD 2016 ne certifie pas la présentation GameCube 2002."
+      ],
+      "source_pages": [
+        {
+          "url": "https://store.steampowered.com/app/339340/Resident_Evil_0/",
+          "role": "Publisher product gallery, native promotional screenshot, full 1920x1080 raster retrieved via public appdetails API",
+          "web_ref": "turn327682131search8"
+        },
+        {
+          "url": "https://www.faxagate.com/en/gaming/resident-evil-0-walkthrough-1-train",
+          "role": "Native gameplay screenshot with editorial map and arrow, closer view of the same restaurant rear emergency window. Edition/platform unstated; corroboration only.",
+          "web_ref": "turn156725519view1"
+        },
+        {
+          "url": "https://www.evilresource.com/resident-evil-zero/maps/train/train-2f/restaurant-car",
+          "role": "Confirms Restaurant Car 2F and first Mimicry Marcus encounter. Its downloaded 450x360 image is a map, not a scene master.",
+          "web_ref": "turn156725519view0"
+        }
+      ],
+      "reference_evidence": [
+        {
+          "name": "re0_steam_3.jpg",
+          "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_118273fd3c8aec4e98fc90e257cc01e30a133687.1920x1080.jpg?t=1768953920",
+          "bytes": 520137,
+          "sha256": "65572f93e7c62483465a76210469b25b8100ca95c548eee968d7b9f76b53e37b",
+          "format": "JPEG",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB"
+        },
+        {
+          "name": "re0_train_faxagate_3.webp",
+          "url": "https://www.faxagate.com/resources/-/gaming/resident-evil-0-walkthrough/1-train/3.webp",
+          "bytes": 73718,
+          "sha256": "487c8d54dc6d7b43f3e142043b7f1340e264866f1ac53405a555cadfbad63132",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 879,
+          "mode": "RGB"
+        }
+      ]
+    },
+    {
+      "id": "rev2_food_factory_blue_door_corridor_v28",
+      "proposal_id": "rev2_processing_plant_upper_corridor_2015",
+      "asset": "modules/rec-content-v28/assets/rev2_food_factory_blue_door_corridor_v28.png",
+      "width": 1672,
+      "height": 941,
+      "format": "PNG",
+      "mode": "RGB",
+      "alpha": false,
+      "bytes": 2271181,
+      "sha256": "d292f163969104e6e2ee5bfaa132376b57348f0f7c4f87ea3e21bd56ff928928",
+      "ratio": 1.7768331562167907,
+      "ratio_relative_error_vs_16_9": -0.0005313496280551222,
+      "identical_to_generated_output": true,
+      "original_generated_file": "exec-374a74e5-927e-492e-a5a6-5b06cb626a50.png",
+      "edition": "Resident Evil Revelations 2 (2015), épisode 3 Judgment / Le verdict, Claire et Moira ; plateforme de capture non établie.",
+      "scene": "Couloir supérieur du bâtiment principal de l’usine alimentaire, porte bleue après récupération de la clé et embuscade.",
+      "result": "accepted_as_source_guided_presentation_candidate_with_open_limits",
+      "nativeOriginalImage": false,
+      "pixelCertified1to1": false,
+      "engineAdmitted": false,
+      "canMirror": false,
+      "visually_compared_to": [
+        "rev2_processing_corridor_blue_gr.jpg",
+        "rev2_processing_office_gr.jpg"
+      ],
+      "visible_geometry_preserved": [
+        "Distributeur gauche, deux bouteilles bleues et porte reculée dans le passage étroit.",
+        "Cloison carrelée, fenêtre droite, néon et horloge oblique dans leurs relations de perspective.",
+        "Plafond sombre et orientation du couloir. Aucun agrandissement manifeste en halle.",
+        "Aucun coffre militaire, escalier ou mobilier du corroborant importé dans le couloir."
+      ],
+      "reconstructed_regions": [
+        "Mur, distributeur partiellement masqué, sol et passage cachés par Moira.",
+        "Base des bouteilles bleues anciennement occultée.",
+        "Sol et mobilier sombre à droite sous le HUD.",
+        "Le corroborant du bureau confirme le contexte, pas tous ces pixels du couloir."
+      ],
+      "observed_deviations": [
+        "Joints, éclats de peinture, gravats, papiers, reflets et détails de néon plus nets et redessinés.",
+        "Éclairage local du sol conservé après retrait de Moira ; bitmap aplati ne permet pas de dissocier néon et effet de lampe.",
+        "Petites inscriptions du distributeur et marquages des bouteilles non certifiés.",
+        "Petite forme brunâtre déjà présente au fond conservée ; identification anatomique ou comme Ironhead non établie.",
+        "Raster 1672x941 proche mais non mathématiquement égal au ratio 16:9 des références."
+      ],
+      "remaining_risks": [
+        "La présence d’Ironhead à la porte est attestée par le parcours, pas par un Ironhead identifiable dans le master après embuscade.",
+        "Aucun déplacement Barry/Natalia vers cette scène Claire/Moira.",
+        "Largeur latérale, appuis et collision non prouvés pour le combat 2D.",
+        "Pas de volume, masque de premier plan, parallaxe ou animation."
+      ],
+      "source_pages": [
+        {
+          "url": "https://www.gamesradar.com/resident-evil-revelations-2-collectibles-guide/21/",
+          "role": "Native gameplay captures, Episode 3 Claire/Moira part 2, Military Box #2. Master is image 165: left corridor and blue door opened after the ambush. Corroborant is image 166: military box inside the office behind that door.",
+          "web_ref": "turn470473196view0"
+        },
+        {
+          "url": "https://www.cheatcc.com/guides/resident-evil-revelations-2-guide-walkthrough/walkthrough-28/episode-3-judgment-part-1/",
+          "role": "Explicitly identifies an Ironhead bursting through the blue door to the left when approaching after retrieval of the Processing Plant Key. Identifies military chest in the room behind it.",
+          "web_ref": "turn470473196view1"
+        },
+        {
+          "url": "https://www.evilresource.com/resident-evil-revelations-2/enemies/ironhead",
+          "role": "Independent episode/character-path check: Ironhead belongs to Claire/Moira; Food Processing Plant main building is listed for Episode 3.",
+          "web_ref": "turn895498134search3"
+        }
+      ],
+      "reference_evidence": [
+        {
+          "name": "rev2_processing_corridor_blue_gr.jpg",
+          "url": "https://cdn.mos.cms.futurecdn.net/39e3fae9d90bd5468d1028ada5dd7c23.jpg",
+          "bytes": 269093,
+          "sha256": "c9659c0adb337218e974d9067655a0da8f8a59b70c781f68b6e14d61c2091625",
+          "format": "JPEG",
+          "width": 1280,
+          "height": 720,
+          "mode": "RGB"
+        },
+        {
+          "name": "rev2_processing_office_gr.jpg",
+          "url": "https://cdn.mos.cms.futurecdn.net/ddd7ddcc8b5675c8906a0b70f7202e8c.jpg",
+          "bytes": 277619,
+          "sha256": "9221e11568498a4178a95cb8fd5c9e620349b294f38bdc2a4308a0aad7915bad",
+          "format": "JPEG",
+          "width": 1280,
+          "height": 720,
+          "mode": "RGB"
+        }
+      ]
+    }
+  ],
+  "integration_decision": "Conservation du cadre dans l’atelier partagé. Aucun nouvel écran, acteur superposé ou nouveau stageID. Prévisualisation d’appuis de combat proposée seulement pour une passe ultérieure.",
+  "open_operation_stage_fallbacks": [
+    "re0-proto-tyrant",
+    "re0-mimicry-marcus",
+    "rerev2-splasher",
+    "rerev2-ironhead"
+  ],
+  "doc": "docs/STAGES_V28.md"
+}

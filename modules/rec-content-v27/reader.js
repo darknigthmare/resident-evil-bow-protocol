@@ -1,18 +1,29 @@
-/* V27 production images. Presentation only: no fighter, save or replay state. */
+/* Shared production-image reader. Presentation only: no fighter, save or replay state. */
 import {boundedBytes} from '../rec-animation-v26/reader.js';
 export {boundedBytes};
 
 const root = new URL('../../', import.meta.url);
-const prefix = 'modules/rec-content-v27/';
+const profiles = Object.freeze(Object.fromEntries(['V27', 'V28'].map(release => {
+  const suffix = release.toLowerCase(), prefix = 'modules/rec-content-' + suffix + '/';
+  return [release, Object.freeze({release, schema: 'rec.content-' + suffix + '/1',
+    prefix, manifestPath: prefix + 'manifest.json', owner: 'rec-' + suffix})];
+})));
+/** A caller selects a known lot. Untrusted manifest contents never select their own profile. */
+export function releaseProfile(release = 'V27') {
+  if (typeof release !== 'string' || !Object.hasOwn(profiles, release)) throw Error('Lot inconnu. Choisissez V27 ou V28.');
+  return profiles[release];
+}
 const kinds = ['character', 'costume', 'stage'];
 const idPattern = /^[A-Za-z0-9][A-Za-z0-9_-]{0,95}$/;
 export const limits = Object.freeze({manifestBytes: 256 * 1024, imageBytes: 12 * 1024 * 1024,
   imagePixels: 8 * 1024 * 1024, cachedImages: 1});
 
-export function localPath(path, extension = 'png') {
-  const allowed = extension === 'json' ? /^modules\/rec-content-v27\/manifest\.json$/
-    : /^modules\/rec-content-v27\/assets\/[A-Za-z0-9][A-Za-z0-9_-]{0,95}\.png$/;
-  if (typeof path !== 'string' || !allowed.test(path)) throw Error('Chemin de média V27 invalide.');
+export function localPath(path, extension = 'png', release = 'V27') {
+  const profile = releaseProfile(release);
+  const relative = typeof path === 'string' && path.startsWith(profile.prefix) ? path.slice(profile.prefix.length) : null;
+  const allowed = extension === 'json' ? relative === 'manifest.json'
+    : extension === 'png' && typeof relative === 'string' && /^assets\/[A-Za-z0-9][A-Za-z0-9_-]{0,95}\.png$/.test(relative);
+  if (!allowed) throw Error('Chemin de média ' + profile.release + ' invalide.');
   return new URL(path, root).href;
 }
 
@@ -24,10 +35,10 @@ function sourceURL(value) {
   try {const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password;}
   catch {return false;}
 }
-function validateAsset(asset) {
+function validateAsset(asset, profile) {
   if (!asset || typeof asset.id !== 'string' || !idPattern.test(asset.id) || !kinds.includes(asset.kind)
       || !text(asset.label) || !text(asset.edition)
-      || asset.path !== prefix + 'assets/' + asset.id + '.png'
+      || asset.path !== profile.prefix + 'assets/' + asset.id + '.png'
       || !Number.isSafeInteger(asset.bytes) || asset.bytes < 1 || asset.bytes > limits.imageBytes
       || !Number.isInteger(asset.width) || !Number.isInteger(asset.height)
       || asset.width < 1 || asset.height < 1 || asset.width > 4096 || asset.height > 4096
@@ -35,30 +46,31 @@ function validateAsset(asset) {
       || typeof asset.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(asset.sha256)
       || !Array.isArray(asset.sources) || !asset.sources.length
       || !Array.isArray(asset.notes) || asset.notes.some(note => !text(note, 2000))) {
-    throw Error('Fiche de média V27 invalide ou non vérifiée.');
+    throw Error('Fiche de média ' + profile.release + ' invalide ou non vérifiée.');
   }
-  localPath(asset.path);
+  localPath(asset.path, 'png', profile.release);
   for (const field of ['person', 'costume']) {
-    if (asset[field] != null && typeof asset[field] !== 'string') throw Error('Identité de média V27 invalide.');
-    if (typeof asset[field] === 'string' && asset[field].length > 240) throw Error('Identité de média V27 trop longue.');
+    if (asset[field] != null && typeof asset[field] !== 'string') throw Error('Identité de média ' + profile.release + ' invalide.');
+    if (typeof asset[field] === 'string' && asset[field].length > 240) throw Error('Identité de média ' + profile.release + ' trop longue.');
   }
   if (asset.kind === 'costume' && (!text(asset.person) || !text(asset.costume))) throw Error('Personnage ou costume non précisé.');
   for (const source of asset.sources) {
     if (!source || !sourceURL(source.page) || !text(source.role)
-        || source.image != null && source.image !== '' && !sourceURL(source.image)) throw Error('Référence de média V27 invalide.');
+        || source.image != null && source.image !== '' && !sourceURL(source.image)) throw Error('Référence de média ' + profile.release + ' invalide.');
   }
   return asset;
 }
 
-export function validateManifest(manifest) {
-  if (!manifest || manifest.schema !== 'rec.content-v27/1' || manifest.release !== 'V27'
+export function validateManifest(manifest, release = 'V27') {
+  const profile = releaseProfile(release);
+  if (!manifest || manifest.schema !== profile.schema || manifest.release !== profile.release
       || !Array.isArray(manifest.assets)
       || ['canonicalFidelityCertified', 'combatAdmission', 'originalGameFrames', 'nativeAnimationCertified']
-        .some(flag => manifest[flag] !== false)) throw Error('Registre V27 invalide.');
+        .some(flag => manifest[flag] !== false)) throw Error('Registre ' + profile.release + ' invalide.');
   const ids = new Set(), paths = new Set();
   for (const asset of manifest.assets) {
-    validateAsset(asset);
-    if (ids.has(asset.id) || paths.has(asset.path)) throw Error('Média V27 dupliqué.');
+    validateAsset(asset, profile);
+    if (ids.has(asset.id) || paths.has(asset.path)) throw Error('Média ' + profile.release + ' dupliqué.');
     ids.add(asset.id); paths.add(asset.path);
   }
   return manifest;
@@ -81,10 +93,11 @@ export function drawRectangle(asset, width, height) {
     width: asset.width * scale, height: asset.height * scale, scale};
 }
 
-export async function loadManifest(signal) {
-  const bytes = await boundedBytes(await fetch(localPath(prefix + 'manifest.json', 'json'), {signal}),
+export async function loadManifest(signal, release = 'V27') {
+  const profile = releaseProfile(release);
+  const bytes = await boundedBytes(await fetch(localPath(profile.manifestPath, 'json', release), {signal}),
     limits.manifestBytes, undefined, signal);
-  return validateManifest(JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(bytes)));
+  return validateManifest(JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(bytes)), release);
 }
 
 function verifyPNG(bytes, asset) {
@@ -98,7 +111,8 @@ function verifyPNG(bytes, asset) {
 }
 
 export class AssetImage {
-  constructor({onEvict = () => {}} = {}) {
+  constructor({onEvict = () => {}, release = 'V27'} = {}) {
+    this.profile = releaseProfile(release);
     this.item = null; this.generation = 0; this.active = true; this.onEvict = onEvict;
   }
   state() {
@@ -117,7 +131,7 @@ export class AssetImage {
   resume() {this.active = true;}
   load(asset) {
     if (!this.active) return Promise.reject(Error('Lecteur suspendu.'));
-    try {validateAsset(asset);} catch (reason) {return Promise.reject(reason);}
+    try {validateAsset(asset, this.profile);} catch (reason) {return Promise.reject(reason);}
     const key = asset.path + ':' + asset.sha256;
     if (this.item?.key === key) return this.item.promise;
     this.clear();
@@ -126,7 +140,7 @@ export class AssetImage {
     const current = () => this.active && this.item === item && generation === this.generation && !item.controller.signal.aborted;
     this.item = item;
     item.promise = (async () => {
-      const bytes = await boundedBytes(await fetch(localPath(asset.path), {signal: item.controller.signal}),
+      const bytes = await boundedBytes(await fetch(localPath(asset.path, 'png', this.profile.release), {signal: item.controller.signal}),
         limits.imageBytes, asset.bytes, item.controller.signal);
       verifyPNG(bytes, asset);
       if (!current()) throw Error('Chargement annulé.');
@@ -137,7 +151,7 @@ export class AssetImage {
       if (!current()) throw Error('Chargement annulé.');
       const budget = globalThis.RE_IMAGE_BUDGET_R31;
       if (!budget?.reserve) throw Error('Gestionnaire d’images indisponible. Rechargez la page.');
-      item.lease = budget.reserve('rec-v27', key, asset.width * asset.height, reason => {
+      item.lease = budget.reserve(this.profile.owner, key, asset.width * asset.height, reason => {
         const selected = this.item === item;
         if (selected) {this.item = null; this.generation++;}
         this.dispose(item);

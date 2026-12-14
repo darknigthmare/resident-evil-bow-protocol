@@ -1,4 +1,4 @@
-import {AssetImage, loadManifest, localPath, filterAssets, drawRectangle} from './reader.js';
+import {AssetImage, loadManifest, localPath, filterAssets, drawRectangle, releaseProfile} from './reader.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('canvas'), ctx = canvas.getContext('2d');
@@ -6,20 +6,30 @@ const kindNames = {character: 'Personnage', costume: 'Costume', stage: 'Décor'}
 const sourceNames = {
   native_model_gallery_capture_republished_by_third_party: 'Capture du modèle natif, reproduite par un site tiers',
   native_promotional_pair_render_republished_by_third_party: 'Rendu promotionnel des modèles natifs, reproduit par un site tiers',
-  publisher_native_game_screenshot: 'Capture du jeu publiée par l’éditeur'
+  publisher_native_game_screenshot: 'Capture du jeu publiée par l’éditeur',
+  publisher_native_character_render: 'Rendu du personnage publié par Capcom',
+  publisher_manual_french_identity_corroboration: 'Manuel officiel français : identité du personnage',
+  native_costume_menu_screenshot: 'Capture du menu des costumes du jeu',
+  native_model_gallery_screenshot: 'Capture de la galerie des modèles du jeu',
+  publisher_costume_name_and_edition: 'Publication officielle : nom du costume et édition',
+  publisher_manual_explains_costume_system_only_not_Armor_name: 'Manuel officiel : fonctionnement des costumes, sans identification du modèle Armor',
+  publisher_native_screenshot: 'Capture du jeu publiée par l’éditeur',
+  secondary_hosted_native_render: 'Rendu du modèle reproduit par un site tiers'
 };
-const state = {ready: false, loading: false, selectedId: null, paintedId: null,
+const state = {release: null, ready: false, loading: false, selectedId: null, paintedId: null,
   category: 'all', query: '', background: 'dark', error: '', pageActive: true};
 let manifest = null, selected = null, displayed = null, visible = [];
-let selection = 0, initialization = 0, manifestController = null;
+let selection = 0, initialization = 0, manifestController = null, images = null;
 
-const images = new AssetImage({onEvict(asset, reason) {
-  if (!state.pageActive || state.selectedId !== asset.id || reason === 'pagehide') return;
-  state.loading = false;
-  state.error = 'L’aperçu a été libéré. Rechargez ce fichier pour le revoir.';
-  clearPaint(); disableAssetLinks(); $('retry').hidden = false;
-  $('status').textContent = state.error; $('verification').textContent = 'Aperçu libéré';
-}});
+function imageReader(release) {
+  return new AssetImage({release, onEvict(asset, reason) {
+    if (!state.pageActive || state.release !== release || state.selectedId !== asset.id || reason === 'pagehide') return;
+    state.loading = false;
+    state.error = 'L’aperçu a été libéré. Rechargez ce fichier pour le revoir.';
+    clearPaint(); disableAssetLinks(); $('retry').hidden = false;
+    $('status').textContent = state.error; $('verification').textContent = 'Aperçu libéré';
+  }});
+}
 
 function backdrop() {
   ctx.fillStyle = state.background === 'light' ? '#e4e6e3' : '#101719';
@@ -47,8 +57,10 @@ function markSelection() {
   }
 }
 function writeURL(mode = 'replace') {
+  if (!state.release) return;
   const url = new URL(location.href);
-  for (const [key, value] of Object.entries({id: state.selectedId,
+  for (const [key, value] of Object.entries({lot: state.release === 'V27' ? null : state.release,
+    id: manifest ? state.selectedId : url.searchParams.get('id'),
     kind: state.category === 'all' ? null : state.category, q: state.query || null,
     bg: state.background === 'dark' ? null : state.background})) {
     if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
@@ -61,7 +73,23 @@ function readURL() {
   state.query = (params.get('q') || '').slice(0, 120);
   state.background = ['light', 'checker'].includes(params.get('bg')) ? params.get('bg') : 'dark';
   $('category').value = state.category; $('search').value = state.query; $('background').value = state.background;
-  return params.get('id');
+  const releases = params.getAll('lot');
+  // An absent lot preserves old V27 URLs. Empty, duplicate or unknown values fail closed.
+  const release = releases.length === 0 ? 'V27' : releases.length === 1 ? releases[0] : null;
+  return {release, id: params.get('id')};
+}
+function showRelease(release) {
+  $('lot').value = release || '';
+  $('releaseName').textContent = 'PRODUCTION' + (release ? ' / ' + release : ' / LOT INCONNU');
+  document.title = 'Atelier personnages, costumes et décors' + (release ? ' ' + release : '') + ' — B.O.W. Protocol';
+  const link = $('manifestLink');
+  if (release) {
+    const profile = releaseProfile(release);
+    link.href = localPath(profile.manifestPath, 'json', release); link.removeAttribute('aria-disabled');
+    link.textContent = 'Ouvrir le registre ' + release;
+  } else {
+    link.removeAttribute('href'); link.setAttribute('aria-disabled', 'true'); link.textContent = 'Registre indisponible';
+  }
 }
 function referenceLink(label, url) {
   const a = document.createElement('a'); a.textContent = label; a.href = url;
@@ -105,7 +133,7 @@ function paint() {
   canvas.setAttribute('aria-label', selected.label + ' — ' + selected.edition + ' — image entière');
 }
 function clearSelection(message) {
-  selection++; images.clear(); selected = null;
+  selection++; images?.clear(); selected = null;
   state.loading = false; state.selectedId = null; state.error = '';
   clearPaint(); disableAssetLinks(); markSelection(); $('retry').hidden = true;
   $('assetKind').textContent = 'APERÇU DE PRODUCTION'; $('assetName').textContent = 'Choisissez un fichier';
@@ -132,7 +160,7 @@ async function choose(id, {historyMode = 'replace', force = false} = {}) {
     if (!item.image) throw Error('Aperçu libéré pendant le chargement.');
     displayed = item; state.loading = false; paint();
     if (state.error || state.paintedId !== asset.id) return;
-    const address = localPath(asset.path);
+    const address = localPath(asset.path, 'png', state.release);
     for (const link of [$('assetLink'), $('downloadLink')]) {link.href = address; link.removeAttribute('aria-disabled');}
     $('downloadLink').download = asset.id + '.png';
     $('verification').textContent = 'Octets, empreinte et dimensions vérifiés à l’ouverture';
@@ -160,8 +188,14 @@ function renderList() {
   $('resultCount').textContent = visible.length + (visible.length === 1 ? ' fichier' : ' fichiers') + ' / ' + manifest.assets.length;
 }
 function applyLocation() {
-  if (!manifest || !state.pageActive) return;
-  const requested = readURL(); renderList();
+  if (!state.pageActive) return;
+  const locationState = readURL();
+  try {releaseProfile(locationState.release);} catch (reason) {registryError(reason); return;}
+  if (state.release !== locationState.release || !manifest) {
+    if (state.release === locationState.release && state.loading) return;
+    initialize(locationState.release); return;
+  }
+  const requested = locationState.id; showRelease(state.release); renderList();
   if (requested && !manifest.assets.some(asset => asset.id === requested)) {
     clearSelection('Ce fichier ne figure pas dans le registre. Choisissez une entrée dans la liste.'); writeURL(); return;
   }
@@ -180,11 +214,27 @@ function filterChanged() {
   if (selected && visible.some(asset => asset.id === selected.id)) {writeURL(); return;}
   if (visible[0]) choose(visible[0].id); else {clearSelection('Aucun fichier ne correspond à ces filtres.'); writeURL();}
 }
-async function initialize() {
-  const token = ++initialization; manifestController?.abort(); manifestController = new AbortController();
-  state.loading = true; state.error = ''; $('retry').hidden = true; $('status').textContent = 'Chargement du registre…';
+function resetRegistry() {
+  initialization++; manifestController?.abort(); manifestController = null;
+  images?.suspend(); images = null; manifest = null; visible = [];
+  state.ready = false; clearSelection('');
+  $('assetList').replaceChildren(); $('empty').hidden = true;
+  for (const id of ['category', 'search', 'clearFilters']) $(id).disabled = true;
+}
+function registryError(reason) {
+  resetRegistry(); state.release = null; showRelease(null);
+  state.error = reason.message; $('retry').hidden = false;
+  $('resultCount').textContent = 'Registre indisponible'; $('status').textContent = reason.message;
+}
+async function initialize(release) {
+  if (!state.pageActive) return;
+  try {releaseProfile(release);} catch (reason) {registryError(reason); return;}
+  resetRegistry(); state.release = release; images = imageReader(release); showRelease(release);
+  const token = initialization, controller = new AbortController(); manifestController = controller;
+  state.loading = true; state.error = ''; $('retry').hidden = true;
+  $('resultCount').textContent = 'Chargement…'; $('status').textContent = 'Chargement du registre ' + release + '…';
   try {
-    const loaded = await loadManifest(manifestController.signal);
+    const loaded = await loadManifest(controller.signal, release);
     if (!state.pageActive || token !== initialization) return;
     manifest = loaded; state.ready = true; state.loading = false;
     for (const id of ['category', 'search', 'clearFilters']) $(id).disabled = false;
@@ -197,6 +247,16 @@ async function initialize() {
 }
 
 $('category').addEventListener('change', filterChanged);
+$('lot').addEventListener('change', () => {
+  if (!state.pageActive) return;
+  const release = $('lot').value;
+  try {releaseProfile(release);} catch (reason) {registryError(reason); return;}
+  const url = new URL(location.href);
+  if (release === 'V27') url.searchParams.delete('lot'); else url.searchParams.set('lot', release);
+  for (const key of ['id', 'kind', 'q']) url.searchParams.delete(key);
+  if (url.href !== location.href) history.pushState(null, '', url);
+  applyLocation();
+});
 $('search').addEventListener('input', filterChanged);
 $('clearFilters').addEventListener('click', () => {
   if (!state.pageActive) return;
@@ -208,18 +268,20 @@ $('background').addEventListener('change', () => {
 });
 $('retry').addEventListener('click', () => {
   if (!state.pageActive) return;
-  if (manifest && selected) choose(selected.id, {force: true}); else initialize();
+  if (manifest && selected) choose(selected.id, {force: true}); else initialize(readURL().release);
 });
 addEventListener('popstate', applyLocation);
 addEventListener('pagehide', () => {
   state.pageActive = false; initialization++; selection++; state.loading = false;
-  manifestController?.abort(); images.suspend(); clearPaint(); disableAssetLinks();
+  manifestController?.abort(); images?.suspend(); clearPaint(); disableAssetLinks();
 });
 addEventListener('pageshow', () => {
   if (state.pageActive) return;
-  state.pageActive = true; images.resume();
-  if (manifest) applyLocation(); else initialize();
+  state.pageActive = true; images?.resume(); applyLocation();
 });
-globalThis.RE_REC_CONTENT_V27 = Object.freeze({state: () => ({...state, cache: images.state(),
+const inspection = Object.freeze({state: () => ({...state, cache: images?.state() || {cached: 0, loading: 0, decodedPixels: 0},
   available: manifest?.assets.length || 0, visible: visible.map(asset => asset.id)})});
-readURL(); backdrop(); await initialize();
+globalThis.RE_REC_CONTENT = inspection;
+// Existing V27 tools retain their entry point; the state explicitly identifies the active release.
+globalThis.RE_REC_CONTENT_V27 = inspection;
+readURL(); backdrop(); applyLocation();
