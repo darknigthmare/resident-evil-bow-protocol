@@ -270,5 +270,7 @@ Registres complémentaires :
 - [AUDIT_COSTUMES_PROJECTILES_DETAIL](AUDIT_COSTUMES_PROJECTILES_DETAIL.md)
 - [AUDIT_ARMES_EQUIPEMENTS](AUDIT_ARMES_EQUIPEMENTS.md)
 - [AUDIT_BOSS_FORMES_RENCONTRES](AUDIT_BOSS_FORMES_RENCONTRES.md)
+- [AUDIT_VEHICULES_MECHAS](AUDIT_VEHICULES_MECHAS.md)
+- [AUDIT_DLC_SPINOFFS_EDITIONS](AUDIT_DLC_SPINOFFS_EDITIONS.md)
 
 Les états historiques ne prouvent pas les absences actuelles. Les 20 anciens boss manquants sont présents dans le roster ; fidélité, animations et intégration des nouveaux médias restent à qualifier.
