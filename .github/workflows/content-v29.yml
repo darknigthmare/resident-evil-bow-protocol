@@ -1,0 +1,83 @@
+name: V29 targeted shared gallery and content delivery
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'codex/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: content-v29-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  integration:
+    name: V29 real media, shared gallery and V27 V28 regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install existing pinned verification tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/v29-venv"
+          "$RUNNER_TEMP/v29-venv/bin/python" -m pip install --timeout 60 --retries 2 Pillow==12.3.0
+          echo "$RUNNER_TEMP/v29-venv/bin" >> "$GITHUB_PATH"
+          npm install --no-audit --no-fund --no-save --package-lock=false --fetch-timeout=60000 --fetch-retries=2 playwright@1.64.1 @puppeteer/browsers@2.10.10
+      - name: Verify preserved V27 and V28 data with their original assemblers and verifiers
+        run: |
+          mkdir -p qa-v27/v29-regression qa-v28/v29-regression qa-v29
+          python3 scripts/assemble-v27.py --check
+          python3 scripts/assemble-v28.py --check
+          node --test tests/rec-content-v27.test.mjs
+          node scripts/verify-v27-content.mjs --report=qa-v27/v29-regression/content-source.json
+          node scripts/verify-v28-content.mjs --report=qa-v28/v29-regression/content-source.json
+      - name: Verify actual V29 data and the explicitly extended V28 V29 profile recipe
+        run: |
+          python3 scripts/assemble-v29.py --check
+          node --test tests/rec-content-v28.test.mjs
+          node scripts/verify-v29-content.mjs --report=qa-v29/content-source.json
+      - name: Build complete checkout and compare all three delivered lots byte for byte
+        run: |
+          npm run build
+          node scripts/verify-v27-content.mjs --dist=dist --report=qa-v27/v29-regression/content-build.json
+          node scripts/verify-v28-content.mjs --dist=dist --report=qa-v28/v29-regression/content-build.json
+          node scripts/verify-v29-content.mjs --dist=dist --report=qa-v29/content-build.json
+      - name: Install the browser version already used by the project
+        run: |
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {install, Browser} from '@puppeteer/browsers';
+          const browser = await install({browser: Browser.CHROME, buildId: '154.0.8037.57',
+            cacheDir: path.join(process.env.RUNNER_TEMP, 'v29-chrome')});
+          fs.appendFileSync(process.env.GITHUB_ENV, 'CHROME_BIN=' + browser.executablePath + '\n');
+          JS
+      - name: Run the unchanged V27 Chromium recipe against the shared reader
+        run: node tests/browser-v27-integration.mjs --root=dist --report=qa-v27/v29-regression/browser.json
+      - name: Run the extended recipe with its default V28 lot and real V27 V28 navigation
+        run: node tests/browser-v28-integration.mjs --root=dist --report=qa-v28/v29-regression/browser.json
+      - name: Exercise every actual V29 PNG and real V28 V29 navigation with the same recipe
+        run: node tests/browser-v28-integration.mjs --release=V29 --root=dist --report=qa-v29/browser.json
+      - name: Preserve fresh V29 evidence and separately named V27 V28 regressions
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v29-targeted-${{ github.run_id }}
+          path: |
+            qa-v29/
+            qa-v27/v29-regression/
+            qa-v28/v29-regression/
+          if-no-files-found: warn
+          retention-days: 14

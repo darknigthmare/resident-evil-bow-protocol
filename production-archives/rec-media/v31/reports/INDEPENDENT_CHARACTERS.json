@@ -1,0 +1,1166 @@
+{
+  "schema": "rec.v31.character-visual-review/1",
+  "reviewer": "audit_assets",
+  "date": "2026-12-14",
+  "baseline": "f5eef3f032c5538277d1697c616ede0d7be0fc1d",
+  "status": "Five full-body source-guided static candidates independently reviewed and retained with explicit reconstruction and measured-margin reservations.",
+  "decisionSummary": {
+    "pass_without_reservations": 0,
+    "pass_with_reservations": 5,
+    "rejected": 0
+  },
+  "method": {
+    "pixelDecode": "Pillow 13 read-only RGBA decode of original PNG bytes; PNG chunk CRC and trailing-byte checks.",
+    "composition": "@napi-rs/canvas from decoded RGBA using the shared production drawRectangle; complete source and generated whole-image dark/light panels. This inspection is distinct from Chromium decoding.",
+    "backgrounds": [
+      "#101719",
+      "#e4e6e3"
+    ],
+    "originalFilesModified": false,
+    "browserExecution": false,
+    "thresholdNote": "Alpha>=128 bounds describe visible margins. Thresholds 1/16/128/250 and all edge maxima are recorded separately. No fill-ratio gate or automatic artistic-cropping certificate is used.",
+    "scaleNote": "Each complete input PNG is fitted independently into its comparison panel, including transparent padding. Different on-sheet heights do not measure character height or certify identical scale.",
+    "marginObjectiveNote": "A stated prompt padding goal, including the 6% objective noted by root, is not a measurement of the delivered PNG. All five measured top/bottom margins are smaller than 6% of image height. This report does not claim that target was met; complete visible contours were checked separately."
+  },
+  "research": {
+    "path": "/workspace/scratch/310aab2e7385/v31-character-research.json",
+    "sha256": "f274e513985ddb42b7cd6ccf5f3562c2bfe69c449bf2349d5f20e19620582e25"
+  },
+  "provenanceBoundary": {
+    "wholeBodyMasters": "Five full-body CG reproductions hosted by a community guide of the first Outbreak. No direct-publisher-original byte claim.",
+    "corroborants": "Named Evil Resource native character portraits and first-Outbreak gameplay screenshots corroborate identity/outfit. They do not replace or combine poses with the master. Exact capture/emulator build is unspecified.",
+    "upstreamPressAttribution": "No exact E3 2003 press-disk byte equivalence established. V30 bibliography is not carried forward as proof for these five files.",
+    "firstGameVersusFile2": "First-Outbreak base outfits and inspected poses only. Historical File #2 records and V3/V4 recovery holds remain open."
+  },
+  "assets": [
+    {
+      "id": "alyssa_outbreak_default_v31",
+      "identityId": "outbreak-alyssa-ashcroft",
+      "sourceIdentityId": "RES_ALYSSA_ASHCROFT",
+      "label": "Alyssa Ashcroft",
+      "edition": "Resident Evil Outbreak (PlayStation 2, 2003 Japan / 2004 Western release) — full-body CG render reproduced by a community guide",
+      "path": "modules/rec-content-v31/assets/alyssa_outbreak_default_v31.png",
+      "sha256": "80b1190503490986c8977108cc95b86fca326f23c6c09737f06b1aae145c127b",
+      "bytes": 1341097,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "originalGeneratedImage": {
+        "path": "/workspace/scratch/310aab2e7385/generated_images/v31-alyssa-delivered-original.png",
+        "sha256": "80b1190503490986c8977108cc95b86fca326f23c6c09737f06b1aae145c127b",
+        "runtimeExistsAtReview": true,
+        "runtimeCopyByteIdentical": true,
+        "runtimeCopyReceipt": {
+          "bytes": 1341097,
+          "sha256": "80b1190503490986c8977108cc95b86fca326f23c6c09737f06b1aae145c127b",
+          "runtimeCopyByteIdentical": true,
+          "sameInodeAsOriginal": true,
+          "symlink": false
+        }
+      },
+      "actualDimensionsReportedWithoutUpscaling": true,
+      "source": {
+        "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+        "image": "https://static.wixstatic.com/media/716f3f_34254dd80ae34d44bb339960ffe9baac~mv2.png",
+        "local": "/workspace/scratch/310aab2e7385/v31-character-references/alyssa-outbreak-guide-render.png",
+        "bytes": 452628,
+        "sha256": "731620518ac0753a171a748509a7e64cd9fe62fae4fd37aa58ec3037b4cc5c3c",
+        "width": 644,
+        "height": 1242,
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "role": "full_body_cg_reference_community_mirror",
+        "inspectedWithViewImage": true,
+        "notes": "The sole full-body pose authority. Community-hosted CG reproduction; upstream press-original provenance and any original cutout treatment are unverified."
+      },
+      "supportingSourcesNotPoseAuthorities": [
+        {
+          "page": "https://www.evilresource.com/resident-evil-outbreak/characters/alyssa-ashcroft",
+          "image": "https://www.evilresource.com/images/data/full/reoutbreak/alyssa-ashcroft.png?d473914d",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/alyssa-outbreak-evilresource.png",
+          "bytes": 89384,
+          "sha256": "46df6a79713a5b117f9a44992f896390a14b73cee3e954bfa4f8664ce7f61664",
+          "width": 450,
+          "height": 360,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_character_face_reference",
+          "inspectedWithViewImage": true,
+          "notes": "The native portrait corroborates the hairstyle, face and burgundy lapels. The backstep frame shows the same jacket/trousers and shoes in a different pose; it cannot replace the master camera."
+        },
+        {
+          "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+          "image": "https://static.wixstatic.com/media/716f3f_fdf798ab2dd148fb9fcb7396ae324b4e~mv2.jpg",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/alyssa-outbreak-native-backstep.jpg",
+          "bytes": 273302,
+          "sha256": "bcadd8d17cca1786a21ebe6e80e9634cf6758811fdd7dee8f00006ebeacaaad6",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_gameplay_corroboration",
+          "inspectedWithViewImage": true,
+          "notes": "The native portrait corroborates the hairstyle, face and burgundy lapels. The backstep frame shows the same jacket/trousers and shoes in a different pose; it cannot replace the master camera."
+        }
+      ],
+      "png": {
+        "allChunkCRCsValid": true,
+        "badCRC": [],
+        "trailingBytes": 0,
+        "chunks": [
+          "IHDR",
+          "caBX",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IEND"
+        ]
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 1181958,
+        "boundsByThreshold": {
+          "1": [
+            41,
+            19,
+            934,
+            1523
+          ],
+          "16": [
+            159,
+            41,
+            778,
+            1521
+          ],
+          "128": [
+            160,
+            42,
+            777,
+            1520
+          ],
+          "250": [
+            161,
+            46,
+            776,
+            1519
+          ]
+        },
+        "visibleMarginsAt128": {
+          "left": 160,
+          "top": 42,
+          "right": 247,
+          "bottom": 16
+        },
+        "edgeMax": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "decision": "pass_with_reservations",
+      "reviewStatus": "reviewed_static_candidate_with_limits",
+      "hardStructuralDefectIdentified": false,
+      "opaqueBackgroundOrMassiveHaloObserved": false,
+      "lettering": {
+        "verified": [
+          "813"
+        ],
+        "result": "The large badge digits agree with the inspected master. Badge portrait and line shapes are redrawn.",
+        "unresolved": [
+          "Small badge header/name/profession lines, portrait and exact bar geometry are not certified."
+        ]
+      },
+      "observations": [
+        {
+          "severity": "retained_identity",
+          "detail": "Short layered light-brown/blond bob, burgundy double-breasted suit, black top, source button arrangement and both dark low shoes are retained."
+        },
+        {
+          "severity": "retained_pose_and_asymmetry",
+          "detail": "The anatomical-right hand remains raised at image left with curled empty fingers. The anatomical-left forearm crosses the waist beneath it, with the metal watch on the left wrist. No lock pick, needle or other prop has been added."
+        },
+        {
+          "severity": "verified_principal_lettering",
+          "detail": "The press badge stays on anatomical-left chest, image right. Its large digits 813 are readable and agree with the source in the inspected detail comparison."
+        },
+        {
+          "severity": "artistic_limit",
+          "detail": "The badge portrait, tiny lettering and bar pattern are redrawn and are not certified as exact. Facial contours, hair strands, cloth creases, watch and shoe surfaces are reconstructed."
+        },
+        {
+          "severity": "alpha_review",
+          "detail": "Actual RGBA composites on dark and light backgrounds show no opaque panel or massive surrounding glow. Both shoes and visible fingertips remain complete."
+        },
+        {
+          "severity": "measured_limit",
+          "detail": "At alpha>=128 the bottom margin is 16 pixels and top margin is 42 pixels. All four canvas edges have zero alpha. These measured margins do not establish the 6% padding target mentioned in the generation instructions."
+        }
+      ],
+      "comparison": {
+        "path": "qa-v31/alyssa-native-comparison.png",
+        "sha256": "8c799fd1026770dc08e40b5772d1a61ee8b7974455193cf331f2981e13994ea9",
+        "bytes": 482828,
+        "dimensions": [
+          1800,
+          960
+        ],
+        "inspectedWithViewImage": true
+      },
+      "postGenerationPixelEdits": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false,
+      "newRosterIdentityClaimed": false,
+      "globalAbsenceCertified": false,
+      "historicalHoldClosed": false,
+      "historicalTarget": {
+        "id": "RES_ALYSSA_ASHCROFT",
+        "edition": "Resident Evil Outbreak File #2",
+        "status": "NOT_OBSERVED_IN_AUDITED_LISTS_ARCHIVE_REVIEW_REQUIRED",
+        "notClosedByThisCandidate": true,
+        "historicalRefusals": [],
+        "relatedCostumeRefusals": [],
+        "sourceHolds": []
+      },
+      "promptMarginObjectiveIsObservedMeasurement": false,
+      "sixPercentMarginsCertified": false,
+      "detailEvidence": [
+        {
+          "path": "qa-v31/alyssa-badge-cindy-shoes.png",
+          "sha256": "91661d3cc875a1db9a290a032898126b305f014b31cc123119256c8e9d118359",
+          "bytes": 164642,
+          "inspectedWithViewImage": true,
+          "method": "QA-only source/output magnification with image smoothing disabled; production and reference PNGs unchanged."
+        }
+      ]
+    },
+    {
+      "id": "cindy_outbreak_default_v31",
+      "identityId": "outbreak-cindy-lennox",
+      "sourceIdentityId": "RES_CINDY_LENNOX",
+      "label": "Cindy Lennox",
+      "edition": "Resident Evil Outbreak (PlayStation 2, 2003 Japan / 2004 Western release) — full-body CG render reproduced by a community guide",
+      "path": "modules/rec-content-v31/assets/cindy_outbreak_default_v31.png",
+      "sha256": "77295e69be167587fc6b268b9c8cd8f0a23feef742224a8beedf610753d09e83",
+      "bytes": 1213288,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "originalGeneratedImage": {
+        "path": "/workspace/scratch/310aab2e7385/generated_images/exec-64c8ac81-a1f3-43d7-9146-e6dabc1c56de.png",
+        "sha256": "77295e69be167587fc6b268b9c8cd8f0a23feef742224a8beedf610753d09e83",
+        "runtimeExistsAtReview": true,
+        "runtimeCopyByteIdentical": true,
+        "runtimeCopyReceipt": {
+          "bytes": 1213288,
+          "sha256": "77295e69be167587fc6b268b9c8cd8f0a23feef742224a8beedf610753d09e83",
+          "runtimeCopyByteIdentical": true,
+          "sameInodeAsOriginal": true,
+          "symlink": false
+        }
+      },
+      "actualDimensionsReportedWithoutUpscaling": true,
+      "source": {
+        "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+        "image": "https://static.wixstatic.com/media/716f3f_6e9c98afeb86463598d085e764ec2f62~mv2.png",
+        "local": "/workspace/scratch/310aab2e7385/v31-character-references/cindy-outbreak-guide-render.png",
+        "bytes": 455828,
+        "sha256": "36b5455d117ffb718f556a2ebce82caf8fc2a71e4475a870690a7e28dfee2d75",
+        "width": 480,
+        "height": 1666,
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "role": "full_body_cg_reference_community_mirror",
+        "inspectedWithViewImage": true,
+        "notes": "The sole full-body pose authority. Community-hosted CG reproduction; upstream press-original provenance and any original cutout treatment are unverified."
+      },
+      "supportingSourcesNotPoseAuthorities": [
+        {
+          "page": "https://www.evilresource.com/resident-evil-outbreak/characters/cindy-lennox",
+          "image": "https://www.evilresource.com/images/data/full/reoutbreak/cindy-lennox.png?74c36179",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/cindy-outbreak-evilresource.png",
+          "bytes": 90074,
+          "sha256": "246f45f6fbb7e9998c0096bfa0ef59708c5bb1956c3ac5c72b363d44e100c614",
+          "width": 450,
+          "height": 360,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_character_face_reference",
+          "inspectedWithViewImage": true,
+          "notes": "The native portrait corroborates hair, bow tie and striped shirt. The duck frame corroborates the waitress outfit, skirt, footwear and wrist accessories in another pose; it is not a silhouette authority."
+        },
+        {
+          "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+          "image": "https://static.wixstatic.com/media/716f3f_86dc05902bba4e7a8314ba720f3fadfd~mv2.jpg",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/cindy-outbreak-native-duck.jpg",
+          "bytes": 287725,
+          "sha256": "ee8f6a5cfb9ecd21836a08ee602249aa0d3b185792c494c9899b46895beb5751",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_gameplay_corroboration",
+          "inspectedWithViewImage": true,
+          "notes": "The native portrait corroborates hair, bow tie and striped shirt. The duck frame corroborates the waitress outfit, skirt, footwear and wrist accessories in another pose; it is not a silhouette authority."
+        }
+      ],
+      "png": {
+        "allChunkCRCsValid": true,
+        "badCRC": [],
+        "trailingBytes": 0,
+        "chunks": [
+          "IHDR",
+          "caBX",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IEND"
+        ]
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 1306281,
+        "boundsByThreshold": {
+          "1": [
+            73,
+            17,
+            1000,
+            1520
+          ],
+          "16": [
+            339,
+            51,
+            631,
+            1505
+          ],
+          "128": [
+            340,
+            52,
+            630,
+            1505
+          ],
+          "250": [
+            341,
+            59,
+            629,
+            1504
+          ]
+        },
+        "visibleMarginsAt128": {
+          "left": 340,
+          "top": 52,
+          "right": 394,
+          "bottom": 31
+        },
+        "edgeMax": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "decision": "pass_with_reservations",
+      "reviewStatus": "reviewed_static_candidate_with_limits",
+      "hardStructuralDefectIdentified": false,
+      "opaqueBackgroundOrMassiveHaloObserved": false,
+      "lettering": {
+        "verified": [],
+        "result": "No badge transcription is asserted.",
+        "unresolved": [
+          "Gold badge microtext is not safely readable in the master."
+        ]
+      },
+      "observations": [
+        {
+          "severity": "retained_identity",
+          "detail": "Blond updo and loose front strands, vertically striped rolled-cuff shirt, black bow tie, gray waistcoat, gold chest badge, dark skirt and two black pumps are retained."
+        },
+        {
+          "severity": "retained_pose_and_asymmetry",
+          "detail": "The source crossed-leg stance and anatomical-left hand reaching from behind the body to grip the lowered anatomical-right forearm remain. The right-wrist bracelet is retained; no hidden left wrist has been exposed or invented."
+        },
+        {
+          "severity": "verified_visible_shoes",
+          "detail": "The enlarged source/output comparison confirms that both heels are present. Their natural overlap and self-occlusion match the source arrangement; the obscured surfaces are not treated as missing body parts."
+        },
+        {
+          "severity": "artistic_limit",
+          "detail": "Facial geometry, fine finger shapes, shirt stripes, cloth folds and pump/heel surfaces are redrawn. The gold badge microtext is not legible enough in the master to verify a transcription."
+        },
+        {
+          "severity": "alpha_review",
+          "detail": "Actual RGBA composites on dark and light backgrounds show no opaque panel or massive surrounding glow. The complete visible silhouette and both shoe boundaries remain inside the canvas."
+        },
+        {
+          "severity": "measured_limit",
+          "detail": "At alpha>=128 the bottom margin is 31 pixels and top margin is 52 pixels. All four canvas edges have zero alpha. These measured margins do not establish a 6% padding target."
+        }
+      ],
+      "comparison": {
+        "path": "qa-v31/cindy-native-comparison.png",
+        "sha256": "4bc0753476aafe80e223adb22d4ebfac53f6610cd2991fff98490f01cd46af49",
+        "bytes": 340450,
+        "dimensions": [
+          1800,
+          960
+        ],
+        "inspectedWithViewImage": true
+      },
+      "postGenerationPixelEdits": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false,
+      "newRosterIdentityClaimed": false,
+      "globalAbsenceCertified": false,
+      "historicalHoldClosed": false,
+      "historicalTarget": {
+        "id": "RES_CINDY_LENNOX",
+        "edition": "Resident Evil Outbreak File #2",
+        "status": "NOT_OBSERVED_IN_AUDITED_LISTS_ARCHIVE_REVIEW_REQUIRED",
+        "notClosedByThisCandidate": true,
+        "historicalRefusals": [],
+        "relatedCostumeRefusals": [],
+        "sourceHolds": []
+      },
+      "promptMarginObjectiveIsObservedMeasurement": false,
+      "sixPercentMarginsCertified": false,
+      "detailEvidence": [
+        {
+          "path": "qa-v31/alyssa-badge-cindy-shoes.png",
+          "sha256": "91661d3cc875a1db9a290a032898126b305f014b31cc123119256c8e9d118359",
+          "bytes": 164642,
+          "inspectedWithViewImage": true,
+          "method": "QA-only source/output magnification with image smoothing disabled; production and reference PNGs unchanged."
+        }
+      ]
+    },
+    {
+      "id": "george_outbreak_default_v31",
+      "identityId": "outbreak-george-hamilton",
+      "sourceIdentityId": "RES_GEORGE_HAMILTON",
+      "label": "George Hamilton",
+      "edition": "Resident Evil Outbreak (PlayStation 2, 2003 Japan / 2004 Western release) — full-body CG render reproduced by a community guide",
+      "path": "modules/rec-content-v31/assets/george_outbreak_default_v31.png",
+      "sha256": "07c9f9ed9baccf5df5d5cd53e9ae7b275fee4f597ae724885b20b743fb678d64",
+      "bytes": 1356353,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "originalGeneratedImage": {
+        "path": "/workspace/scratch/310aab2e7385/generated_images/exec-4bf58215-4c9f-4905-abf0-09866001d46d.png",
+        "sha256": "07c9f9ed9baccf5df5d5cd53e9ae7b275fee4f597ae724885b20b743fb678d64",
+        "runtimeExistsAtReview": true,
+        "runtimeCopyByteIdentical": true,
+        "runtimeCopyReceipt": {
+          "bytes": 1356353,
+          "sha256": "07c9f9ed9baccf5df5d5cd53e9ae7b275fee4f597ae724885b20b743fb678d64",
+          "runtimeCopyByteIdentical": true,
+          "sameInodeAsOriginal": true,
+          "symlink": false
+        }
+      },
+      "actualDimensionsReportedWithoutUpscaling": true,
+      "source": {
+        "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+        "image": "https://static.wixstatic.com/media/716f3f_f8b1438e2ae64d0f84d4b2a526e73cca~mv2.png",
+        "local": "/workspace/scratch/310aab2e7385/v31-character-references/george-outbreak-guide-render.png",
+        "bytes": 647609,
+        "sha256": "a227335526f9f406e4383edda60dc20347dad80c703e02d7d7ead45da626f748",
+        "width": 525,
+        "height": 1519,
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "role": "full_body_cg_reference_community_mirror",
+        "inspectedWithViewImage": true,
+        "notes": "The sole full-body pose authority. Community-hosted CG reproduction; upstream press-original provenance and any original cutout treatment are unverified."
+      },
+      "supportingSourcesNotPoseAuthorities": [
+        {
+          "page": "https://www.evilresource.com/resident-evil-outbreak/characters/george-hamilton",
+          "image": "https://www.evilresource.com/images/data/full/reoutbreak/george-hamilton.png?6d492483",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/george-outbreak-evilresource.png",
+          "bytes": 100730,
+          "sha256": "f65ce98eb5d433b7f7e8ad8ede6c2eaf74d902d742283ba5d80aabec6f031f30",
+          "width": 450,
+          "height": 360,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_character_face_reference",
+          "inspectedWithViewImage": true,
+          "notes": "The native portrait corroborates face, open collar and layers. The tackle frame shows the same suit, waistcoat, shirt, pocket square and footwear, but its action and visible hands are not transferred into the standing pose."
+        },
+        {
+          "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+          "image": "https://static.wixstatic.com/media/716f3f_ea65638565f64afebd2a83cf2ba00556~mv2.jpg",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/george-outbreak-native-tackle.jpg",
+          "bytes": 273016,
+          "sha256": "f5a507b1b22e4f6b2d2e468874567d0aa27c1c5d97c77fd7c92283f21d954bac",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_gameplay_corroboration",
+          "inspectedWithViewImage": true,
+          "notes": "The native portrait corroborates face, open collar and layers. The tackle frame shows the same suit, waistcoat, shirt, pocket square and footwear, but its action and visible hands are not transferred into the standing pose."
+        }
+      ],
+      "png": {
+        "allChunkCRCsValid": true,
+        "badCRC": [],
+        "trailingBytes": 0,
+        "chunks": [
+          "IHDR",
+          "caBX",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IEND"
+        ]
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 1164972,
+        "boundsByThreshold": {
+          "1": [
+            0,
+            0,
+            994,
+            1518
+          ],
+          "16": [
+            296,
+            43,
+            699,
+            1509
+          ],
+          "128": [
+            297,
+            44,
+            698,
+            1509
+          ],
+          "250": [
+            298,
+            46,
+            697,
+            1508
+          ]
+        },
+        "visibleMarginsAt128": {
+          "left": 297,
+          "top": 44,
+          "right": 326,
+          "bottom": 27
+        },
+        "edgeMax": {
+          "top": 1,
+          "bottom": 0,
+          "left": 1,
+          "right": 0
+        }
+      },
+      "decision": "pass_with_reservations",
+      "reviewStatus": "reviewed_static_candidate_with_limits",
+      "hardStructuralDefectIdentified": false,
+      "opaqueBackgroundOrMassiveHaloObserved": false,
+      "lettering": {
+        "verified": [],
+        "result": "No visible textual lock applies to this pose.",
+        "unresolved": []
+      },
+      "observations": [
+        {
+          "severity": "retained_identity",
+          "detail": "The gray jacket with two dark buttons, brown waistcoat, pale checked open-collar shirt, pale breast-pocket square, dark greenish trousers and both brown shoes are retained. No tie, lab coat or medical equipment has been added."
+        },
+        {
+          "severity": "retained_pose_and_asymmetry",
+          "detail": "The near-front stance and image-left gaze remain. Both hands stay hidden behind the back, as in the sole full-body master; the visible hands from the supporting gameplay action are not transferred."
+        },
+        {
+          "severity": "artistic_limit",
+          "detail": "Face and jaw shading, individual hair strands, cloth weave and creases, small button detail and shoe surfaces are reconstructed. The source does not establish hidden hand geometry."
+        },
+        {
+          "severity": "alpha_review",
+          "detail": "Actual RGBA composites on dark and light backgrounds show no opaque panel or massive surrounding glow. Both visible shoes and the full outer silhouette are present."
+        },
+        {
+          "severity": "measured_limit",
+          "detail": "At alpha>=128 the bottom margin is 27 pixels and top margin is 44 pixels. Top and left canvas edges contain alpha 1 pixels, while bottom and right edge maxima are zero. No alpha>=16 pixel touches any edge, but the four edges are not wholly transparent. A 6% padding target is not established."
+        }
+      ],
+      "comparison": {
+        "path": "qa-v31/george-native-comparison.png",
+        "sha256": "c827b46385475a9799e0a8c56c6b3fb1f1603d607b78377be222a1278141ca94",
+        "bytes": 485698,
+        "dimensions": [
+          1800,
+          960
+        ],
+        "inspectedWithViewImage": true
+      },
+      "postGenerationPixelEdits": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false,
+      "newRosterIdentityClaimed": false,
+      "globalAbsenceCertified": false,
+      "historicalHoldClosed": false,
+      "historicalTarget": {
+        "id": "RES_GEORGE_HAMILTON",
+        "edition": "Resident Evil Outbreak File #2",
+        "status": "NOT_OBSERVED_IN_AUDITED_LISTS_ARCHIVE_REVIEW_REQUIRED",
+        "notClosedByThisCandidate": true,
+        "historicalRefusals": [],
+        "relatedCostumeRefusals": [],
+        "sourceHolds": []
+      },
+      "promptMarginObjectiveIsObservedMeasurement": false,
+      "sixPercentMarginsCertified": false,
+      "detailEvidence": []
+    },
+    {
+      "id": "jim_outbreak_default_v31",
+      "identityId": "outbreak-jim-chapman",
+      "sourceIdentityId": "RES_JIM_CHAPMAN",
+      "label": "Jim Chapman",
+      "edition": "Resident Evil Outbreak (PlayStation 2, 2003 Japan / 2004 Western release) — full-body CG render reproduced by a community guide",
+      "path": "modules/rec-content-v31/assets/jim_outbreak_default_v31.png",
+      "sha256": "8309970095609bc1f05a21fef4718bb00ceb8c861b5cd6164336b92fd545873a",
+      "bytes": 1740099,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "originalGeneratedImage": {
+        "path": "/workspace/scratch/310aab2e7385/generated_images/exec-4835f8bd-f18c-4631-860f-cd30b037e78c.png",
+        "sha256": "8309970095609bc1f05a21fef4718bb00ceb8c861b5cd6164336b92fd545873a",
+        "runtimeExistsAtReview": true,
+        "runtimeCopyByteIdentical": true,
+        "runtimeCopyReceipt": {
+          "bytes": 1740099,
+          "sha256": "8309970095609bc1f05a21fef4718bb00ceb8c861b5cd6164336b92fd545873a",
+          "runtimeCopyByteIdentical": true,
+          "sameInodeAsOriginal": true,
+          "symlink": false
+        }
+      },
+      "actualDimensionsReportedWithoutUpscaling": true,
+      "source": {
+        "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+        "image": "https://static.wixstatic.com/media/716f3f_ed7915ef4cc8461ebadcb9759de9dbc1~mv2.png",
+        "local": "/workspace/scratch/310aab2e7385/v31-character-references/jim-outbreak-guide-render.png",
+        "bytes": 538394,
+        "sha256": "b1bcc1bf86b6e6ac6edb1d4cf7302c8b1fa460f804e389b1c577152af13abb8f",
+        "width": 600,
+        "height": 1200,
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "role": "full_body_cg_reference_community_mirror",
+        "inspectedWithViewImage": true,
+        "notes": "The sole full-body pose authority. Community-hosted CG reproduction; upstream press-original provenance and any original cutout treatment are unverified."
+      },
+      "supportingSourcesNotPoseAuthorities": [
+        {
+          "page": "https://www.evilresource.com/resident-evil-outbreak/characters/jim-chapman",
+          "image": "https://www.evilresource.com/images/data/full/reoutbreak/jim-chapman.png?69aa4253",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/jim-outbreak-evilresource.png",
+          "bytes": 107644,
+          "sha256": "d661b4f841b740df57bd504c8867e364de38cfc740ead1c2c32f7084921badc4",
+          "width": 450,
+          "height": 360,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_character_face_reference",
+          "inspectedWithViewImage": true,
+          "notes": "The portrait corroborates hair, face, shirt and jacket. The coin-action frame corroborates the uniform, tie, cap design and footwear but has a different stance, headwear placement and overlaid Heads text; none of those pose/UI changes is transferred."
+        },
+        {
+          "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+          "image": "https://static.wixstatic.com/media/716f3f_550a0b561e744e1f90bc776f9472151e~mv2.jpg",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/jim-outbreak-native-coin.jpg",
+          "bytes": 286515,
+          "sha256": "627bbbc8ded195e8a459379b2a412d73bab7d0fc8dd64df5592d6ca42e28f87d",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_gameplay_corroboration",
+          "inspectedWithViewImage": true,
+          "notes": "The portrait corroborates hair, face, shirt and jacket. The coin-action frame corroborates the uniform, tie, cap design and footwear but has a different stance, headwear placement and overlaid Heads text; none of those pose/UI changes is transferred."
+        }
+      ],
+      "png": {
+        "allChunkCRCsValid": true,
+        "badCRC": [],
+        "trailingBytes": 0,
+        "chunks": [
+          "IHDR",
+          "caBX",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IEND"
+        ]
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 1046761,
+        "boundsByThreshold": {
+          "1": [
+            0,
+            17,
+            1010,
+            1536
+          ],
+          "16": [
+            151,
+            23,
+            817,
+            1528
+          ],
+          "128": [
+            152,
+            25,
+            816,
+            1528
+          ],
+          "250": [
+            153,
+            27,
+            816,
+            1526
+          ]
+        },
+        "visibleMarginsAt128": {
+          "left": 152,
+          "top": 25,
+          "right": 208,
+          "bottom": 8
+        },
+        "edgeMax": {
+          "top": 0,
+          "bottom": 6,
+          "left": 1,
+          "right": 0
+        }
+      },
+      "decision": "pass_with_reservations",
+      "reviewStatus": "reviewed_static_candidate_with_limits",
+      "hardStructuralDefectIdentified": false,
+      "opaqueBackgroundOrMassiveHaloObserved": false,
+      "lettering": {
+        "verified": [],
+        "result": "The location and large R-like chest-patch shape are retained; no exact small lettering is certified.",
+        "unresolved": [
+          "Small chest-patch lines cannot be safely transcribed from this master."
+        ]
+      },
+      "observations": [
+        {
+          "severity": "retained_identity",
+          "detail": "Bleached short curls, open mouth, blue work jacket with red shoulder/sleeve bands, pale shirt, diagonally striped purple tie, gray trousers and both light/dark sneakers remain consistent with the master."
+        },
+        {
+          "severity": "retained_pose_and_asymmetry",
+          "detail": "The anatomical-right hand remains lowered at image left holding the navy cap with its red band; the cap is not moved onto the head. The anatomical-left hand remains raised and open at image right without an added coin. The source orientation is not mirrored."
+        },
+        {
+          "severity": "lettering_limit",
+          "detail": "The white/blue chest patch remains on anatomical-right chest, image left, with its large R-like mark. The small lines are not safely readable in the master and are not certified as exact text in the output."
+        },
+        {
+          "severity": "artistic_limit",
+          "detail": "Facial proportions and expression detail, raised-finger curves, jacket and trouser folds, cap fabric and sneaker/sole details are redrawn. The visible stance and major equipment are retained, but this is not a pixel-identical body or face reconstruction."
+        },
+        {
+          "severity": "alpha_review",
+          "detail": "The white panel present in the community master has not become an opaque output background. Actual RGBA composites on dark and light backgrounds show no massive surrounding glow; cap, fingers and both visible soles remain complete."
+        },
+        {
+          "severity": "measured_limit",
+          "detail": "At alpha>=128 the bottom margin is 8 pixels and top margin is 25 pixels. The framing is tight and does not meet a 6% padding target, but no visible sole cutoff is observed. Bottom edge alpha reaches 6 and left edge reaches 1; top/right maxima are zero. No alpha>=16 pixel touches any edge, so the faint edge pixels are recorded separately from the visible silhouette."
+        }
+      ],
+      "comparison": {
+        "path": "qa-v31/jim-native-comparison.png",
+        "sha256": "8d6fd9ec473b07f19e618b31f7d3f37da496441a0db82e0c62fe897403b1e8fa",
+        "bytes": 703167,
+        "dimensions": [
+          1800,
+          960
+        ],
+        "inspectedWithViewImage": true
+      },
+      "postGenerationPixelEdits": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false,
+      "newRosterIdentityClaimed": false,
+      "globalAbsenceCertified": false,
+      "historicalHoldClosed": false,
+      "historicalTarget": {
+        "id": "RES_JIM_CHAPMAN",
+        "edition": "Resident Evil Outbreak File #2",
+        "status": "NOT_OBSERVED_IN_AUDITED_LISTS_ARCHIVE_REVIEW_REQUIRED",
+        "notClosedByThisCandidate": true,
+        "historicalRefusals": [],
+        "relatedCostumeRefusals": [],
+        "sourceHolds": []
+      },
+      "promptMarginObjectiveIsObservedMeasurement": false,
+      "sixPercentMarginsCertified": false,
+      "detailEvidence": []
+    },
+    {
+      "id": "yoko_outbreak_default_v31",
+      "identityId": "outbreak-yoko-suzuki",
+      "sourceIdentityId": "RES_YOKO_SUZUKI",
+      "label": "Yoko Suzuki",
+      "edition": "Resident Evil Outbreak (PlayStation 2, 2003 Japan / 2004 Western release) — full-body CG render reproduced by a community guide",
+      "path": "modules/rec-content-v31/assets/yoko_outbreak_default_v31.png",
+      "sha256": "0d4f2b92061d9004e943961420617b5be1dda6a8e9fbe4968e06b0d808edf6bc",
+      "bytes": 1638797,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "originalGeneratedImage": {
+        "path": "/workspace/scratch/310aab2e7385/generated_images/exec-fff42819-21b4-43ec-a752-5355e892172b.png",
+        "sha256": "0d4f2b92061d9004e943961420617b5be1dda6a8e9fbe4968e06b0d808edf6bc",
+        "runtimeExistsAtReview": true,
+        "runtimeCopyByteIdentical": true,
+        "runtimeCopyReceipt": {
+          "bytes": 1638797,
+          "sha256": "0d4f2b92061d9004e943961420617b5be1dda6a8e9fbe4968e06b0d808edf6bc",
+          "runtimeCopyByteIdentical": true,
+          "sameInodeAsOriginal": true,
+          "symlink": false
+        }
+      },
+      "actualDimensionsReportedWithoutUpscaling": true,
+      "source": {
+        "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+        "image": "https://static.wixstatic.com/media/716f3f_f3421058697d493b89eb033d9b37d4bb~mv2.png",
+        "local": "/workspace/scratch/310aab2e7385/v31-character-references/yoko-outbreak-guide-render.png",
+        "bytes": 410462,
+        "sha256": "ed659df429ee3f729180143ab9b740666e865f8e48013142afc2e1b0940b434b",
+        "width": 550,
+        "height": 1200,
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "role": "full_body_cg_reference_community_mirror",
+        "inspectedWithViewImage": true,
+        "notes": "The sole full-body pose authority. Community-hosted CG reproduction; upstream press-original provenance and any original cutout treatment are unverified."
+      },
+      "supportingSourcesNotPoseAuthorities": [
+        {
+          "page": "https://www.evilresource.com/resident-evil-outbreak/characters/yoko-suzuki",
+          "image": "https://www.evilresource.com/images/data/full/reoutbreak/yoko-suzuki.png?26511709",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/yoko-outbreak-evilresource.png",
+          "bytes": 94371,
+          "sha256": "477c2ad66e9b5011d84e2540b440060bd3af298141b26e0cd05db7888bd39d8e",
+          "width": 450,
+          "height": 360,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_character_face_reference",
+          "inspectedWithViewImage": true,
+          "notes": "The portrait corroborates face, haircut, green shirt, dark tee-shirt and strap grip. The escape frame corroborates jeans, broad cuffs, shoes and backpack from a different action/back view; no camera fusion."
+        },
+        {
+          "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+          "image": "https://static.wixstatic.com/media/716f3f_4b7a8c5958a148b2a09dce966b89d232~mv2.jpg",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/yoko-outbreak-native-escape.jpg",
+          "bytes": 279999,
+          "sha256": "dfe18c330bc0fd3590c645affdfdb667709b0ff748e8fff58d93e440734f0c6b",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_gameplay_corroboration",
+          "inspectedWithViewImage": true,
+          "notes": "The portrait corroborates face, haircut, green shirt, dark tee-shirt and strap grip. The escape frame corroborates jeans, broad cuffs, shoes and backpack from a different action/back view; no camera fusion."
+        }
+      ],
+      "png": {
+        "allChunkCRCsValid": true,
+        "badCRC": [],
+        "trailingBytes": 0,
+        "chunks": [
+          "IHDR",
+          "caBX",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IEND"
+        ]
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 1152995,
+        "boundsByThreshold": {
+          "1": [
+            0,
+            33,
+            1005,
+            1536
+          ],
+          "16": [
+            279,
+            36,
+            716,
+            1524
+          ],
+          "128": [
+            279,
+            38,
+            715,
+            1523
+          ],
+          "250": [
+            280,
+            41,
+            714,
+            1522
+          ]
+        },
+        "visibleMarginsAt128": {
+          "left": 279,
+          "top": 38,
+          "right": 309,
+          "bottom": 13
+        },
+        "edgeMax": {
+          "top": 0,
+          "bottom": 1,
+          "left": 1,
+          "right": 0
+        }
+      },
+      "decision": "pass_with_reservations",
+      "reviewStatus": "reviewed_static_candidate_with_limits",
+      "hardStructuralDefectIdentified": false,
+      "opaqueBackgroundOrMassiveHaloObserved": false,
+      "lettering": {
+        "verified": [],
+        "result": "No visible textual lock applies to this pose.",
+        "unresolved": []
+      },
+      "observations": [
+        {
+          "severity": "retained_identity",
+          "detail": "Short dark bob, open green overshirt, charcoal T-shirt, gray-blue jeans with broad rolled cuffs and brown lace-up shoes are retained."
+        },
+        {
+          "severity": "retained_pose_and_asymmetry",
+          "detail": "The anatomical-right hand grips the backpack strap at image left; the anatomical-left hand hangs free at image right. The right foot remains forward at image left, with the other foot behind at image right. The backpack remains mostly hidden, without importing its exposed back view from the supporting gameplay capture."
+        },
+        {
+          "severity": "artistic_limit",
+          "detail": "The face is reconstructed with differences in eye/jaw contours and skin shading. Hair strands, fingertips, fabric, shirt-button surfaces and shoe laces are redrawn. Hidden backpack surfaces are not verified."
+        },
+        {
+          "severity": "alpha_review",
+          "detail": "The white background region in the community master is absent from the actual output composites. Dark and light panels show no opaque backdrop or massive surrounding glow; both shoes, visible hand boundaries and straps remain inside the canvas."
+        },
+        {
+          "severity": "measured_limit",
+          "detail": "At alpha>=128 the bottom margin is 13 pixels and top margin is 38 pixels. Bottom and left canvas edges contain alpha 1 pixels; top/right edge maxima are zero. No alpha>=16 pixel touches any edge, but the four edges are not wholly transparent. The measured margins do not establish a 6% padding target."
+        }
+      ],
+      "comparison": {
+        "path": "qa-v31/yoko-native-comparison.png",
+        "sha256": "19dc64043ecd2ade9ff9b8f4e0ee34999e2a285d8b73256d2100a1fcf0202b37",
+        "bytes": 576085,
+        "dimensions": [
+          1800,
+          960
+        ],
+        "inspectedWithViewImage": true
+      },
+      "postGenerationPixelEdits": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false,
+      "newRosterIdentityClaimed": false,
+      "globalAbsenceCertified": false,
+      "historicalHoldClosed": false,
+      "historicalTarget": {
+        "id": "RES_YOKO_SUZUKI",
+        "edition": "Resident Evil Outbreak File #2",
+        "status": "NOT_OBSERVED_IN_AUDITED_LISTS_ARCHIVE_REVIEW_REQUIRED",
+        "notClosedByThisCandidate": true,
+        "historicalRefusals": [],
+        "relatedCostumeRefusals": [],
+        "sourceHolds": []
+      },
+      "promptMarginObjectiveIsObservedMeasurement": false,
+      "sixPercentMarginsCertified": false,
+      "detailEvidence": []
+    }
+  ],
+  "pending": [
+    "The five runtime PNG copies are now bound to the reviewed original bytes. Final manifest assembly and the separately authorized source verifier remain pending.",
+    "Exact-byte Chromium image decoding and production build checks are separate gates; neither is claimed by this visual report."
+  ],
+  "limits": [
+    "The whole-body pose masters are community-hosted reproductions of CG renders. Native first-Outbreak face portraits and gameplay frames corroborate identity and outfit, but the upstream press-original provenance of the masters is unverified.",
+    "No direct publisher-file or precise E3 2003 press-disk attribution is established for these PNG bytes. These first-Outbreak presentations do not close historical File #2 or V3/V4 archive review holds.",
+    "The five generated files are reconstructed static illustrations. They are not original game frames, extracted meshes, native animation cycles, certified 1:1 copies or newly admitted combat fighters.",
+    "Principal readable digits 813 were checked visually. Badge/logo microtext, hidden surfaces, fine facial geometry, fingers, fabric and shoe detail remain partly reconstructed and unverified.",
+    "Source and generated pixels were not retouched, resized, repadded or rewritten for delivery. Comparison sheets are review-only derivatives.",
+    "The target of generous prompt margins was not achieved numerically; actual margins and faint alpha at canvas edges are preserved in this report without describing those edges as fully transparent."
+  ],
+  "runtimeBinding": {
+    "status": "completed",
+    "date": "2026-12-14",
+    "count": 5,
+    "method": "Read-only exact byte comparison and SHA256 of each regular runtime PNG against its immutable original and the previously recorded receipt. All five are hard links to their respective originals; no symlinks or pixel edits.",
+    "manifestAvailable": false,
+    "sourceVerifierExecuted": false
+  }
+}

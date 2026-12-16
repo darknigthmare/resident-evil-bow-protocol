@@ -1,0 +1,667 @@
+{
+  "schema": "rec.v30.character-visual-review/1",
+  "reviewer": "audit_assets",
+  "date": "2026-12-14",
+  "baseline": "f88039ba694183bc371a6550839e128402fea681",
+  "status": "Three full-body source-guided static candidates independently reviewed and retained with explicit reconstruction limits.",
+  "decisionSummary": {
+    "pass_without_reservations": 0,
+    "pass_with_reservations": 3,
+    "rejected": 0
+  },
+  "method": {
+    "pixelDecode": "Pillow 13.0.0 read-only RGBA decode of original PNG bytes; PNG chunk CRC and trailing-byte checks.",
+    "composition": "@napi-rs/canvas from decoded RGBA using the shared production drawRectangle; complete source and generated whole-image dark/light panels. This inspection is distinct from Chromium decoding.",
+    "backgrounds": [
+      "#101719",
+      "#e4e6e3"
+    ],
+    "originalFilesModified": false,
+    "browserExecution": false,
+    "thresholdNote": "Alpha>=128 bounds describe visible margins. Lower thresholds and edge maxima are recorded separately. No fill-ratio gate or automatic artistic-cropping certificate is used.",
+    "scaleNote": "Each complete input PNG is fitted independently into its comparison panel, including transparent padding. Different on-sheet heights do not measure character height or certify identical scale."
+  },
+  "research": {
+    "path": "/workspace/scratch/310aab2e7385/v30-character-research.json",
+    "sha256": "a90997f975ba9871e3ea52d6e7337aec13a181b99a204812086c32273415abb1"
+  },
+  "provenanceBoundary": {
+    "initialLead": "MobyGames lists Kevin, David and Mark renders in its Capcom E3 2003 Press Disk collection for the first Outbreak. Creative Uncut separately lists their Outbreak official artwork.",
+    "upstreamListingPages": [
+      "https://www.mobygames.com/game/12549/resident-evil-outbreak/promo/group-93145/image-736516/",
+      "https://www.mobygames.com/game/12549/resident-evil-outbreak/promo/group-93145/image-736518/",
+      "https://www.mobygames.com/game/12549/resident-evil-outbreak/promo/group-93145/image-736522/",
+      "https://www.creativeuncut.com/art_resident-evil-outbreak_a.html"
+    ],
+    "listingOnly": true,
+    "inaccessibleBytes": "MobyGames public pages and Creative Uncut image downloads returned HTTP403. No restricted original download was requested, and no paid access was bypassed.",
+    "claimLimit": "The selected community-mirrored PNGs have been visually inspected and corroborated against native character portraits and gameplay. Their exact equivalence to the E3 2003 press-disk bytes has not been demonstrated, so E3 2003 is not used as a certified edition/publication label.",
+    "firstGameVersusFile2": "These candidates represent the first Outbreak base outfits and source poses. The older File #2 records remain unresolved; the shared character identity does not close their incarnation or historical archive review."
+  },
+  "assets": [
+    {
+      "id": "kevin_outbreak_default_v30",
+      "identityId": "outbreak-kevin-ryman",
+      "sourceIdentityId": "RES_KEVIN_RYMAN",
+      "label": "Kevin Ryman",
+      "edition": "Resident Evil Outbreak (PlayStation 2, 2003 Japan / 2004 Western release) — full-body CG render reproduced by a community guide",
+      "path": "modules/rec-content-v30/assets/kevin_outbreak_default_v30.png",
+      "sha256": "dc30a7f8f2fa1beec958d7bbced18f0aaefdd088920324069901839f07ef4dfb",
+      "bytes": 1445389,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "originalGeneratedImage": {
+        "path": "/workspace/scratch/310aab2e7385/generated_images/exec-95b6e79a-0df7-4dd6-bab2-e7a3a4bdf1a0.png",
+        "sha256": "dc30a7f8f2fa1beec958d7bbced18f0aaefdd088920324069901839f07ef4dfb",
+        "runtimeExistsAtReview": true,
+        "runtimeCopyByteIdentical": true
+      },
+      "actualDimensionsReportedWithoutUpscaling": true,
+      "source": {
+        "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+        "image": "https://static.wixstatic.com/media/716f3f_95ac450c24ed466a9a469b8b78a26866~mv2.png",
+        "local": "/workspace/scratch/310aab2e7385/v30-character-references/kevin-outbreak-guide-render.png",
+        "bytes": 490484,
+        "sha256": "4aa393deec6c1e5be095244076780e2a08e23e35cb70d81924d1299d2d0a4291",
+        "width": 644,
+        "height": 1242,
+        "mode": "RGBA",
+        "role": "full_body_cg_reference_community_mirror",
+        "inspectedWithViewImage": true,
+        "notes": "The complete source used for pose and silhouette. The page identifies this character in its first-Outbreak guide. The precise upstream promotional publication and any original cutout processing are unverified."
+      },
+      "supportingSourcesNotPoseAuthorities": [
+        {
+          "page": "https://www.evilresource.com/resident-evil-outbreak/characters/kevin-ryman",
+          "image": "https://www.evilresource.com/images/data/full/reoutbreak/kevin-ryman.png?c06a54d8=",
+          "local": "/workspace/scratch/310aab2e7385/v30-character-references/kevin-outbreak-evilresource.png",
+          "bytes": 100361,
+          "sha256": "a7f07b25444c0928ce8502200a83fb3560163e0cfeabc7b8a5078f959cd298d1",
+          "width": 450,
+          "height": 360,
+          "mode": "RGB",
+          "role": "native_character_face_reference",
+          "inspectedWithViewImage": true,
+          "notes": "Named first-Outbreak face portrait, inspected for identity only. Cropped head/shoulders cannot define the body or a new pose."
+        },
+        {
+          "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+          "image": "https://static.wixstatic.com/media/716f3f_449dee44b1124f65a15634f3aec208f1~mv2.jpg",
+          "local": "/workspace/scratch/310aab2e7385/v30-character-references/kevin-outbreak-native-kick.jpg",
+          "bytes": 275531,
+          "sha256": "5da0e55facd30c312a8cae05b32641114ba894f275999d442a8dd6d61ee93a8f",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "role": "native_gameplay_corroboration",
+          "inspectedWithViewImage": true,
+          "notes": "The guide identifies this as the first Outbreak character section. The inspected capture shows Kevin from behind during a kick, corroborating the dark uniform, back R.P.D. emblem, gloves, trousers and boots; it is not the pose authority. Capture/emulator build is unspecified."
+        }
+      ],
+      "png": {
+        "allChunkCRCsValid": true,
+        "badCRC": [],
+        "trailingBytes": 0,
+        "chunks": [
+          "IHDR",
+          "caBX",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IEND"
+        ]
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 1144395,
+        "boundsByThreshold": {
+          "1": [
+            73,
+            48,
+            988,
+            1504
+          ],
+          "16": [
+            256,
+            54,
+            816,
+            1499
+          ],
+          "128": [
+            257,
+            55,
+            815,
+            1499
+          ],
+          "250": [
+            258,
+            58,
+            814,
+            1497
+          ]
+        },
+        "visibleMarginsAt128": {
+          "left": 257,
+          "top": 55,
+          "right": 209,
+          "bottom": 37
+        },
+        "edgeMax": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "decision": "pass_with_reservations",
+      "reviewStatus": "reviewed_static_candidate_with_limits",
+      "hardStructuralDefectIdentified": false,
+      "opaqueBackgroundOrMassiveHaloObserved": false,
+      "lettering": {
+        "verified": [
+          "R.P.D."
+        ],
+        "result": "The three uppercase letters and all visible punctuation are retained. The white distress marks and exact letter edge wear are redrawn.",
+        "unresolved": [
+          "Small shoulder insignia lettering is not sufficiently readable in the master to transcribe."
+        ]
+      },
+      "observations": [
+        {
+          "severity": "retained_identity",
+          "detail": "The near-front three-quarter stance, head inclination and image-left gaze, dark police short-sleeve uniform, reinforced shoulder panels, chest R.P.D., gloves, cargo trousers and tall boots are retained. No firearm is added."
+        },
+        {
+          "severity": "retained_pose_and_asymmetry",
+          "detail": "The anatomical-right hand crosses in front of the torso to adjust the anatomical-left glove. The left glove fingers project toward image right; both hands and their visible overlap remain consistent with the single full-body master."
+        },
+        {
+          "severity": "artistic_limit",
+          "detail": "Facial contours, jaw shading and individual hair strands are reconstructed. Cloth creases, leather surfaces, boot laces, small shoulder emblem lines and the exact printed wear differ from the source; these details are not pixel-identical."
+        },
+        {
+          "severity": "alpha_review",
+          "detail": "Actual RGBA composites on dark and light backgrounds show no opaque panel or massive surrounding glow. The large colored surrounds seen in the raw image preview are not visible in these composites."
+        },
+        {
+          "severity": "measured_limit",
+          "detail": "Both boot soles and all visible fingertips are complete. At alpha>=128 the lowest visible contour has 37 source pixels below it; all four canvas edges have zero alpha."
+        }
+      ],
+      "comparison": {
+        "path": "qa-v30/kevin-native-comparison.png",
+        "sha256": "9c76898c0385f1efe5d49f6754ed9674366d60f5338a0c630087cb6412683aa1",
+        "inspectedWithViewImage": true
+      },
+      "postGenerationPixelEdits": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false,
+      "newRosterIdentityClaimed": false,
+      "globalAbsenceCertified": false,
+      "historicalHoldClosed": false,
+      "historicalTarget": {
+        "id": "RES_KEVIN_RYMAN",
+        "edition": "Resident Evil Outbreak File #2",
+        "status": "NOT_OBSERVED_IN_AUDITED_LISTS_ARCHIVE_REVIEW_REQUIRED",
+        "notClosedByThisCandidate": true,
+        "historicalRefusals": [],
+        "relatedCostumeRefusals": [],
+        "sourceHolds": []
+      },
+      "detailEvidence": [
+        {
+          "path": "qa-v30/character-lettering-comparison.png",
+          "sha256": "ca2a329634f6a4dab8e4163b8122ee72f0f3ce42d72957c5caf463a383734b02",
+          "inspectedWithViewImage": true,
+          "method": "QA-only source/output magnification with image smoothing disabled; production PNGs unchanged."
+        }
+      ]
+    },
+    {
+      "id": "david_outbreak_default_v30",
+      "identityId": "outbreak-david-king",
+      "sourceIdentityId": "RES_DAVID_KING",
+      "label": "David King",
+      "edition": "Resident Evil Outbreak (PlayStation 2, 2003 Japan / 2004 Western release) — full-body CG render reproduced by a community guide",
+      "path": "modules/rec-content-v30/assets/david_outbreak_default_v30.png",
+      "sha256": "f9dcee298065d41d0d4bd3c377fa8033dddee279b17f0b435d74bd79179d1871",
+      "bytes": 1518515,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "originalGeneratedImage": {
+        "path": "/workspace/scratch/310aab2e7385/generated_images/exec-6e08c251-ffd5-4be9-8cc5-fcc393863b23.png",
+        "sha256": "f9dcee298065d41d0d4bd3c377fa8033dddee279b17f0b435d74bd79179d1871",
+        "runtimeExistsAtReview": true,
+        "runtimeCopyByteIdentical": true
+      },
+      "actualDimensionsReportedWithoutUpscaling": true,
+      "source": {
+        "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+        "image": "https://static.wixstatic.com/media/716f3f_8b221c0c7ea94bcfb3c273117d81d627~mv2.png",
+        "local": "/workspace/scratch/310aab2e7385/v30-character-references/david-outbreak-guide-render.png",
+        "bytes": 600490,
+        "sha256": "a5a6d87a2f7bfadda9d1a7c8122b0a7d657641a6b5e1ba59411411d1c6ebcc0f",
+        "width": 587,
+        "height": 1359,
+        "mode": "RGBA",
+        "role": "full_body_cg_reference_community_mirror",
+        "inspectedWithViewImage": true,
+        "notes": "The complete source used for pose and silhouette. The page identifies this character in its first-Outbreak guide. The precise upstream promotional publication and any original cutout processing are unverified."
+      },
+      "supportingSourcesNotPoseAuthorities": [
+        {
+          "page": "https://www.evilresource.com/resident-evil-outbreak/characters/david-king",
+          "image": "https://www.evilresource.com/images/data/full/reoutbreak/david-king.png?77733655=",
+          "local": "/workspace/scratch/310aab2e7385/v30-character-references/david-outbreak-evilresource.png",
+          "bytes": 102478,
+          "sha256": "c949fe5b583fd266209122028cd576880f21c2aa7f271592be1dcd72798a3d09",
+          "width": 450,
+          "height": 360,
+          "mode": "RGB",
+          "role": "native_character_face_reference",
+          "inspectedWithViewImage": true,
+          "notes": "Named first-Outbreak face portrait, inspected for identity only. Cropped head/shoulders cannot define the body or a new pose."
+        },
+        {
+          "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+          "image": "https://static.wixstatic.com/media/716f3f_7dfb7d8707cf4390a8b40e85e2ed1bb0~mv2.jpg",
+          "local": "/workspace/scratch/310aab2e7385/v30-character-references/david-outbreak-native-wrench.jpg",
+          "bytes": 296760,
+          "sha256": "82f0a5fa29ce80058a4553c070e90a32926a92bbb23c8ac6a4783a2f7f12b30c",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "role": "native_gameplay_corroboration",
+          "inspectedWithViewImage": true,
+          "notes": "The inspected first-Outbreak guide capture shows the native wrench action with khaki coveralls, pendant, rolled sleeves, belt, anatomical-right tool pouch and boots. The pose differs and does not replace the crossed-arm master. The guide contains PCSX2-labelled captures; the exact build of this frame is unspecified."
+        }
+      ],
+      "png": {
+        "allChunkCRCsValid": true,
+        "badCRC": [],
+        "trailingBytes": 0,
+        "chunks": [
+          "IHDR",
+          "caBX",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IEND"
+        ]
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 1159014,
+        "boundsByThreshold": {
+          "1": [
+            161,
+            19,
+            962,
+            1508
+          ],
+          "16": [
+            294,
+            51,
+            716,
+            1504
+          ],
+          "128": [
+            295,
+            54,
+            716,
+            1503
+          ],
+          "250": [
+            298,
+            57,
+            714,
+            1502
+          ]
+        },
+        "visibleMarginsAt128": {
+          "left": 295,
+          "top": 54,
+          "right": 308,
+          "bottom": 33
+        },
+        "edgeMax": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "decision": "pass_with_reservations",
+      "reviewStatus": "reviewed_static_candidate_with_limits",
+      "hardStructuralDefectIdentified": false,
+      "opaqueBackgroundOrMassiveHaloObserved": false,
+      "lettering": {
+        "verified": [],
+        "result": "No word on the small red chest label can be established reliably from the source; the generated pale markings are not certified as exact text.",
+        "unresolved": [
+          "Small red chest label",
+          "Fine buckle and tool markings"
+        ]
+      },
+      "observations": [
+        {
+          "severity": "retained_identity",
+          "detail": "The upright crossed-arm pose, brown parted hair, gray tee-shirt, round pendant, dirty khaki coveralls, greenish rolled inner cuffs, brown gloves and belt, metal buckle, loose trousers and dark boots are retained."
+        },
+        {
+          "severity": "retained_pose_and_asymmetry",
+          "detail": "The source arm overlap remains consistent. The leather tool pouch stays at anatomical right, image left. The visible large adjustable wrench and dark-blue tool end retain their position and main silhouette; no hidden tool inventory is inferred."
+        },
+        {
+          "severity": "artistic_limit",
+          "detail": "Facial shading and hair, garment dirt and wrinkles, pendant/buckle engraving, glove contours and exact wrench jaw geometry are redrawn. The tiny red-label marks remain unverified and must not be described as a faithfully transcribed word."
+        },
+        {
+          "severity": "alpha_review",
+          "detail": "Actual RGBA composites on dark and light backgrounds show no opaque background panel or massive halo; the complete pouch, tools and body contour remain readable."
+        },
+        {
+          "severity": "measured_limit",
+          "detail": "Both full boot soles are visible. At alpha>=128 there are 33 source pixels beneath the lowest boot; all four canvas edges have zero alpha."
+        }
+      ],
+      "comparison": {
+        "path": "qa-v30/david-native-comparison.png",
+        "sha256": "ad325b1569202b713a2b19c6d944e03485eb6a01b5be7a7d08a4419bb18e7820",
+        "inspectedWithViewImage": true
+      },
+      "postGenerationPixelEdits": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false,
+      "newRosterIdentityClaimed": false,
+      "globalAbsenceCertified": false,
+      "historicalHoldClosed": false,
+      "historicalTarget": {
+        "id": "RES_DAVID_KING",
+        "edition": "Resident Evil Outbreak File #2",
+        "status": "NOT_OBSERVED_IN_AUDITED_LISTS_ARCHIVE_REVIEW_REQUIRED",
+        "notClosedByThisCandidate": true,
+        "historicalRefusals": [],
+        "relatedCostumeRefusals": [],
+        "sourceHolds": []
+      }
+    },
+    {
+      "id": "mark_outbreak_default_v30",
+      "identityId": "outbreak-mark-wilkins",
+      "sourceIdentityId": "RES_MARK_WILKINS",
+      "label": "Mark Wilkins",
+      "edition": "Resident Evil Outbreak (PlayStation 2, 2003 Japan / 2004 Western release) — full-body CG render reproduced by a community guide",
+      "path": "modules/rec-content-v30/assets/mark_outbreak_default_v30.png",
+      "sha256": "c67bce7ae79fc0378976b5666d0695630690aa52329db4b6fb3f2c9731e78d42",
+      "bytes": 1506889,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "originalGeneratedImage": {
+        "path": "/workspace/scratch/310aab2e7385/generated_images/exec-ceb9e9c7-ef6e-4b05-9b04-39cf90e27aac.png",
+        "sha256": "c67bce7ae79fc0378976b5666d0695630690aa52329db4b6fb3f2c9731e78d42",
+        "runtimeExistsAtReview": true,
+        "runtimeCopyByteIdentical": true
+      },
+      "actualDimensionsReportedWithoutUpscaling": true,
+      "source": {
+        "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+        "image": "https://static.wixstatic.com/media/716f3f_051b6438427c4c619ef1856f00a9290a~mv2.png",
+        "local": "/workspace/scratch/310aab2e7385/v30-character-references/mark-outbreak-guide-render.png",
+        "bytes": 394608,
+        "sha256": "b965277f8e2cfe1b1a9dfd6ba9bdd45162f2c0636570d83dd128e8a4ca4306b5",
+        "width": 600,
+        "height": 1200,
+        "mode": "RGBA",
+        "role": "full_body_cg_reference_community_mirror",
+        "inspectedWithViewImage": true,
+        "notes": "The complete source used for pose and silhouette. The page identifies this character in its first-Outbreak guide. The precise upstream promotional publication and any original cutout processing are unverified."
+      },
+      "supportingSourcesNotPoseAuthorities": [
+        {
+          "page": "https://www.evilresource.com/resident-evil-outbreak/characters/mark-wilkins",
+          "image": "https://www.evilresource.com/images/data/full/reoutbreak/mark-wilkins.png?fceffd1d=",
+          "local": "/workspace/scratch/310aab2e7385/v30-character-references/mark-outbreak-evilresource.png",
+          "bytes": 98819,
+          "sha256": "751104e22eff90da619429a5809a9bf66811bbd7ee6a97ebac7b62d57a5f9289",
+          "width": 450,
+          "height": 360,
+          "mode": "RGB",
+          "role": "native_character_face_reference",
+          "inspectedWithViewImage": true,
+          "notes": "Named first-Outbreak face portrait, inspected for identity only. Cropped head/shoulders cannot define the body or a new pose."
+        },
+        {
+          "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+          "image": "https://static.wixstatic.com/media/716f3f_c5246b54d49e4bdfa400003d4866190d~mv2.jpg",
+          "local": "/workspace/scratch/310aab2e7385/v30-character-references/mark-outbreak-native-guard.jpg",
+          "bytes": 266829,
+          "sha256": "0017bf63300d401def6a8bf5071962128ef17f2f591451f30b207985dc5af650",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "role": "native_gameplay_corroboration",
+          "inspectedWithViewImage": true,
+          "notes": "The inspected first-Outbreak guide capture shows a native defensive guard action with the same fur-collar security jacket, shirt/tie, shoulder/chest emblem positions, trousers and shoes. The foreground partially occludes a shoe; the complete standing CG render remains the sole silhouette/pose authority."
+        }
+      ],
+      "png": {
+        "allChunkCRCsValid": true,
+        "badCRC": [],
+        "trailingBytes": 0,
+        "chunks": [
+          "IHDR",
+          "caBX",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IDAT",
+          "IEND"
+        ]
+      },
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 1070214,
+        "boundsByThreshold": {
+          "1": [
+            0,
+            30,
+            992,
+            1520
+          ],
+          "16": [
+            227,
+            33,
+            791,
+            1518
+          ],
+          "128": [
+            228,
+            33,
+            790,
+            1517
+          ],
+          "250": [
+            229,
+            34,
+            789,
+            1516
+          ]
+        },
+        "visibleMarginsAt128": {
+          "left": 228,
+          "top": 33,
+          "right": 234,
+          "bottom": 19
+        },
+        "edgeMax": {
+          "top": 0,
+          "bottom": 0,
+          "left": 1,
+          "right": 0
+        }
+      },
+      "decision": "pass_with_reservations",
+      "reviewStatus": "reviewed_static_candidate_with_limits",
+      "hardStructuralDefectIdentified": false,
+      "opaqueBackgroundOrMassiveHaloObserved": false,
+      "lettering": {
+        "verified": [
+          "SCUTUM",
+          "SECURITY"
+        ],
+        "result": "The chest shield heading SCUTUM and the separate SECURITY word beneath it are readable and correctly spelled. Fine shield drawing and smaller lower lines are redrawn.",
+        "unresolved": [
+          "Tiny lower shield lettering",
+          "Wraparound sleeve insignia microtext"
+        ]
+      },
+      "observations": [
+        {
+          "severity": "retained_identity",
+          "detail": "The broad build, bald head, moustache/goatee, light shirt, dark-red tie, dark security jacket with brown fur collar, shoulder tabs, flap pockets, black trousers and brown shoes are retained."
+        },
+        {
+          "severity": "retained_pose_and_asymmetry",
+          "detail": "The anatomical-right hand stays partially hidden at the image-left hip. The anatomical-left arm is lowered at image right. Chest shield and hanging key ring remain on anatomical left, image right, without mirroring the master."
+        },
+        {
+          "severity": "verified_printed_detail",
+          "detail": "Independent enlarged source/output comparison confirms SCUTUM and SECURITY. No complete reading is asserted for the small shield-bottom or sleeve text."
+        },
+        {
+          "severity": "artistic_limit",
+          "detail": "Facial and skin shading, fur texture, jacket folds, emblem scrollwork and the exact shapes and teeth of the keys are regenerated. These small details do not duplicate every source pixel."
+        },
+        {
+          "severity": "alpha_review",
+          "detail": "The generated RGBA image contains no visible white panel from the community master and no massive halo on the inspected dark/light composites. A faint alpha=1 sample reaches the left canvas edge, outside the main silhouette; it does not produce an observed opaque/background defect."
+        },
+        {
+          "severity": "measured_limit",
+          "detail": "Both complete shoe toes, heels and soles are visible. At alpha>=128 the lowest contour has 19 source pixels below it. All edges except the alpha=1 left-edge sample are fully transparent."
+        }
+      ],
+      "comparison": {
+        "path": "qa-v30/mark-native-comparison.png",
+        "sha256": "042ad0da525114e3e7b2e949c8fedc376aaa9556a17ad5c0db055e53e44954ff",
+        "inspectedWithViewImage": true
+      },
+      "postGenerationPixelEdits": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false,
+      "newRosterIdentityClaimed": false,
+      "globalAbsenceCertified": false,
+      "historicalHoldClosed": false,
+      "historicalTarget": {
+        "id": "RES_MARK_WILKINS",
+        "edition": "Resident Evil Outbreak File #2",
+        "status": "NOT_OBSERVED_IN_AUDITED_LISTS_ARCHIVE_REVIEW_REQUIRED",
+        "notClosedByThisCandidate": true,
+        "historicalRefusals": [],
+        "relatedCostumeRefusals": [],
+        "sourceHolds": []
+      },
+      "detailEvidence": [
+        {
+          "path": "qa-v30/character-lettering-comparison.png",
+          "sha256": "ca2a329634f6a4dab8e4163b8122ee72f0f3ce42d72957c5caf463a383734b02",
+          "inspectedWithViewImage": true,
+          "method": "QA-only source/output magnification with image smoothing disabled; production PNGs unchanged."
+        }
+      ]
+    }
+  ],
+  "pending": [
+    "Exact-byte Chromium image decoding and production build checks are separate gates; neither is claimed by this visual report."
+  ],
+  "limits": [
+    "The whole-body pose masters are community-hosted reproductions of CG renders. Native first-Outbreak face portraits and gameplay frames corroborate identity and outfit, but the upstream press-original provenance of the masters is unverified.",
+    "The E3 2003 bibliographic lead is not certified as the provenance of these exact PNG bytes. These first-Outbreak presentations do not close historical File #2 or V3/V4 archive review holds.",
+    "The three generated files are reconstructed static illustrations. They are not original game frames, extracted meshes, native animation cycles, certified 1:1 copies or newly admitted combat fighters.",
+    "Readable principal lettering was checked visually; unreadable source microtext, hidden surfaces and small tool/key geometry remain unverified.",
+    "Source and generated pixels were not retouched, resized, repadded or rewritten for delivery. Comparison sheets are review-only derivatives."
+  ]
+}

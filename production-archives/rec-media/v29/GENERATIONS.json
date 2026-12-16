@@ -1,0 +1,567 @@
+{
+  "schema": "rec.v29-generation-records/1",
+  "date": "2026-12-14",
+  "baseCommit": "d21fbcbd6d3860fd07c0cfddce0e26865ae1f2aa",
+  "jobs": [
+    {
+      "id": "barry_rev2_commandant_v29",
+      "identityId": "barry-rev2-commandant",
+      "kind": "costume",
+      "label": "Barry — Commandant",
+      "person": "Barry Burton",
+      "costume": "Commandant",
+      "edition": "Resident Evil Revelations 2 (2015)",
+      "view": "Pose de visée à deux mains de la galerie Figurines PS4",
+      "references": [
+        "/workspace/scratch/310aab2e7385/v29-costume-references/barry-commandant-native-figurine.jpg",
+        "/workspace/scratch/310aab2e7385/v29-costume-references/barry-commandant-native-detail.jpg",
+        "/workspace/scratch/310aab2e7385/v29-costume-references/barry-rev2-commandant-steam-0.jpg"
+      ],
+      "sources": [
+        {
+          "page": "https://store.steampowered.com/app/320363/Barrys_Commandant_Costume/",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/320363/ss_5813aa01f98a1ce3ad9f3986dda1f00d9464bf1f.1920x1080.jpg?t=1702606957",
+          "role": "Publisher official costume name and native promotional face/coat portrait; not a full-body view.",
+          "sha256": "733115e77eda870d5d04adc08860337252136968aeaa805aecf7e9cd2db80bd6"
+        },
+        {
+          "page": "https://www.mobygames.com/game/72561/resident-evil-revelations-2-barrys-commandant-costume/screenshots/playstation-4/779469/",
+          "image": "https://cdn.mobygames.com/screenshots/10033935-resident-evil-revelations-2-barrys-commandant-costume-playstatio.jpg",
+          "role": "Native PS4 Figurines menu, Barry [Commandant] selected. Figure from head through dark shoes; lowest sole edge touches/overlaps the bottom menu bar and remains a detail reservation.",
+          "sha256": "9d6e80103c59e62a3ef3c9d5f6eef8602bd11838107613b1233d54324af2816e"
+        },
+        {
+          "page": "https://www.mobygames.com/game/72561/resident-evil-revelations-2-barrys-commandant-costume/screenshots/playstation-4/779470/",
+          "image": "https://cdn.mobygames.com/screenshots/10033938-resident-evil-revelations-2-barrys-commandant-costume-playstatio.jpg",
+          "role": "Native PS4 figure close-up for beard, slicked-back hair, epaulettes, coat closure and revolver.",
+          "sha256": "b8d0bc1c1b71063e70fe7090de94d2d84ac0cfe289e2c17173ee134595b452dc"
+        },
+        {
+          "page": "https://www.mobygames.com/game/72561/resident-evil-revelations-2-barrys-commandant-costume/screenshots/playstation-4/779473/",
+          "image": "https://cdn.mobygames.com/screenshots/10028229-resident-evil-revelations-2-barrys-commandant-costume-playstatio.jpg",
+          "role": "Native PS4 frontal gameplay crop confirms uniform with pale shirt and tie; no feet visible and not used as a full-body reference.",
+          "sha256": "12332f8a0b286b0d44991ecdcc327e61cddf783cac123bda2822199c23acd1a7"
+        }
+      ],
+      "notes": [
+        "La pose complète vient de la galerie Figurines PS4 ; le gros plan natif précise le visage, les épaulettes, les boutons et le revolver.",
+        "Le pied avant touche la barre de menu de la référence : l’extrême bord inférieur de la chaussure est reconstruit, pas certifié par la source.",
+        "Costume Commandant de Revelations 2 ; pose statique, sans nouvelles animations de combat ni détails illisibles certifiés."
+      ],
+      "prompt": "Use case: identity-preserve. Create a single complete transparent PNG sprite of the adult fictional character Barry Burton in the official Commandant costume from Resident Evil Revelations 2 (2015). Use the attached native PS4 Figurines menu for the observed standing silhouette and two-handed revolver pose, the native close-up for the face, beard, hair, coat seams and epaulettes, and the official Capcom promotional portrait only as identity/color support. Preserve the blue-grey double-breasted thigh-length commandant coat with two columns of brass buttons, high turned collar, shoulder epaulettes, pale shirt/tie, dark straight trousers, black shoes and mature bearded Barry face with swept-back hair. Keep the revolver, hands, head and both feet entirely inside the output with generous transparent margins. Preserve the observed pose and side-specific uniform details; do not mirror or add a hat or invented medals. Remove the menu, letters, background and ground; one static figure only. The native footer partly hides the lowest shoe edge, so complete only the minimal plain shoe silhouette consistently with the visible footwear; do not invent ornate sole details or claim unseen geometry is verified. This is a source-guided reconstruction, not an extracted game frame, native animation or 1:1 certification. Preserve the realistic shipped in-game finish without added glamour or extra gloss. Intended portrait framing 1536x2304; generous clear transparent margins.",
+      "attempt": "initial",
+      "generated": true,
+      "selected": false,
+      "output_hint": "Generated images are saved to /workspace/scratch/310aab2e7385/generated_images as /workspace/scratch/310aab2e7385/generated_images/exec-48f9c87f-fea8-4013-910d-ecd0e2ac15e4.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "outputPath": "/workspace/scratch/310aab2e7385/generated_images/exec-48f9c87f-fea8-4013-910d-ecd0e2ac15e4.png",
+      "assetPath": null,
+      "outputFileMetadata": {
+        "id": "barry_rev2_commandant_v29",
+        "bytes": 1621170,
+        "sha256": "edf966daf211865e38057c3764e9fc06e6da6cccba543ff35e423015a998bdbb",
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          254
+        ]
+      },
+      "selectionReason": "Écart de pose confirmé : la superposition du visage et du revolver suit le gros plan secondaire au lieu de la figurine entière primaire. Sortie écartée, correction ciblée à venir.",
+      "reviewStatus": "rejected_pose_mix",
+      "proposedAssetPath": "modules/rec-content-v29/assets/barry_rev2_commandant_v29.png"
+    },
+    {
+      "id": "becca_resistance_default_v29",
+      "identityId": "resistance-becca-woollett",
+      "kind": "character",
+      "label": "Becca Woollett",
+      "person": "Becca Woollett",
+      "costume": "Tenue de base",
+      "edition": "Resident Evil Resistance (2020) — tenue de base du manuel officiel Capcom",
+      "view": "Pose du manuel, trois-quarts vers la droite de l’image, main droite à la hanche",
+      "references": [
+        "/workspace/scratch/310aab2e7385/v29-character-references/becca-resistance-official-manual.png"
+      ],
+      "sources": [
+        {
+          "page": "https://game.capcom.com/manual/resistance/en/ps4/page/2/3",
+          "image": "https://game.capcom.com/manual/resistance/locale_resistance/page/23_27_1.png",
+          "role": "publisher_native_character_render",
+          "sha256": "6dff2f7dc90e7f63151627182ced05b35c52711743a9afc7b372a24ed80f9159"
+        }
+      ],
+      "notes": [
+        "Pose statique reconstruite à partir du rendu officiel ; aucune animation de combat ni vue opposée n’est établie.",
+        "Revue indépendante : silhouette et accessoires retenus ; visage, cheveux, petits plis et broderies de bottes reconstruits. Marge basse de8pixels au seuil alpha≥128."
+      ],
+      "prompt": "Use case: identity-preserve. Asset type: one individual full-body transparent PNG for Resident Evil Combat. The attached image is the authoritative Capcom Resident Evil Resistance manual render. Reconstruct the same complete figure with maximum visual fidelity to that one source: identical facial identity and age appearance, body proportions, pose, view, gaze, left/right asymmetry, hands, garment shapes, colors, material finish and footwear. Keep all original clothing occlusions and only the visible source markings. Match the restrained in-game render lighting without extra polish or a new art style. Keep the entire head, fingers, accessories and both shoe soles inside a modest clear margin. Intended portrait canvas 1536x2304; retain the body's proportions. Genuine transparent alpha background, no scene, floor shadow, pedestal, caption, extra object, duplicate body or invented rear view. Do not redesign, glamorize, add a weapon, mirror the figure, replace hidden body parts, or invent text. Specific locks for Becca Woollett: shoulder-length blonde hair and original face/gaze toward image right; pink/dark green plaid shirt tied at the waist, original rolled sleeves and knot; blue denim shorts, black belt with oval buckle and its visible projecting end; thin bracelets on the hand-on-hip wrist; complete pink-and-brown embroidered cowboy boots with the same patterns and silhouette. Keep her anatomical right hand on her hip and the opposite lowered arm partly occluded exactly as in the source. Preserve her ordinary native standing pose.",
+      "attempt": "initial",
+      "generated": true,
+      "selected": true,
+      "output_hint": "Generated images are saved to /workspace/scratch/310aab2e7385/generated_images as /workspace/scratch/310aab2e7385/generated_images/exec-8af6f360-c508-4277-99ba-cd5562c8cdba.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "outputPath": "/workspace/scratch/310aab2e7385/generated_images/exec-8af6f360-c508-4277-99ba-cd5562c8cdba.png",
+      "assetPath": "modules/rec-content-v29/assets/becca_resistance_default_v29.png",
+      "outputFileMetadata": {
+        "id": "becca_resistance_default_v29",
+        "bytes": 1661954,
+        "sha256": "3f428890173bd26c40bb07319d9e872bc028cff83bdce51128c85e4d3abdbee1",
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          254
+        ]
+      },
+      "selectionReason": "Retenu comme candidat statique guidé par source après revue visuelle indépendante, avec les réserves explicites des notes. Aucune certification1:1, frame native, animation ou admission au combat."
+    },
+    {
+      "id": "martin_resistance_default_v29",
+      "identityId": "resistance-martin-sandwich",
+      "kind": "character",
+      "label": "Martin Sandwich",
+      "person": "Martin Sandwich",
+      "costume": "Tenue de base",
+      "edition": "Resident Evil Resistance (2020) — tenue de base du manuel officiel Capcom",
+      "view": "Pose debout du manuel, trois-quarts frontal, regard vers la gauche de l’image",
+      "references": [
+        "/workspace/scratch/310aab2e7385/v29-character-references/martin-resistance-official-manual.png"
+      ],
+      "sources": [
+        {
+          "page": "https://game.capcom.com/manual/resistance/en/ps4/page/2/3",
+          "image": "https://game.capcom.com/manual/resistance/locale_resistance/page/23_22_1.png",
+          "role": "publisher_native_character_render",
+          "sha256": "a16de9d6552115d15264e4b80d3c531e33cd77ef4125bec82010e08c4bf06d56"
+        }
+      ],
+      "notes": [
+        "Pose statique reconstruite à partir du rendu officiel ; les parties du sac masquées restent masquées, sans nouvelle vue inventée.",
+        "Revue indépendante : sac, attache sternale et écusson conservés ; visage, petits motifs et plis reconstruits.",
+        "Marge basse très serrée : unpixel au seuil alpha≥128, avec un contour adouci d’alpha maximal82 sur la dernière ligne. Aucune semelle visiblement amputée n’a été confirmée."
+      ],
+      "prompt": "Use case: identity-preserve. Asset type: one individual full-body transparent PNG for Resident Evil Combat. The attached image is the authoritative Capcom Resident Evil Resistance manual render. Reconstruct the same complete figure with maximum visual fidelity to that one source: identical facial identity and age appearance, body proportions, pose, view, gaze, left/right asymmetry, hands, garment shapes, colors, material finish and footwear. Keep all original clothing occlusions and only the visible source markings. Match the restrained in-game render lighting without extra polish or a new art style. Keep the entire head, fingers, accessories and both shoe soles inside a modest clear margin. Intended portrait canvas 1536x2304; retain the body's proportions. Genuine transparent alpha background, no scene, floor shadow, pedestal, caption, extra object, duplicate body or invented rear view. Do not redesign, glamorize, add a weapon, mirror the figure, replace hidden body parts, or invent text. Specific locks for Martin Sandwich: black curly hair, exact youthful adult source face, pale blue-gray eyes looking toward image left, two relaxed lowered arms and original hands. Blue open short-sleeve work shirt over a gray T-shirt, brown backpack with black shoulder attachments and the closed horizontal black chest strap, loose full-length blue jeans, both complete gray athletic shoes. Preserve the small red/yellow triangular patch on the visible right sleeve as the same visible graphic without adding lettering. Keep the backpack's visible silhouette and original occlusion. There are no glasses and no weapon in this source.",
+      "attempt": "initial",
+      "generated": true,
+      "selected": true,
+      "output_hint": "Generated images are saved to /workspace/scratch/310aab2e7385/generated_images as /workspace/scratch/310aab2e7385/generated_images/exec-af72ee98-4608-47be-9092-04a93ac0fb53.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "outputPath": "/workspace/scratch/310aab2e7385/generated_images/exec-af72ee98-4608-47be-9092-04a93ac0fb53.png",
+      "assetPath": "modules/rec-content-v29/assets/martin_resistance_default_v29.png",
+      "outputFileMetadata": {
+        "id": "martin_resistance_default_v29",
+        "bytes": 1693437,
+        "sha256": "fa0967084fca1216359c5c3c06260be50330072fbf4aa96d5b0a5caa5b85c0bc",
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          254
+        ]
+      },
+      "selectionReason": "Retenu comme candidat statique guidé par source après revue visuelle indépendante, avec les réserves explicites des notes. Aucune certification1:1, frame native, animation ou admission au combat."
+    },
+    {
+      "id": "samuel_resistance_default_v29",
+      "identityId": "resistance-samuel-jordan",
+      "kind": "character",
+      "label": "Samuel Jordan",
+      "person": "Samuel Jordan",
+      "costume": "Tenue de base",
+      "edition": "Resident Evil Resistance (2020) — tenue de base du manuel officiel Capcom",
+      "view": "Pose debout presque frontale du manuel, deux bras abaissés",
+      "references": [
+        "/workspace/scratch/310aab2e7385/v29-character-references/samuel-resistance-official-manual.png"
+      ],
+      "sources": [
+        {
+          "page": "https://game.capcom.com/manual/resistance/en/ps4/page/2/3",
+          "image": "https://game.capcom.com/manual/resistance/locale_resistance/page/23_17_1.png",
+          "role": "publisher_native_character_render",
+          "sha256": "53396015ff6e43b8c6643efb9f274ada40253315be86a487815293ea451cf4c4"
+        }
+      ],
+      "notes": [
+        "Pose statique reconstruite à partir du manuel officiel, distincte d’une animation de combat.",
+        "La veste de la référence porte les chiffres séparés «19» et «96». Le lettrage partiellement masqué ne doit pas être complété.",
+        "La récupération des douze frames de Samuel annoncées en V4 reste ouverte ; cette pose frontale n’est ni leur récupération ni une nouvelle identité de roster.",
+        "Revue indépendante : les chiffres visibles19 et96 correspondent au rendu natif ; l’épaisseur des lettres et les traits du visage restent reconstruits.",
+        "Le contrôle sur fond clair/sombre ne confirme pas de frange colorée marquée ; les couleurs RGB invisibles de l’aperçu ne sont pas un défaut d’alpha.",
+        "Dimensions réelles836×1881 conservées, sans redimensionnement."
+      ],
+      "prompt": "Use case: identity-preserve. Create ONE complete static transparent PNG of Samuel Jordan from Resident Evil Resistance (2020), matching the attached official Capcom manual render as closely as possible. Preserve the exact source face, age appearance, swept dark hair, body proportions, near-front three-quarter orientation, gaze, relaxed lowered arms and hands, stance and complete pale gray sneakers. Preserve the burgundy/dusty rose varsity jacket, white sleeves, striped cuffs and hem, gray open hoodie beneath, white T-shirt, metal neck tags, dark belt and loose blue jeans. CRITICAL LETTERING: reproduce only the visible split varsity lettering with the same folds and occlusion. The separate numbers are exactly \"19\" on image-left and \"96\" on image-right. Preserve those two groups, including the final digit 6, without joining them, changing them, adding a year or inventing hidden letters. Keep the existing source materials and restrained lighting, no stylization or beautification. Intended portrait 1536x2304, source proportions unchanged, the whole head, hands, clothing and both soles within modest transparent margins. Genuine transparent alpha; no background, floor shadow, caption, new equipment, weapon, duplicate view or mirroring.",
+      "attempt": "initial",
+      "generated": true,
+      "selected": true,
+      "output_hint": "Generated images are saved to /workspace/scratch/310aab2e7385/generated_images as /workspace/scratch/310aab2e7385/generated_images/exec-e0d6ceb8-a91c-40ef-b4d7-19e5300d249c.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "outputPath": "/workspace/scratch/310aab2e7385/generated_images/exec-e0d6ceb8-a91c-40ef-b4d7-19e5300d249c.png",
+      "assetPath": "modules/rec-content-v29/assets/samuel_resistance_default_v29.png",
+      "outputFileMetadata": {
+        "id": "samuel_resistance_default_v29",
+        "bytes": 1352696,
+        "sha256": "3bee279e5253ab681bd7a95f7215bee4ab142d0e8f424ec4a594f7f529f83ded",
+        "width": 836,
+        "height": 1881,
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          255
+        ]
+      },
+      "selectionReason": "Retenu comme candidat statique guidé par source après revue visuelle indépendante, avec les réserves explicites des notes. Aucune certification1:1, frame native, animation ou admission au combat."
+    },
+    {
+      "id": "claire_rev2_rodeo_v29",
+      "identityId": "claire-rev2-rodeo",
+      "kind": "costume",
+      "label": "Claire — Rodeo",
+      "person": "Claire Redfield",
+      "costume": "Rodeo",
+      "edition": "Resident Evil Revelations 2 (2015), DLC officiel ; pose de la galerie Figurines PS4",
+      "view": "Pose de la galerie Figurines, trois-quarts, chapeau et bottes entiers",
+      "references": [
+        "/workspace/scratch/310aab2e7385/v29-costume-references/claire-rodeo-native-figurine.jpg",
+        "/workspace/scratch/310aab2e7385/v29-costume-references/claire-rev2-rodeo-steam-0.jpg"
+      ],
+      "sources": [
+        {
+          "page": "https://store.steampowered.com/app/320360/Claires_Rodeo_Costume/",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/320360/ss_c3f72ba07fbe67afe8ac13d8d2dd87071d26db01.1920x1080.jpg?t=1702607075",
+          "role": "Publisher-provided official costume name and native promotional face/hat/shirt detail; cropped portrait, not full-body reference.",
+          "sha256": "2b583f4d7ce6676f8328b8d0f2d9229843671395f5592a1bea8c48d7aa171b0c"
+        },
+        {
+          "page": "https://www.mobygames.com/game/72563/resident-evil-revelations-2-claires-rodeo-costume/screenshots/playstation-4/779480/",
+          "image": "https://cdn.mobygames.com/screenshots/10028232-resident-evil-revelations-2-claires-rodeo-costume-playstation-4-.jpg",
+          "role": "Native PS4 Figurines menu screenshot hosted by MobyGames; complete selected Claire [Rodeo] figure from hat to both boots. Public displayed 1200px image, not the paid original.",
+          "sha256": "04a61d1bbbd7ab186d30cfbd7055e08219245f34e9f39c82a8ed2620c2273a62"
+        }
+      ],
+      "notes": [
+        "Le menu Figurines PS4 fournit le corps entier ; la promotion Steam précise le visage, le chapeau et le tissu.",
+        "La référence entière mesure 1200×675 et le personnage environ400pixels de haut : les petits détails générés ne sont pas une texture native haute définition.",
+        "Pose statique du costume Rodeo de Revelations2 ; aucune animation de combat ni variante modifiée pour RE2remake n’est établie.",
+        "Revue indépendante : côté de l’étui, chapeau, pose et bottes conservés ; traits du visage, broderies et grain du denim reconstruits."
+      ],
+      "prompt": "Use case: identity-preserve. Create a single full-body transparent PNG production sprite of the adult fictional character Claire Redfield wearing the official Rodeo costume from Resident Evil Revelations 2 (2015). Use the attached native PS4 Figurines screenshot as the source for the complete silhouette, costume construction, pose and accessories, and the official Capcom Steam promotional image only to clarify the same face, hat and plaid fabric. Preserve her 2015 Revelations 2 appearance, the white cowboy hat with dark stitched decoration, short red-and-dark plaid shirt, blue denim shorts, light belt, right-thigh holster/strap and tall light cowboy boots as actually visible in these references. Preserve the observed three-quarter upright pose and visible handgun placement. Keep the whole hat, both hands, every accessory and both boot soles inside the frame with generous transparent margins. Match the source colors, proportions and side-specific details; do not mirror the figure. Remove only the original menu, logos, text, scenery and ground plate. Do not redesign, add unseen emblems, change the costume into an RE2 Remake mod, add other characters, crop feet or hat, or add a background. One static figure only. Aim for careful source-guided reconstruction; this output is not an original extracted game frame and does not certify canonical 1:1 fidelity. Intended output portrait 1536x2304. Keep the exact native standing pose and limb proportions from IMAGE1; IMAGE2 clarifies only face, hat stitching and shirt fabric and must not change the body view. Preserve the source's realistic in-game material finish without extra gloss or glamour.",
+      "attempt": "initial",
+      "generated": true,
+      "selected": true,
+      "output_hint": "Generated images are saved to /workspace/scratch/310aab2e7385/generated_images as /workspace/scratch/310aab2e7385/generated_images/exec-f8f8b584-de9b-45a1-886e-ac19951a6a14.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "outputPath": "/workspace/scratch/310aab2e7385/generated_images/exec-f8f8b584-de9b-45a1-886e-ac19951a6a14.png",
+      "assetPath": "modules/rec-content-v29/assets/claire_rev2_rodeo_v29.png",
+      "outputFileMetadata": {
+        "id": "claire_rev2_rodeo_v29",
+        "bytes": 1620085,
+        "sha256": "e451ada420244b6dd5b242443aa17c7f04c17d1b6d495cdf81b429387faee29f",
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          254
+        ]
+      },
+      "selectionReason": "Retenu comme candidat statique guidé par source après revue visuelle indépendante, avec les réserves explicites des notes. Aucune certification1:1, frame native, animation ou admission au combat."
+    },
+    {
+      "id": "resistance_casino_bar_diner_v29",
+      "identityId": "resistance-casino-bar-diner",
+      "kind": "stage",
+      "label": "Casino — Bar & Diner",
+      "person": null,
+      "costume": null,
+      "edition": "Resident Evil Resistance (2020), vue environnementale officielle de présentation publiée le 12 février 2020, avant la sortie commerciale. Plateforme et build précis non établis.",
+      "view": "Caméra officielle du bar et de l’escalier, présentation du 12février2020",
+      "references": [
+        "/workspace/scratch/310aab2e7385/v29-stage-references/resistance_casino_capcom_004.jpg"
+      ],
+      "sources": [
+        {
+          "page": "https://www.capcomfrance.fr/masterminds/",
+          "image": "https://www.capcomfrance.fr/wp-content/uploads/2020/02/RE-Resistance-Casino_004.jpg",
+          "role": "Publication officielle Capcom — caméra maîtresse du Casino",
+          "sha256": "92037ffa1328513ac90688596cdca9e6acec2386fba7416c31cd46be131261ea"
+        },
+        {
+          "page": "https://www.gematsu.com/gallery/resident-evil-resistance/february-12-2020",
+          "image": "https://www.gematsu.com/wp-content/uploads/2020/02/zp-264609_Resident-Evil-Resistance_2020_02-12-20_005.jpg",
+          "role": "Reprise de presse de la même caméra — pas une vue indépendante",
+          "sha256": "65b25df11f72d041b68f261c8d5e8ea3c33335c4bf5ec639a206b976855e016c"
+        }
+      ],
+      "notes": [
+        "Vue officielle de présentation publiée avant sortie ; plateforme, build commercial et numéro d’Area non établis.",
+        "La référence ne comporte ni personnage ni HUD. Les tables, bornes, chaises et autres occultations du sol doivent rester présentes.",
+        "Le décor généré garde la caméra de référence ; aucun élargissement de la salle ni plan horizontal de combat n’est attesté.",
+        "La reprise Gematsu montre le même cadrage et ne révèle aucun dos d’objet ni hors-champ supplémentaire.",
+        "Revue indépendante : caméra et principaux emplacements conservés ; petites inscriptions, jetons/cartes, bouteilles, moquette, reflets et rehauts locaux redessinés."
+      ],
+      "prompt": "Use case: identity-preserve. Asset type: one opaque environment plate for Resident Evil Combat. Reproduce the attached official Resident Evil Resistance Casino promotional screenshot from 12 February 2020 with maximum source fidelity. The reference already has no player and no HUD: keep EVERY visible environmental element, with the exact camera, framing, perspective, object placement, proportions and scene colors. Preserve the rear bar, bottle shelves, black-and-white floor, hanging lights, magenta and cyan neon strips, two red/yellow vintage pump-shaped decorative kiosks, green gaming tables and chips, red chairs including overturned chairs, dark wheeled cabinet, menu board, purple patterned carpet, right glass partition/red booths, black curved stairs and railings with pink step lights. Preserve the integrated source signs \"SERVICE\", \"Bar & Diner\" and \"PREMIUM\", matching their existing lettering and positions. Do not invent text on tiny illegible labels. Retain the original exposure, subdued scene texture and color balance; no dramatic relighting, extra haze, sharpening reinterpretation or new props. No cropping, widening, new camera angle, removed furniture, cleared fighting lane, merged adjacent room, added person, monster, HUD, title or border. Landscape 16:9 intended framing, opaque RGB PNG, no transparency. This is the exact source scene arrangement, not a redesigned casino.",
+      "attempt": "initial",
+      "generated": true,
+      "selected": true,
+      "output_hint": "Generated images are saved to /workspace/scratch/310aab2e7385/generated_images as /workspace/scratch/310aab2e7385/generated_images/exec-ddf2cb00-1be5-40d5-9c26-b26d40092403.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "outputPath": "/workspace/scratch/310aab2e7385/generated_images/exec-ddf2cb00-1be5-40d5-9c26-b26d40092403.png",
+      "assetPath": "modules/rec-content-v29/assets/resistance_casino_bar_diner_v29.png",
+      "outputFileMetadata": {
+        "id": "resistance_casino_bar_diner_v29",
+        "bytes": 2325490,
+        "sha256": "bf536f384761006c800545a13133934eb0913cc2523c39c61b37844e60a20aee",
+        "width": 1672,
+        "height": 941,
+        "mode": "RGB",
+        "alphaRange": [
+          255,
+          255
+        ]
+      },
+      "selectionReason": "Retenu comme candidat statique guidé par source après revue visuelle indépendante, avec les réserves explicites des notes. Aucune certification1:1, frame native, animation ou admission au combat."
+    },
+    {
+      "id": "barry_rev2_commandant_v29",
+      "identityId": "barry-rev2-commandant",
+      "kind": "costume",
+      "label": "Barry — Commandant",
+      "person": "Barry Burton",
+      "costume": "Commandant",
+      "edition": "Resident Evil Revelations 2 (2015)",
+      "view": "Pose de visée à deux mains de la galerie Figurines PS4",
+      "references": [
+        "/workspace/scratch/310aab2e7385/generated_images/exec-48f9c87f-fea8-4013-910d-ecd0e2ac15e4.png",
+        "/workspace/scratch/310aab2e7385/v29-costume-references/barry-commandant-native-figurine.jpg"
+      ],
+      "sources": [
+        {
+          "page": "https://store.steampowered.com/app/320363/Barrys_Commandant_Costume/",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/320363/ss_5813aa01f98a1ce3ad9f3986dda1f00d9464bf1f.1920x1080.jpg?t=1702606957",
+          "role": "Publisher official costume name and native promotional face/coat portrait; not a full-body view.",
+          "sha256": "733115e77eda870d5d04adc08860337252136968aeaa805aecf7e9cd2db80bd6"
+        },
+        {
+          "page": "https://www.mobygames.com/game/72561/resident-evil-revelations-2-barrys-commandant-costume/screenshots/playstation-4/779469/",
+          "image": "https://cdn.mobygames.com/screenshots/10033935-resident-evil-revelations-2-barrys-commandant-costume-playstatio.jpg",
+          "role": "Native PS4 Figurines menu, Barry [Commandant] selected. Figure from head through dark shoes; lowest sole edge touches/overlaps the bottom menu bar and remains a detail reservation.",
+          "sha256": "9d6e80103c59e62a3ef3c9d5f6eef8602bd11838107613b1233d54324af2816e"
+        },
+        {
+          "page": "https://www.mobygames.com/game/72561/resident-evil-revelations-2-barrys-commandant-costume/screenshots/playstation-4/779470/",
+          "image": "https://cdn.mobygames.com/screenshots/10033938-resident-evil-revelations-2-barrys-commandant-costume-playstatio.jpg",
+          "role": "Native PS4 figure close-up for beard, slicked-back hair, epaulettes, coat closure and revolver.",
+          "sha256": "b8d0bc1c1b71063e70fe7090de94d2d84ac0cfe289e2c17173ee134595b452dc"
+        },
+        {
+          "page": "https://www.mobygames.com/game/72561/resident-evil-revelations-2-barrys-commandant-costume/screenshots/playstation-4/779473/",
+          "image": "https://cdn.mobygames.com/screenshots/10028229-resident-evil-revelations-2-barrys-commandant-costume-playstatio.jpg",
+          "role": "Native PS4 frontal gameplay crop confirms uniform with pale shirt and tie; no feet visible and not used as a full-body reference.",
+          "sha256": "12332f8a0b286b0d44991ecdcc327e61cddf783cac123bda2822199c23acd1a7"
+        }
+      ],
+      "notes": [
+        "La pose complète vient de la galerie Figurines PS4 ; le gros plan natif précise le visage, les épaulettes, les boutons et le revolver.",
+        "Le pied avant touche la barre de menu de la référence : l’extrême bord inférieur de la chaussure est reconstruit, pas certifié par la source.",
+        "Costume Commandant de Revelations 2 ; pose statique, sans nouvelles animations de combat ni détails illisibles certifiés.",
+        "La première sortie a été écartée pour un mélange de la caméra primaire avec le gros plan ; la correction suit la pose de la figurine entière.",
+        "Revue de la correction : visée frontale et chevauchement arme/visage rétablis, sans fond opaque massif. L’arme reste légèrement plus basse sur le visage et sa longueur apparente diffère ; ces écarts interdisent une certification de pose1:1."
+      ],
+      "prompt": "Use case: identity-preserve. Correct IMAGE1, the generated transparent full-body Barry Burton Commandant costume sprite, to match the EXACT observed whole-body native Figurines pose in IMAGE2 from Resident Evil Revelations 2 (2015). IMAGE2 is the exclusive authority for camera, head angle, stance, arm angles, grip, revolver perspective, and the placement of the weapon relative to the face. The first generated version blended in a different close-up camera: fix that concrete error. In the complete native figure, the revolver is raised directly across the central face area and seen much more end-on; restore this precise gun/face overlap and the associated two-hand grip, bent arms, shoulders and head angle rather than aiming the muzzle sideways as IMAGE1 does. Match the entire native figure's view, including the slight upper-body lean and feet. Preserve Barry's mature face and brown swept-back hair/beard, the same blue-grey thigh-length double-breasted Commandant coat, the observed shoulder insignia, two columns of brass buttons, pale shirt/tie, dark straight trousers, dark plain shoes, and large dark revolver. IMAGE1 supplies the same costume materials only, and must NOT override IMAGE2's pose or perspective. Do not retain the earlier invented three-quarter weapon angle, do not add medals or a hat, do not change the costume, and do not mirror. Remove all native menu UI/background. Keep a single complete full-body transparent figure with the whole hair, revolver, hands and both shoes within generous clear margins. The native footer partly occludes the lowest front shoe edge: minimally complete that plain edge consistently without ornate sole inventions. No opaque background, colored aura, text, ground plane, border, extra figure or new object. Preserve source-guided realistic in-game materials rather than adding glamour. This is a targeted pose/perspective correction, not a native extracted game frame, full animation or certification of unseen details.",
+      "attempt": "pose_correction_1",
+      "generated": true,
+      "selected": true,
+      "assetPath": "modules/rec-content-v29/assets/barry_rev2_commandant_v29.png",
+      "selectionReason": "Revue indépendante de la correction : la visée frontale et le chevauchement arme/visage sont rétablis. Retenu comme pose statique reconstruite ; position exacte du canon et extrême semelle conservent leurs réserves.",
+      "output_hint": "Generated images are saved to /workspace/scratch/310aab2e7385/generated_images as /workspace/scratch/310aab2e7385/generated_images/exec-aebe0d05-19cd-4914-8a6f-51dd465b84b7.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "outputPath": "/workspace/scratch/310aab2e7385/generated_images/exec-aebe0d05-19cd-4914-8a6f-51dd465b84b7.png",
+      "outputFileMetadata": {
+        "id": "barry_rev2_commandant_v29",
+        "bytes": 1553901,
+        "sha256": "64640c582d675a6b615646057ef2d9de4946f650fb0bc6162aa42dc394bfb69e",
+        "gitBlobSha": "218cad3b531d88022634623946f55ba077a423cc",
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          254
+        ]
+      }
+    },
+    {
+      "id": "jill_rev1_pirate_v29",
+      "identityId": "jill-rev1-pirate",
+      "kind": "costume",
+      "label": "Jill — Pirate",
+      "person": "Jill Valentine",
+      "costume": "Pirate",
+      "edition": "Resident Evil Revelations — HD console/PC edition (2013), Raid Mode",
+      "view": "Pose officielle trois-quarts du mode Raid, corps entier",
+      "references": [
+        "/workspace/scratch/310aab2e7385/v29-costume-references/jill-revelations-pirate-capcom.jpg",
+        "/workspace/scratch/310aab2e7385/v29-costume-references/jill-revelations-pirate-native-menu.jpg"
+      ],
+      "sources": [
+        {
+          "page": "https://news.capcomusa.com/lets/browse/pirate-jill-and-chris-ninja-keith-costumes-unlockable-in-revelations",
+          "image": "https://cdn.capcom-unity.com/capcom-unity.com/user/brelston/resident_evil_revelations/e34a5d4b4d93ec995377d51100682535.jpg?v=86850",
+          "role": "Official Capcom announcement dated 2013-05-14 and its complete promotional model render, from hat to both boot soles. Low source resolution, not a gameplay capture.",
+          "sha256": "5c6d453f6e0fdc0ef5eee326a42d1e4bf0cde9dc7654e53e50f3875fbab3fdac"
+        },
+        {
+          "page": "https://steamcommunity.com/sharedfiles/filedetails/?id=149010776",
+          "image": "https://steamuserimages-a.akamaihd.net/ugc/615020259395711679/E30616F21B651C47A7FE6863CA0F679195972093/",
+          "role": "Native PC Revelations Raid Mode character menu, hosted by a user guide. Confirms the same shipped costume, color placements and side-specific gear; the UI partly overlays the lower footwear.",
+          "sha256": "186310c69396722a76022fc32ca0bd11897b6b7d41da53b458313c1f1efb8f0d"
+        }
+      ],
+      "notes": [
+        "Costume Pirate du mode Raid de Revelations HD (2013), appuyé par le rendu Capcom entier et le menu natif PC.",
+        "Le rendu officiel entier mesure seulement 193×450 ; la version haute définition liée anciennement est inaccessible. Les broderies et détails du visage reconstruits ne sont pas certifiés.",
+        "La pose et les accessoires suivent le rendu entier : perroquet et cache-œil du côté gauche anatomique, sans miroir.",
+        "Une pose statique de présentation ne constitue pas un jeu d’animations de combat.",
+        "Revue indépendante : cache-œil et perroquet du bon côté, main haute, arme basse, sangles de cuisse, pan de ceinture, jupe et bottes cohérents ; compositions alpha claire/sombre sans fond opaque massif."
+      ],
+      "prompt": "Use case: identity-preserve. Create a single complete transparent PNG sprite of the adult fictional character Jill Valentine in the official Pirate costume from the HD console/PC edition of Resident Evil Revelations (2013), Raid Mode. Follow the attached full-body Capcom promotional model render for the complete three-quarter silhouette, stance, proportions and accessories. Use the attached native PC Raid Mode character menu as a second check of the shipped costume's colors and asymmetric details. Preserve the observed red-and-gold pirate hat, dark eyepatch and curled dark hair, yellow-and-blue parrot on the correct shoulder, blue cropped bodice with gold trim, cream/red striped puff sleeves, layered short blue/red skirt with pale frill, dark belt with gold fittings, thigh straps, gloves, visible holstered gear and long blue-green belt ties, and high blue boots with broad red-and-gold cuffs. Keep the whole hat, parrot, hands, side accessories and both boot soles visible with generous transparent margins; no mirroring. Reproduce the source pose without redesign or extra weapons, invented insignia, added jewelry, text or scenery. Remove the white background and the native UI. One static figure only. The official raster is low resolution; reconstruct carefully without claiming unobserved microdetail is verified. This is a source-guided production candidate, not an extracted game frame, native animation or canonical 1:1 certification. Preserve the realistic shipped in-game finish without added glamour or extra gloss. Intended portrait framing 1536x2304; generous clear transparent margins. Follow IMAGE1's exact pose. The eyepatch and parrot are both on her anatomical left, image-right in this view. Preserve the existing lowered handgun and curved saber/belt accessories exactly where visible; do not add another weapon.",
+      "attempt": "initial",
+      "generated": true,
+      "selected": true,
+      "output_hint": "Generated images are saved to /workspace/scratch/310aab2e7385/generated_images as /workspace/scratch/310aab2e7385/generated_images/exec-58e9d503-8286-47a3-8565-c3352182beec.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "outputPath": "/workspace/scratch/310aab2e7385/generated_images/exec-58e9d503-8286-47a3-8565-c3352182beec.png",
+      "assetPath": "modules/rec-content-v29/assets/jill_rev1_pirate_v29.png",
+      "outputFileMetadata": {
+        "id": "jill_rev1_pirate_v29",
+        "bytes": 1779603,
+        "sha256": "e81c8ab23f705728a30b8e7e4d1c90fb4f3760bbbfa5cb415de2b38e8a9183ca",
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          254
+        ]
+      },
+      "selectionReason": "Revue indépendante favorable : pose, accessoires asymétriques et transparence vérifiés ; les microdétails de la référence193×450 restent reconstruits."
+    },
+    {
+      "id": "resistance_abandoned_park_mannequin_workshop_v29",
+      "identityId": "resistance-abandoned-park-mannequin-workshop",
+      "kind": "stage",
+      "label": "Abandoned Park — atelier de mannequins",
+      "person": null,
+      "costume": null,
+      "edition": "Resident Evil Resistance (2020), vue environnementale officielle de présentation publiée le 12 février 2020, avant sortie commerciale. Plateforme et build précis non établis.",
+      "view": "Caméra officielle en plongée sur l’atelier, présentation du 12 février 2020",
+      "references": [
+        "/workspace/scratch/310aab2e7385/v29-stage-references/resistance_abandoned_park_capcom_002.jpg"
+      ],
+      "sources": [
+        {
+          "page": "https://www.capcomfrance.fr/masterminds/",
+          "image": "https://www.capcomfrance.fr/wp-content/uploads/2020/02/RE-Resistance-Abandoned-park_002.jpg",
+          "role": "Caméra maîtresse, publication officielle Capcom France ; 3840x2160 complet.",
+          "sha256": "28855024b8f7c2baffdfed81c863fa1747639fbabf54ca3ca6ce94c18c870f16"
+        },
+        {
+          "page": "https://www.gematsu.com/gallery/resident-evil-resistance/february-12-2020",
+          "image": "https://www.gematsu.com/wp-content/uploads/2020/02/zp-264608_Resident-Evil-Resistance_2020_02-12-20_002.jpg",
+          "role": "Reprise du même cadrage de presse en 1920x1080 ; corroboration de publication, PAS seconde caméra ni reconstruction indépendante.",
+          "sha256": "43f2d066c62070e6e211155d5b887d6fa2f0a8f0ae9966ce4d486a4dda2c3274"
+        }
+      ],
+      "notes": [
+        "Vue officielle publiée avant sortie ; plateforme, build commercial et numéro d’Area non établis.",
+        "Tous les mannequins, bustes et membres visibles sont des accessoires inertes du décor, conservés dans le cadrage d’origine.",
+        "Aucun acteur ni HUD à retirer ; l’encombrement et les occultations restent présents.",
+        "La reprise Gematsu montre la même caméra ; elle ne révèle ni dos d’objet ni hors-champ. Aucun plan de duel, collision ou parallaxe n’est certifié.",
+        "Revue indépendante : groupes majeurs de mannequins et mobilier conservés ; petits membres, outils, plis de bâche, reflets du plancher et ombres locales réinterprétés. L’inventaire unitaire exact de tous les accessoires n’est pas certifié."
+      ],
+      "prompt": "Use case: identity-preserve. Create one opaque environment plate for Resident Evil Combat using ONLY the attached official Resident Evil Resistance Abandoned Park mannequin workshop screenshot published by Capcom on 12 February 2020. Preserve the exact full 16:9 frame, elevated oblique camera, perspective, every visible prop group, lighting and material colors. This image has no player and no HUD. ALL mannequins, torsos, detached heads and limbs are inert plastic display props: retain them in their source positions, with no removal, new living people, blood or monsters. Preserve the metal shelves and storage bins on the left, wheeled mesh cages at the back, dark suspended mechanical assemblies overhead, cables and pipes, right workbench and cutting mat/tools, right brick wall with pinned papers and fire-extinguisher sign, central translucent hanging plastic sheets, wood plank floor, yellow/black boundary stripe, loose floor cables and tubes. Retain the source's cool diffuse light, deep shadows, visible sheet transparency, clutter and natural surface occlusions. Keep all source framing and geometry; no lateral combat camera, widened room, cleared fighting lane, new furniture, merged adjacent room, added Egyptian statue or electric chair, dramatic relighting, warm tint, fog, text overlays or borders. Preserve rather than sharpen/reinterpret tiny illegible labels. Landscape16:9 opaque RGB PNG; no transparency. Source is the pre-release Abandoned Park workshop, not a later Bemusement Park variant.",
+      "attempt": "initial",
+      "generated": true,
+      "selected": true,
+      "output_hint": "Generated images are saved to /workspace/scratch/310aab2e7385/generated_images as /workspace/scratch/310aab2e7385/generated_images/exec-d40f41fd-915c-4687-adc3-20597a6c90d9.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "outputPath": "/workspace/scratch/310aab2e7385/generated_images/exec-d40f41fd-915c-4687-adc3-20597a6c90d9.png",
+      "assetPath": "modules/rec-content-v29/assets/resistance_abandoned_park_mannequin_workshop_v29.png",
+      "outputFileMetadata": {
+        "id": "resistance_abandoned_park_mannequin_workshop_v29",
+        "bytes": 2247998,
+        "sha256": "4dd43c5079084cae05dc1e34601484166a38a759eca130e7906ee1eb93b88c71",
+        "width": 1672,
+        "height": 941,
+        "mode": "RGB",
+        "alphaRange": [
+          255,
+          255
+        ]
+      },
+      "selectionReason": "Retenu comme candidat statique guidé par source après revue visuelle indépendante, avec les réserves explicites des notes. Aucune certification1:1, frame native, animation ou admission au combat."
+    },
+    {
+      "id": "re0hd_church_altar_v29",
+      "identityId": "re0hd-church-altar",
+      "kind": "stage",
+      "label": "RE0 HD — autel de l’église",
+      "person": null,
+      "costume": null,
+      "edition": "Resident Evil 0 HD Remaster (2016), capture promotionnelle officielle publiée sur Steam ; plateforme de réalisation non précisée.",
+      "view": "Caméra oblique officielle du remaster HD vers l’autel",
+      "references": [
+        "/workspace/scratch/310aab2e7385/v29-stage-references/re0hd_church_altar_steam.jpg"
+      ],
+      "sources": [
+        {
+          "page": "https://store.steampowered.com/app/339340/Resident_Evil_0/",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_bb0c7e991eb99cbbae1b88f7cf7ac591944d3acb.1920x1080.jpg?t=1768953920",
+          "role": "Caméra maîtresse officielle HD, 1920x1080 complet, HUD absent.",
+          "sha256": "533e74a03cc475355babf2826e3cc76c82e0ebff231d98225833667a3bf3f7dc"
+        },
+        {
+          "page": "https://www.faxagate.com/en/gaming/resident-evil-0-walkthrough-3-laboratory",
+          "image": "https://www.faxagate.com/resources/-/gaming/resident-evil-0-walkthrough/3-laboratory/3.webp",
+          "role": "Vue native de la porte latérale dans la même église avec carte/flèche éditoriales ; contexte et matériaux seulement, pas les pixels masqués de l’autel. Édition/plateforme non précisées.",
+          "sha256": "32ca8cea3a58df2f1026d6ca283ef5d02f1486d8db004d2931eddb26f8151508"
+        }
+      ],
+      "notes": [
+        "La référence officielle du remaster HD 2016 conserve la caméra oblique, les bancs, l’autel et les marches.",
+        "Rebecca, son équipement et son ombre propre sont retirés ; les surfaces qu’elle masquait sont reconstruites et non certifiées par une autre caméra.",
+        "Statues, personnages du tableau et bougies sont des éléments du décor, conservés.",
+        "La vue latérale de contexte ne révèle pas les pixels masqués du master ; aucune entrée de stage, collision ni plan de duel n’est validé.",
+        "Revue indépendante : autel, figures sculptées/peintes, candélabres, marches et bancs conservés ; traits des figures, veinage du marbre, motifs du sol, petites moulures et reflets dorés redessinés.",
+        "Le panneau du soubassement, les marches et le sol derrière Rebecca sont des complétions générées. L’éclairage est plus net et contrasté que la capture native."
+      ],
+      "prompt": "Use case: identity-preserve. Edit the attached official Resident Evil 0 HD Remaster (2016) church altar screenshot into a single opaque environment plate for Resident Evil Combat. Retain exactly the full source 16:9 frame, oblique camera, perspective, architecture, furnishings, material colors and lighting. Remove ONLY Rebecca Chambers, the equipment she is carrying and her own cast shadow, then minimally reconstruct the small altar-base, stair and floor regions she occludes by continuing adjacent visible patterns. Keep every statue, all depicted figures inside the religious painting, the painting frame and gold rays, golden/marble altar, candelabra and candles, small side statues, large lateral statues, molded columns, polygonal marble steps, large right column, right pews and the partial foreground-left pew, and patterned ochre tile/mosaic floor. Preserve warm golden highlights on the altar and the darker side aisles and benches without invented rays, smoke, stained-glass colors, extra candles or added flames. Do not remove statue figures as if they were actors. No new boss or person, no HUD, arrows, map, title or border. Do not widen the nave, flatten steps, move benches, create a fight lane or merge another camera; do not substitute GameCube/TRIAL backgrounds or the RE6 Tall Oaks cathedral. Landscape16:9 opaque RGB PNG. Pixels previously hidden by Rebecca are a limited reconstruction, not recovered native pixels.",
+      "attempt": "initial",
+      "generated": true,
+      "selected": true,
+      "output_hint": "Generated images are saved to /workspace/scratch/310aab2e7385/generated_images as /workspace/scratch/310aab2e7385/generated_images/exec-f19667f8-412f-48ce-b90c-079a53f2d41b.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "outputPath": "/workspace/scratch/310aab2e7385/generated_images/exec-f19667f8-412f-48ce-b90c-079a53f2d41b.png",
+      "assetPath": "modules/rec-content-v29/assets/re0hd_church_altar_v29.png",
+      "outputFileMetadata": {
+        "id": "re0hd_church_altar_v29",
+        "bytes": 2759058,
+        "sha256": "096224ea1752c9ff8833a1f926a3c7d4944b39a964aa3f7efc2c238f7e83aee7",
+        "width": 1672,
+        "height": 941,
+        "mode": "RGB",
+        "alphaRange": [
+          255,
+          255
+        ]
+      },
+      "selectionReason": "Retenu comme candidat statique guidé par source après revue visuelle indépendante, avec les réserves explicites des notes. Aucune certification1:1, frame native, animation ou admission au combat."
+    }
+  ],
+  "counts": {
+    "generationAttempts": 10,
+    "generatedOutputs": 10,
+    "selectedOutputs": 9,
+    "refusedAttempts": 0,
+    "rejectedGeneratedOutputs": 1,
+    "pendingReviewOutputs": 0
+  },
+  "recordScope": "Exact prompts and actual reference paths used for generation. selected controls delivery independently of generation success. All original outputs retain their bytes. Barry initial was rejected for blended camera/pose and is retained as a historical attempt only; the corrected PNG passed an independent visual review with explicit remaining limits.",
+  "refusals": [],
+  "blocked": [],
+  "status": "reviewed_static_candidates_with_open_limits"
+}

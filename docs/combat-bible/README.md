@@ -256,3 +256,30 @@ Le suivi publie pour chaque catégorie le prévu, documenté, produit, contrôl�
 Lire [AGENTS.md](../../AGENTS.md), [GAMEDEV_GUIDANCE](../GAMEDEV_GUIDANCE.md), [application R32](../GAMEDEV_APPLIED_R32.md), [livraison R31](../R31_DELIVERY.md), [suivi R31](../FIDELITE_R31.md) et [suivi R34](../FIDELITE_R34.md) avant toute modification du runtime. Les guides amont `create-game-assets` et `game-ui-ux` de la révision `19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9` ont été lus pour organiser cette application ; leurs exemples d'autres moteurs ne sont pas copiés dans le jeu.
 
 Les originaux intégrés et la matrice rendent la demande vérifiable. La fidélité globale 1:1, toutes les animations, une campagne complète, le tag complet et une liaison de soutien réelle restent des objectifs avec des critères propres ; ce dossier n'en déclare pas la réalisation.
+
+## 13. Audit de couverture — 15 décembre 2026
+
+Registres complémentaires :
+
+- [INVENTAIRE_COUVERTURE_20261215](INVENTAIRE_COUVERTURE_20261215.md)
+- [RECONCILIATION_MEDIAS_V27_V31](RECONCILIATION_MEDIAS_V27_V31.md)
+- [REGISTRE_BESOINS_HISTORIQUES_V22](REGISTRE_BESOINS_HISTORIQUES_V22.md)
+- [EXTENSION_PERIMETRE_CANONIQUE](EXTENSION_PERIMETRE_CANONIQUE.md)
+- [AUDIT_COUVERTURE_PAR_EPISODE](AUDIT_COUVERTURE_PAR_EPISODE.md)
+- [ANNEXE_EPISODES_ET_ACTIONS](ANNEXE_EPISODES_ET_ACTIONS.md)
+- [AUDIT_COSTUMES_PROJECTILES_DETAIL](AUDIT_COSTUMES_PROJECTILES_DETAIL.md)
+- [AUDIT_ARMES_EQUIPEMENTS](AUDIT_ARMES_EQUIPEMENTS.md)
+- [AUDIT_BOSS_FORMES_RENCONTRES](AUDIT_BOSS_FORMES_RENCONTRES.md)
+- [AUDIT_VEHICULES_MECHAS](AUDIT_VEHICULES_MECHAS.md)
+- [AUDIT_DLC_SPINOFFS_EDITIONS](AUDIT_DLC_SPINOFFS_EDITIONS.md)
+- [AUDIT_FINISHERS_CINEMATIQUES](AUDIT_FINISHERS_CINEMATIQUES.md)
+- [AUDIT_OBJETS_PIEGES_INTERACTIONS](AUDIT_OBJETS_PIEGES_INTERACTIONS.md)
+- [AUDIT_ANIMATIONS_VFX_SFX](AUDIT_ANIMATIONS_VFX_SFX.md)
+- [AUDIT_STAGES_SOUS_ZONES](AUDIT_STAGES_SOUS_ZONES.md)
+- [EXTENSION_ORIGINALE_CORRIDOR_QUARANTAINE](EXTENSION_ORIGINALE_CORRIDOR_QUARANTAINE.md)
+
+Les états historiques ne prouvent pas les absences actuelles. Les 20 anciens boss manquants sont présents dans le roster ; fidélité, animations et intégration des nouveaux médias restent à qualifier.
+
+### Matrice consolidée
+
+- [MATRICE_IDENTITES_PRODUCTION](MATRICE_IDENTITES_PRODUCTION.md) : 389 identifiants uniques, 19 groupes, aucun recouvrement exact entre les 115 principaux et les 274 dossiers annexes. Requiem : 27 dossiers (22 expérimentaux et 5 contextuels). Les chemins déclarés ne certifient pas les fichiers.

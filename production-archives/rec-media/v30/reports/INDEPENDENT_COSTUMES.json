@@ -1,0 +1,531 @@
+{
+  "schema": "rec.v30.costume-visual-review/1",
+  "reviewer": "qa_integration",
+  "date": "2026-12-14",
+  "baseline": "f88039ba694183bc371a6550839e128402fea681",
+  "status": "Final: three selected static costume candidates independently reviewed; initial Parker excluded for insufficient framing, corrected output selected with explicit residual/source limits.",
+  "method": {
+    "pixelDecode": "Pillow 13.0.0 read-only RGBA decode",
+    "composition": "@napi-rs/canvas composites of decoded RGBA on dark/light backgrounds. Complete generated images retain their real aspect ratio. Separately labelled detail crops are QA artifacts only.",
+    "backgrounds": [
+      "#171c25",
+      "#f1f3f5"
+    ],
+    "originalFilesModified": false,
+    "browserExecution": false,
+    "alphaThresholdUsedForVisibleBounds": 128
+  },
+  "assets": [
+    {
+      "id": "chris_rev1_sailor_v30",
+      "person": "Chris Redfield",
+      "edition": "Resident Evil Revelations HD (PC, 2013)",
+      "costume": "Sailor",
+      "path": "modules/rec-content-v30/assets/chris_rev1_sailor_v30.png",
+      "sha256": "a0679c0eff2c04cb3c67c318939716fdc5220ae7f2197b961155708802436891",
+      "bytes": 1855828,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pngDecoded": true,
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 1073606,
+        "boundsByThreshold": {
+          "1": [
+            0,
+            0,
+            1016,
+            1536
+          ],
+          "16": [
+            169,
+            12,
+            817,
+            1527
+          ],
+          "128": [
+            169,
+            12,
+            816,
+            1526
+          ],
+          "250": [
+            171,
+            14,
+            815,
+            1525
+          ]
+        },
+        "visibleMarginsAt128": {
+          "left": 169,
+          "top": 12,
+          "right": 208,
+          "bottom": 10
+        },
+        "edgeMax": {
+          "top": 1,
+          "bottom": 2,
+          "left": 1,
+          "right": 0
+        },
+        "edgePixelsAt128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "allFourEdgesTransparent": false
+      },
+      "sourceReferences": [
+        {
+          "page": "https://steamcommunity.com/sharedfiles/filedetails/?id=149010776",
+          "image": "https://images.steamusercontent.com/ugc/615019541106711724/6003470CB7F31044D059CA19F2DD60C95830C450/",
+          "local": "/workspace/scratch/310aab2e7385/v30-costume-references/chris-rev1-sailor-native-pc.jpg",
+          "role": "Native PC Raid Mode menu, selected Sailor outfit. Sole pose authority; full silhouette, translucent level bar partly covers ankles and shoes.",
+          "width": 1680,
+          "height": 1050,
+          "bytes": 207336,
+          "sha256": "3c2e95bc7af6b458efbb7294f09520fbfd029d164e322644f2c01a1c846f82d3",
+          "inspected": true
+        },
+        {
+          "page": "https://news.capcomusa.com/lets/browse/pirate-jill-and-chris-ninja-keith-costumes-unlockable-in-revelations",
+          "image": "https://cdn.capcom-unity.com/capcom-unity.com/user/brelston/resident_evil_revelations/4b72f6e57abc0520648155c98314d666.jpg?v=164700",
+          "local": "/workspace/scratch/310aab2e7385/v30-costume-references/chris-rev1-sailor-capcom.jpg",
+          "role": "Publisher full-body promotional render from May 2013. Costume corroboration only, not a second pose authority; foot rests on an Ooze.",
+          "width": 366,
+          "height": 450,
+          "bytes": 61281,
+          "sha256": "ecaef29ab57f4142ded126a753ce4fa9f5b464fceb0a630babd493c95df2876d",
+          "inspected": true
+        },
+        {
+          "page": "https://news.capcomusa.com/2017/08/23/the-weird-and-wild-raid-mode-costumes-of-resident-evil-revelations/",
+          "role": "Publisher explicitly calls this outfit Sailor; 2017 re-release article corroborates the 2013 costume name, not a replacement edition reference."
+        }
+      ],
+      "sourceFilesIndependentlyInspectedWithViewImage": true,
+      "poseAuthority": "/workspace/scratch/310aab2e7385/v30-costume-references/chris-rev1-sailor-native-pc.jpg",
+      "reviewStatus": "selected_static_source_guided_candidate_with_limits",
+      "recommendedForSelection": true,
+      "selectionAuthority": "Root selected and copied this output; independent comparison confirms exact bytes.",
+      "hardStructuralDefectIdentified": false,
+      "opaqueBackgroundOrMassiveHaloObserved": false,
+      "observations": [
+        "Standing pose and source-side asymmetry retained from the native PC master: lowered pistol on image-left, opposite hand clenched, one foot forward.",
+        "Sailor cap, dark sunglasses, pipe, cropped pale shirt with blue collar/tie, short buttoned shorts, belt, white gloves and both complete pale shoes are present.",
+        "Real alpha compositing on dark and light backgrounds shows a complete closed silhouette, no opaque rectangle and no massive color halo. Hidden RGB visible in the raw preview is not an opaque backdrop.",
+        "Measured visible margins at alpha128 are left 169 / top 12 / right 208 / bottom 10; no visible edge contact at that threshold."
+      ],
+      "limits": [
+        "The native level bar obscures small ankle/shoe surfaces, reconstructed in the output.",
+        "Face, tattoo/insignia details, materials and lighting are generated interpretations of a limited-resolution game image.",
+        "Presentation of one still only; no native animation, fighter admission or canonical 1:1 certification."
+      ],
+      "comparisons": [
+        {
+          "path": "/workspace/scratch/310aab2e7385/qa-v30/costumes/chris-sailor-dark-light.png",
+          "sha256": "98c2f7fcded3842640694beccc386c3b2e8d405fae3ba7e8efd152f42b010265",
+          "kind": "whole-PNG alpha composition",
+          "inspectedWithViewImage": true,
+          "sourcePixelsModified": false,
+          "browserExecution": false
+        }
+      ],
+      "sourcePNGModifiedByReviewer": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false,
+      "originalGeneratedImage": "/workspace/scratch/310aab2e7385/generated_images/exec-fd280275-3ea8-4d1d-bbfd-0ad492670202.png",
+      "runtimePath": "modules/rec-content-v30/assets/chris_rev1_sailor_v30.png",
+      "selectedForRuntime": true,
+      "runtimeCopyByteIdentical": true
+    },
+    {
+      "id": "keith_rev1_ninja_v30",
+      "person": "Keith Lumley",
+      "edition": "Resident Evil Revelations HD (console/PC, 2013)",
+      "costume": "Ninja",
+      "path": "modules/rec-content-v30/assets/keith_rev1_ninja_v30.png",
+      "sha256": "337d263be9c2a4ae89060afa7b1ffa0dab38fafb5b646cda09c72c0bc53080e3",
+      "bytes": 1522857,
+      "dimensions": [
+        1026,
+        1533
+      ],
+      "mode": "RGBA",
+      "pngDecoded": true,
+      "alpha": {
+        "extrema": [
+          0,
+          255
+        ],
+        "transparentPixels": 895045,
+        "boundsByThreshold": {
+          "1": [
+            0,
+            15,
+            1012,
+            1533
+          ],
+          "16": [
+            35,
+            21,
+            1006,
+            1524
+          ],
+          "128": [
+            36,
+            22,
+            1005,
+            1523
+          ],
+          "250": [
+            37,
+            27,
+            1004,
+            1522
+          ]
+        },
+        "visibleMarginsAt128": {
+          "left": 36,
+          "top": 22,
+          "right": 21,
+          "bottom": 10
+        },
+        "edgeMax": {
+          "top": 0,
+          "bottom": 3,
+          "left": 1,
+          "right": 0
+        },
+        "edgePixelsAt128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "allFourEdgesTransparent": false
+      },
+      "sourceReferences": [
+        {
+          "page": "https://news.capcomusa.com/lets/browse/pirate-jill-and-chris-ninja-keith-costumes-unlockable-in-revelations",
+          "image": "https://cdn.capcom-unity.com/capcom-unity.com/user/brelston/resident_evil_revelations/6c3202ef3c654622af596511fd97983e.jpg?v=135450",
+          "local": "/workspace/scratch/310aab2e7385/v30-costume-references/keith-rev1-ninja-capcom.jpg",
+          "role": "Publisher full-body promotional render from May 2013. Sole pose authority including raised sword, hands, shoes and back scabbard; 450px high.",
+          "width": 301,
+          "height": 450,
+          "bytes": 35385,
+          "sha256": "9b07c7955778ad8f3d591e7a1bea23bb70ba2d4061538f4c6266b33586689849",
+          "inspected": true
+        },
+        {
+          "page": "https://steamcommunity.com/sharedfiles/filedetails/?id=149010776",
+          "image": "https://images.steamusercontent.com/ugc/615020259942013855/5F38A587E8389317AAF682976A7A02921F051038/",
+          "local": "/workspace/scratch/310aab2e7385/v30-costume-references/keith-rev1-ninja-native-pc.jpg",
+          "role": "Native PC Raid Mode menu, selected Ninja outfit. Costume corroboration only; dark lighting and translucent level bar partly obscure foot detail.",
+          "width": 1280,
+          "height": 720,
+          "bytes": 280318,
+          "sha256": "1f0b859fcd85e93efc9380290b4ade89020a9035b593c38511a193189a313315",
+          "inspected": true
+        },
+        {
+          "page": "https://news.capcomusa.com/2017/08/23/the-weird-and-wild-raid-mode-costumes-of-resident-evil-revelations/",
+          "role": "Publisher explicitly names Ninja and confirms it as a third Keith costume. The 2013 announcement establishes the console/PC HD incarnation."
+        }
+      ],
+      "sourceFilesIndependentlyInspectedWithViewImage": true,
+      "poseAuthority": "/workspace/scratch/310aab2e7385/v30-costume-references/keith-rev1-ninja-capcom.jpg",
+      "reviewStatus": "selected_static_source_guided_candidate_with_limits",
+      "recommendedForSelection": true,
+      "selectionAuthority": "Root selected and copied this output; independent comparison confirms exact bytes.",
+      "hardStructuralDefectIdentified": false,
+      "opaqueBackgroundOrMassiveHaloObserved": false,
+      "observations": [
+        "Wide-legged promotional stance, raised sword, spread opposite gloved hand, back scabbard, cap, bare torso, rope belt and both complete shoes retained.",
+        "The apparent right-side clipping in the raw preview is not present in the real alpha silhouette: the right trouser contour closes inside the frame.",
+        "Actual dimensions are 1026×1533, not assumed 1024×1536. At alpha128 the bounds are [36,22,1005,1523], leaving 21 px at right and 10 px at bottom. No outer-edge pixel has alpha 16 or above; measured residual alpha reaches 3 on the bottom edge and 1 on the left edge.",
+        "Dark/light composition and an enlarged right-contour view show no massive fringe or opaque background."
+      ],
+      "limits": [
+        "The sole pose reference is the 301×450 Capcom promotional render. The native menu image only corroborates the costume.",
+        "Tattoo motifs, small necklace/cap marks, trouser decoration, hair and material microdetail are reconstructed; exact high-resolution canonical motifs are not certified.",
+        "No complete combat animation or fighter admission is established."
+      ],
+      "comparisons": [
+        {
+          "path": "/workspace/scratch/310aab2e7385/qa-v30/costumes/keith-initial-dark-light.png",
+          "sha256": "beee209498c79ef2e176a1113c966f119268c261e473ee057eb94cd117e6339b",
+          "kind": "whole-PNG alpha composition",
+          "inspectedWithViewImage": true,
+          "sourcePixelsModified": false,
+          "browserExecution": false
+        },
+        {
+          "path": "/workspace/scratch/310aab2e7385/qa-v30/costumes/keith-initial-right-detail.png",
+          "sha256": "681ac98f40e16c09cb1f0351a0ff28fff710b2cef0eef9f250d161097c1ebff8",
+          "kind": "QA-only enlarged crop of right contour; runtime image remains whole",
+          "inspectedWithViewImage": true,
+          "sourcePixelsModified": false,
+          "browserExecution": false
+        }
+      ],
+      "sourcePNGModifiedByReviewer": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false,
+      "originalGeneratedImage": "/workspace/scratch/310aab2e7385/generated_images/exec-8bbfa482-d8b1-4e3c-aa75-92207f6c05be.png",
+      "runtimePath": "modules/rec-content-v30/assets/keith_rev1_ninja_v30.png",
+      "selectedForRuntime": true,
+      "runtimeCopyByteIdentical": true
+    },
+    {
+      "id": "parker_rev1_fbc_v30",
+      "person": "Parker Luciani",
+      "edition": "Resident Evil Revelations HD (PC, 2013)",
+      "costume": "FBC uniform",
+      "path": "modules/rec-content-v30/assets/parker_rev1_fbc_v30.png",
+      "sha256": "10500365a3902b9c2eb8193b3d2606e5fdcf94d1ef65f3ada437f34ad45a325d",
+      "bytes": 1468343,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pngDecoded": true,
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 1227348,
+        "boundsByThreshold": {
+          "1": [
+            25,
+            103,
+            968,
+            1472
+          ],
+          "16": [
+            263,
+            130,
+            806,
+            1402
+          ],
+          "128": [
+            264,
+            131,
+            806,
+            1402
+          ],
+          "250": [
+            266,
+            135,
+            804,
+            1401
+          ]
+        },
+        "visibleMarginsAt128": {
+          "left": 264,
+          "top": 131,
+          "right": 218,
+          "bottom": 134
+        },
+        "edgeMax": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "edgePixelsAt128": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        },
+        "allFourEdgesTransparent": true
+      },
+      "sourceReferences": [
+        {
+          "page": "https://steamcommunity.com/sharedfiles/filedetails/?id=149010776",
+          "image": "https://images.steamusercontent.com/ugc/615020259150338593/ED84EFCAFE3D971180685BE95438910CE11C7665/",
+          "local": "/workspace/scratch/310aab2e7385/v30-costume-references/parker-rev1-fbc-native-pc.jpg",
+          "role": "Native PC Raid Mode menu, third Parker outfit selected (FBC uniform). Sole pose authority; full figure and shotgun, lower legs partly behind level bar.",
+          "width": 1280,
+          "height": 720,
+          "bytes": 129674,
+          "sha256": "c82ae5c820b3766bf8aec2084112fac85b968cd33ffc95ee8aeb1a41392af613",
+          "inspected": true
+        },
+        {
+          "page": "https://game.capcom.com/residentevil/en/news_topics-201508201100.html",
+          "role": "Capcom Resident Evil Portal (20 August 2015) explicitly identifies Parker wearing FBC and BSAA uniforms in Revelations; FBC is the supported descriptive name."
+        }
+      ],
+      "sourceFilesIndependentlyInspectedWithViewImage": true,
+      "poseAuthority": "/workspace/scratch/310aab2e7385/v30-costume-references/parker-rev1-fbc-native-pc.jpg",
+      "reviewStatus": "selected_static_source_guided_candidate_with_limits",
+      "recommendedForSelection": true,
+      "selectionAuthority": "Root selected and copied this output; independent comparison confirms exact bytes.",
+      "hardStructuralDefectIdentified": false,
+      "opaqueBackgroundOrMassiveHaloObserved": false,
+      "observations": [
+        "The correction provides clear transparent margin around the entire gun and both shoes: alpha128 margins left 264 / top 131 / right 218 / bottom 134; all outer-edge alpha values are 0.",
+        "Native standing pose, shotgun upright on image-left, lowered opposite hand, heavy build, vest/webbing, thigh equipment, image-right arm band and chest badge are retained.",
+        "The corrected image was compared against the initial generated image and native PC master. No pose mix or major side-specific accessory relocation was identified.",
+        "The edit contains small redraws of facial/skin detail, badge and cloth folds/material appearance. It is not a byte-identical canvas-padding operation.",
+        "Real dark/light alpha compositions show no opaque rectangle or massive halo. Entire weapon and shoe contours are visible."
+      ],
+      "limits": [
+        "FBC uniform is the supported descriptive name; Vintage is only a community alias.",
+        "Native menu source partly obscures lower legs/shoes behind its translucent level bar. Badge lettering and fine surface detail remain unresolved in the source.",
+        "The corrected result remains a generated reconstruction, with residual facial/material differences and no certified 1:1 identity."
+      ],
+      "comparisons": [
+        {
+          "path": "/workspace/scratch/310aab2e7385/qa-v30/costumes/parker-corrected-dark-light.png",
+          "sha256": "241beb72e940134f7a7634f7ebe33458def362124ba66a7e0c315f8eeb94710f",
+          "kind": "whole-PNG alpha composition",
+          "inspectedWithViewImage": true,
+          "sourcePixelsModified": false,
+          "browserExecution": false
+        },
+        {
+          "path": "/workspace/scratch/310aab2e7385/qa-v30/costumes/parker-original-corrected-detail.png",
+          "sha256": "5b17a84ae3d69e634e83da24abe969ceae2dc1c18f0e5a8578f214e0675f40e8",
+          "kind": "QA-only face/cloth comparison crops; source PNGs unchanged",
+          "inspectedWithViewImage": true,
+          "sourcePixelsModified": false,
+          "browserExecution": false
+        }
+      ],
+      "sourcePNGModifiedByReviewer": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false,
+      "originalGeneratedImage": "/workspace/scratch/310aab2e7385/generated_images/exec-716a68ae-5e43-45c8-b791-bd6421321e54.png",
+      "runtimePath": "modules/rec-content-v30/assets/parker_rev1_fbc_v30.png",
+      "selectedForRuntime": true,
+      "runtimeCopyByteIdentical": true
+    }
+  ],
+  "rejectedAttempts": [
+    {
+      "path": "/workspace/scratch/310aab2e7385/generated_images/exec-fa9843e2-fd42-4959-b708-5d9392777911.png",
+      "sha256": "110225ac7850ddc2342b90f93e158b9b19c2a8207e95e3c9db204e79f4d07f99",
+      "bytes": 1648520,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "pngDecoded": true,
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 1083337,
+        "boundsByThreshold": {
+          "1": [
+            31,
+            0,
+            1010,
+            1536
+          ],
+          "16": [
+            231,
+            1,
+            876,
+            1536
+          ],
+          "128": [
+            232,
+            2,
+            876,
+            1536
+          ],
+          "250": [
+            234,
+            7,
+            875,
+            1535
+          ]
+        },
+        "visibleMarginsAt128": {
+          "left": 232,
+          "top": 2,
+          "right": 148,
+          "bottom": 0
+        },
+        "edgeMax": {
+          "top": 10,
+          "bottom": 132,
+          "left": 0,
+          "right": 0
+        },
+        "edgePixelsAt128": {
+          "top": 0,
+          "bottom": 1,
+          "left": 0,
+          "right": 0
+        },
+        "allFourEdgesTransparent": false
+      },
+      "attemptId": "parker_rev1_fbc_v30_attempt_1",
+      "assetId": "parker_rev1_fbc_v30",
+      "reviewStatus": "rejected_insufficient_transparent_framing",
+      "recommendedForSelection": false,
+      "selectedForRuntime": false,
+      "hardStructuralDefectIdentified": false,
+      "opaqueBackgroundOrMassiveHaloObserved": false,
+      "reason": "The requested framing margin is absent at the lower shoe and only 2 px at the gun tip. A severed or amputated shoe is NOT asserted: its sole remains curved, with only 1 alpha≥128 pixel on the last row,32 alpha≥16 pixels and no alpha≥200 pixel. The framing was corrected through a separate generation.",
+      "comparisons": [
+        {
+          "path": "/workspace/scratch/310aab2e7385/qa-v30/costumes/parker-initial-dark-light.png",
+          "sha256": "1595d8107c0b0848607e1d4d8c003a4f40392235ed7bb7824da027297ee4158f",
+          "kind": "whole-PNG alpha composition",
+          "inspectedWithViewImage": true,
+          "sourcePixelsModified": false,
+          "browserExecution": false
+        },
+        {
+          "path": "/workspace/scratch/310aab2e7385/qa-v30/costumes/parker-initial-bottom-detail.png",
+          "sha256": "0b0b08dcd9bc4f531bf488ccab97ff209bdad23fbeacd6c2ea7d44115b944340",
+          "kind": "QA-only enlarged lower-shoe crop with original bottom boundary",
+          "inspectedWithViewImage": true,
+          "sourcePixelsModified": false,
+          "browserExecution": false
+        }
+      ],
+      "replacedBySHA256": "10500365a3902b9c2eb8193b3d2606e5fdcf94d1ef65f3ada437f34ad45a325d",
+      "originalPreserved": true,
+      "sourcePNGModifiedByReviewer": false
+    }
+  ],
+  "pending": [],
+  "limits": [
+    "This independent visual review is not an actual Chromium execution. The release workflow separately verifies PNG decoding, presentation and lifecycle.",
+    "A generated still is not an original extracted game frame, native animation proof, combat admission or global artistic 1:1 certification.",
+    "Source resolution and menu occlusion constrain the details that can be compared."
+  ],
+  "selectionSummary": {
+    "recommendedAssets": 3,
+    "rejectedAttempts": 1,
+    "canonicalFidelityCertified": false,
+    "combatAdmission": false,
+    "originalGameFrames": false,
+    "nativeAnimationCertified": false,
+    "selectedAssets": 3
+  }
+}

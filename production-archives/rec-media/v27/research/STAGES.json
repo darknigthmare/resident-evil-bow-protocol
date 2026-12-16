@@ -1,0 +1,748 @@
+{
+  "schema": "rec.stage-research.v27/1",
+  "created_on": "2026-12-14",
+  "head": "8d947856716af3bf7e87b3c01fbc5479d8880ed9",
+  "scope": "Recherche uniquement. Aucun pixel généré, aucun fichier runtime/Git modifié. Références tierces en cache scratch uniquement.",
+  "guides_read": [
+    "AGENTS.md",
+    "docs/GAMEDEV_GUIDANCE.md",
+    "docs/R34_SELECTION.md",
+    "docs/R34_DELIVERY.md",
+    "create-game-assets@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+    "camera-systems@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+    "level-design@19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9"
+  ],
+  "audit": {
+    "runtime_stage_count": 52,
+    "runtime_re0_stage_ids": [],
+    "runtime_rev2_stage_ids": [],
+    "bosses_without_episode_arena": [
+      "re0-proto-tyrant",
+      "re0-mimicry-marcus",
+      "rerev2-splasher",
+      "rerev2-ironhead"
+    ],
+    "current_fallback": {
+      "id": "nest",
+      "kind": "unresolved",
+      "label": "Arène de simulation inter-épisodes : le lieu de ce sujet reste à compléter."
+    },
+    "files_reviewed": [
+      {
+        "path": "production-archives/rec-media/v21/reports/stages.json",
+        "sha256": "f75e52ed677beabb9be401bce1334cf08044d95171fa4b61d2fda204013a3a9e"
+      },
+      {
+        "path": "production-archives/rec-media/v21/reports/stages_b.json",
+        "sha256": "b60e0edb78fb72fbc7352bfdda93f447d7550912506f7dd0023918425c438b08"
+      },
+      {
+        "path": "production-archives/rec-media/v22/reports/stages.json",
+        "sha256": "87b9d14f170c55fc933d4bb1679b5f2102e30e17e54f4ad954b3ef8968b8a955"
+      },
+      {
+        "path": "production-archives/rec-media/v22/reports/stages_extra.json",
+        "sha256": "3935892349095f676804574d9defa170fc5de0433bfc97225868e6cb029f97dc"
+      },
+      {
+        "path": "production-archives/rec-media/v22/reports/stage_target_audit.json",
+        "sha256": "834b45f0331c8683160930504309deade2c2719818d548b5b8ac43adc0e9eaea"
+      },
+      {
+        "path": "production-archives/rec-media/v22/inventory/INVENTAIRE_COMPLET_V22_20261124.json",
+        "sha256": "32adcbffef77053995cacd6d0b5fc5077ecb697851cf29922d395c655720dee0"
+      },
+      {
+        "path": "production-archives/rec-media/v23/WORK_QUEUE_V23.json",
+        "sha256": "a94044f6a8a5b571f703bd1da6bec66e5bd18b104ceff0615b52d95f0e23cdbf"
+      },
+      {
+        "path": "production-archives/rec-media/v24/stages/manifest.json",
+        "sha256": "eb24ff6cdc8a14ed6a4bfdb9a8d19cdfcafa22851f1a10f90e34ad9a66eb6698"
+      },
+      {
+        "path": "production-archives/rec-media/v24/WORK_QUEUE_V24.md",
+        "sha256": "dd1f43dec3937757a5c5b6c388b7cb1adf1d89cc55d6890513e19d306b59ad58"
+      },
+      {
+        "path": "production-archives/rec-media/v25/characters/inputs.json",
+        "sha256": "7aa88045a0bf842e2229b627b64eb66aed68bfcbd3cf9a2927d872743de2cde6"
+      },
+      {
+        "path": "data/roster.json",
+        "sha256": "e1aba741cea7e34ee653c0fc1d7c92b666182f03f2b00d5b72421c4c93ca1dc0"
+      },
+      {
+        "path": "modules/operations-v26/scenes.js",
+        "sha256": "4764fa29395e203652515642e03e777f9b6177b3511fbe9da345e86177e51693"
+      }
+    ],
+    "new_stage_scope": "Les deux lieux proposés sont absents des 52 IDs runtime et des masters de décors V21–V25 inspectés. V26 ne livre pas de décor. Les archives V3/V4 non récupérées empêchent une preuve historique exhaustive.",
+    "existing_assets_not_to_regenerate": [
+      {
+        "asset_id": "REC_STAGE_RE0HD_ECLIPTIC_EXPRESS_MASTER_V22_01",
+        "path": "production-archives/rec-media/v22/assets/REC_STAGE_RE0HD_ECLIPTIC_EXPRESS_MASTER_V22_01.png",
+        "edition": "Resident Evil Zero HD Remaster (2016)",
+        "area": "Voiture de voyageurs, pas voiture-restaurant de Mimicry Marcus",
+        "sha256": "7d03cf44ec1c896b792c20bce688f62f8fff8536b52fecde77e1e5b1a4662081",
+        "engine_import": false,
+        "canonical_fidelity_certified": false,
+        "limitation": "La revue V22 dit explicitement que les sièges ont été redisposés derrière une piste horizontale."
+      },
+      {
+        "asset_id": "REC_STAGE_REV2_DETENTION_CENTER_MASTER_V22_01",
+        "path": "production-archives/rec-media/v22/assets/REC_STAGE_REV2_DETENTION_CENTER_MASTER_V22_01.png",
+        "edition": "Resident Evil Revelations 2 (2015), Episode 1, capture PS4",
+        "area": "Coursive des cellules du centre de détention",
+        "sha256": "66ec96718ffce9fbde7e1ac3ada86d9400b3d85b64c80dad06d3d181c9d024aa",
+        "engine_import": false,
+        "canonical_fidelity_certified": false,
+        "limitation": "La revue V22 dit explicitement que la composition est devenue plus symétrique que la capture."
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "proposal_id": "re0hd_factory_b4_elevator_bay_2016",
+      "proposed_label": "USINE B4 · BAIE DE L’ASCENSEUR EST",
+      "edition": "Resident Evil 0 HD Remaster (2016), plateforme de la capture non établie",
+      "original_game": "Resident Evil 0 (2002)",
+      "phase": "Première rencontre Proto-Tyrant après utilisation de la clé de l’ascenseur. Ne pas mélanger le grand plateau pivotant ouvert avant le duel et la baie refermée pendant le duel.",
+      "status": "single_view_source_guided_candidate_possible_not_1to1_certified",
+      "recommended_primary_reference": "/workspace/scratch/310aab2e7385/v27-stage-references/re0hd-proto-techtudo.png",
+      "supporting_reference": "/workspace/scratch/310aab2e7385/v27-stage-references/re0_factory_final_8.webp",
+      "source_pages": [
+        {
+          "url": "https://www.techtudo.com.br/noticias/2016/02/saiba-como-vencer-chefe-proto-tyrant-em-resident-evil-0-hd-remaster.ghtml",
+          "web_ref": "turn426594249image1",
+          "role": "Native screenshot from HD Remaster boss guide; raster inspected. Page open unavailable; image obtained."
+        },
+        {
+          "url": "https://www.faxagate.com/en/gaming/resident-evil-0-walkthrough-4-factory",
+          "web_ref": "turn358082276view1",
+          "role": "Native gameplay screenshot with editorial map/key/arrow overlays; supports layout before encounter. Exact platform/edition not stated by this page, so geometry corroboration only."
+        },
+        {
+          "url": "https://www.evilresource.com/resident-evil-zero/maps/factory/factory-b4/turntable-platform",
+          "web_ref": "turn318207561search5",
+          "role": "Location name, map connection and first encounter trigger."
+        },
+        {
+          "url": "https://www.supersoluce.com/soluce/resident-evil-zero-hd-remaster/enrico-et-le-proto-tyrant",
+          "web_ref": "turn310463893search4",
+          "role": "2016 remaster context and activation sequence; local raster inaccessible HTTP403."
+        }
+      ],
+      "geometry_visible": [
+        "Baie industrielle compacte : grande porte métallique de l’ascenseur sur la droite, panneau d’appel lumineux à sa gauche et tube lumineux rose horizontal au-dessus.",
+        "Portique vertical à croisillons près de la porte, conduite verticale, parements et sol brun-gris corrodés.",
+        "Deux rails parallèles traversent le sol vers le fond, avec câble posé au sol et éclats de gravats près du seuil droit.",
+        "Fûts métalliques sur la gauche ; fermeture du passage arrière pendant le duel visible dans la capture du boss."
+      ],
+      "composition_locks": [
+        "Prendre la caméra de la capture de duel TechTudo comme caméra maîtresse.",
+        "Conserver position porte/panneau/luminaire/rails/fûts ; aucun miroir, passerelle inventée, élargissement de tunnel ou mélange NEST RE2.",
+        "Retirer personnage et HUD éventuel seulement ; la reconstitution de leur masque doit être explicitement revue.",
+        "Ne pas utiliser les fonds TRIAL EDITION comme équivalent commercial 2002 ni comme base 2016."
+      ],
+      "remaining_limits": [
+        "Le fichier servi est un JPEG 1000x563 malgré l’extension URL PNG, issu d’un service de transformation dont le cadrage mentionne 695x391 : il ne constitue pas un master natif UHD. La tentative de fichier original a retourné HTTP503.",
+        "Le Proto-Tyrant masque une partie du mur et du sol arrière-gauche. La vue Faxagate montre cet espace avant la fermeture du passage, donc elle ne justifie pas une fusion libre des deux phases.",
+        "Une bande de combat horizontale et l’échelle des combattants doivent être validées dans le moteur ; le moteur existant est une adaptation 2D.",
+        "Le roster re0-proto-tyrant indique 2002. Un décor HD2016 doit rester une variante explicitement choisie, pas une preuve de fidélité de la version GameCube2002."
+      ],
+      "mapping": {
+        "re0-proto-tyrant": "same_encounter_hd2016_visual_variant_explicit",
+        "re0-mimicry-marcus": "not_a_canonical_encounter_in_this_room; keep unresolved or explicit free simulation"
+      },
+      "generated": false,
+      "runtime_admitted": false,
+      "canonical_fidelity_certified": false
+    },
+    {
+      "proposal_id": "rev2_quarry_storehouse_forecourt_2015",
+      "proposed_label": "CARRIÈRE · FAÇADE DU GRAND ENTREPÔT",
+      "edition": "Resident Evil Revelations 2 (2015), épisode 3 Judgment/Le verdict, parcours Barry et Natalia; plateforme de capture GamesRadar non précisée",
+      "phase": "Devant le grand entrepôt contenant la source d’alimentation, avant la première sortie du Dhurlga. La vue montre la façade et l’escalier, pas l’arène de la plateforme supérieure de sortie.",
+      "status": "single_view_source_guided_candidate_possible_not_1to1_certified",
+      "recommended_primary_reference": "/workspace/scratch/310aab2e7385/v27-stage-references/rev2_quarry_2.jpg",
+      "supporting_references": [
+        "/workspace/scratch/310aab2e7385/v27-stage-references/rev2_quarry_3.jpg",
+        "/workspace/scratch/310aab2e7385/v27-stage-references/rev2_quarry_5.jpg",
+        "/workspace/scratch/310aab2e7385/v27-stage-references/rev2_quarry_0.jpg"
+      ],
+      "source_pages": [
+        {
+          "url": "https://www.gamesradar.com/resident-evil-revelations-2-collectibles-guide/27/",
+          "web_ref": "turn416503715view0",
+          "role": "Native gameplay captures, exact episode/chapter, facade plus side passage; bitmaps inspected."
+        },
+        {
+          "url": "https://www.evilresource.com/resident-evil-revelations-2/enemies/splasher",
+          "web_ref": "turn641034856view2",
+          "role": "Splasher present in Barry episode3 quarry generally; does not establish a spawn on this exact forecourt."
+        },
+        {
+          "url": "https://www.evilresource.com/resident-evil-revelations-2/enemies/dhurlga",
+          "web_ref": "turn717951388search4",
+          "role": "Warehouse with portable power source versus later upper-platform encounter distinguished."
+        },
+        {
+          "url": "https://www.gamepressure.com/residentevilrevelations2/find-alex-judgement-barry/z274e2",
+          "web_ref": "turn399867047view0",
+          "role": "Corroborates warehouse, power-source position and neighbouring buildings; page fetched by web, local request timed out."
+        }
+      ],
+      "geometry_visible": [
+        "Façade large vert-gris en panneaux rectangulaires altérés, toit bas en tôle ondulée rouillée.",
+        "Grand vitrage rectangulaire à gauche du centre ; porte surélevée à droite accessible par escalier métallique montant vers la droite.",
+        "Garde-corps simple, jambe de plateforme sous le palier droit, conteneur haut partiellement coupé au bord gauche.",
+        "Sol terreux continu devant la façade ; alcôve latérale entre paroi rocheuse et bâtiment, fermée par un grillage visible sur les angles complémentaires.",
+        "Lumière extérieure ocre de fin de journée, relief rocheux et silhouettes forestières lointaines."
+      ],
+      "composition_locks": [
+        "Garder exactement la façade, la pente de l’escalier, le conteneur à gauche et le niveau du sol de la capture frontale.",
+        "Ne pas convertir le lieu en abattoir de Claire, en centre de détention ou en plateforme finale de la carrière.",
+        "Les références latérales servent seulement à vérifier matériaux et clôture ; ne pas déplacer le grillage au milieu de la façade pour composer une arène imaginaire.",
+        "Ne pas créer pont, rails, falaise ouverte ou contrebas dans la bande de sol attestée.",
+        "Retirer Natalia, minimap, HUD et silhouette ennemie aperçue derrière la fenêtre ; consigner les pixels reconstruits."
+      ],
+      "remaining_limits": [
+        "Natalia masque la partie gauche basse de la façade et du terrain ; cette portion reste reconstituée, pas certifiée pixel pour pixel.",
+        "Les captures établissent la vue extérieure du bâtiment, pas un modèle 3D complet, des collisions, la parallaxe ou le parcours entier de la carrière.",
+        "Splasher se trouve dans la carrière au sens large. Aucun spawn de Splasher sur ce point précis n’est démontré ; raccord admissible seulement comme scène du même épisode et parcours.",
+        "Ironhead appartient aux séquences Claire/Moira et ne doit pas recevoir un libellé de rencontre originale dans ce décor Barry.",
+        "La plateforme supérieure de sortie était une piste initiale ; elle n’est pas retenue faute de vue large obtenue. Les cracheurs de sa bataille sont décrits ailleurs comme Slingers, distincts des Splashers."
+      ],
+      "mapping": {
+        "rerev2-splasher": "episode_area_simulation_not_exact_original_spawn",
+        "rerev2-ironhead": "not_same_character_scenario; reuse/review existing V22 detention candidate instead"
+      },
+      "generated": false,
+      "runtime_admitted": false,
+      "canonical_fidelity_certified": false
+    }
+  ],
+  "negative_findings": [
+    {
+      "topic": "RE0 commercial 2002 versus TRIAL",
+      "url": "https://residentevil.fandom.com/wiki/B4F_turntable_room",
+      "web_ref": "turn418888891search2",
+      "finding": "La galerie RE0 annonce Background extracted from Biohazard 0 TRIAL EDITION, suivi de 16 Ditto. Les 17 images miroir ne valident pas la version commerciale."
+    },
+    {
+      "topic": "Splasher versus Sploder versus Slinger",
+      "finding": "Ne pas confondre variante Revenant acide (Splasher, Barry) avec ennemi explosif Sploder de Claire ou le Slinger de certaines rencontres Dhurlga. Les libellés de rencontre restent ouverts si la source ne distingue pas la variante."
+    },
+    {
+      "topic": "Mimicry Marcus",
+      "url": "https://www.evilresource.com/resident-evil-zero/enemies/mimicry-marcus",
+      "web_ref": "turn641034856view1",
+      "finding": "Rencontre initiale dans Restaurant Car 2F ; le candidat V22 couvre Passenger Car, et la baie du Proto-Tyrant ne couvre pas Mimicry."
+    },
+    {
+      "topic": "Ironhead",
+      "url": "https://www.evilresource.com/resident-evil-revelations-2/enemies/ironhead",
+      "web_ref": "turn641034856view3",
+      "finding": "Parcours Claire/Moira : detention center, fishing village, town, food processing plant, sewers. Ne pas déclarer la carrière de Barry rencontre canonique."
+    }
+  ],
+  "integration": {
+    "constraints": [
+      "scripts/contract.mjs hash les 52 IDs de data.stages ; ils font partie du contrat runtime 0.7.3.",
+      "src/unified-engine-v060.js capture RE_DATA.stages au montage ; findStage47 accepte ID/nom/index. Les replays enregistrent le nom et valident ID/nom ainsi que RE_RUNTIME_CONTRACT.digest.",
+      "modules/fidelity-r34/selection/flow.js crée ses 52 cartes depuis api.stages et appelle le renderer existant ; aucun registre extensible de stages n’est exposé.",
+      "modules/operations-v26/scenes.js retourne un stage réel du catalogue et acceptsResult valide le nom de l’arène du résultat. Le protocole cqc-versus-start reçoit l’ID.",
+      "Le build copie modules récursivement mais pas production-archives/rec-media. Images jouées à placer dans un nouveau module de distribution, références tierces à garder hors dépôt.",
+      "Les gardes R31/R34 et preuves V21–V26 ne doivent pas être réécrits pour masquer une nouvelle évolution."
+    ],
+    "minimal_presentation_option": {
+      "scope": "Des variantes visuelles jouables explicitement nommées, sans prétendre ajouter des IDs canoniques au registre historique.",
+      "files_proposed": [
+        "modules/stage-variants-v27/manifest.json",
+        "modules/stage-variants-v27/adapter.js",
+        "modules/stage-variants-v27/assets/",
+        "modules/stage-variants-v27/index.html"
+      ],
+      "approach": "Sélecteur de variante dédié, adaptateur réversible de RE_RENDERER.drawStage et CQC_PRESENTATION_058/059/060.stage. Conserver stage de simulation, états, règles et replay d’origine; présenter nom/édition de la variante séparément. Précharger puis confirmer le décor réellement affiché, aucun repli NEST rebaptisé.",
+      "limitation": "Ne clôt pas les quatre absences d’ID d’arène épisode. Les replays historiques n’enregistrent pas cette variante ; conserver cette limite ou prévoir une enveloppe V27 séparée."
+    },
+    "recommended_for_true_new_stage_ids": {
+      "scope": "Entrée de duel V27 versionnée avec catalogue additionnel et contrat de pack propre, moteur source conservé octet pour octet.",
+      "files_proposed": [
+        "modules/stages-v27/index.html",
+        "modules/stages-v27/versus.html",
+        "modules/stages-v27/catalog.js",
+        "modules/stages-v27/runtime-contract.js",
+        "modules/stages-v27/manifest.json",
+        "modules/stages-v27/assets/",
+        "modules/operations-v27/controller.js",
+        "modules/operations-v27/scenes.js",
+        "tests/verify-stages-v27.mjs",
+        "tests/browser-stages-v27.mjs",
+        "scripts/verify-v27-integration.mjs"
+      ],
+      "approach": [
+        "Monter les scripts historiques intacts dans une nouvelle entrée, ajouter les nouveaux stages avant le chargement du contrôleur et de son sélecteur. Ne pas copier/modifier les règles combat.",
+        "Calculer un contrat V27 authentique à partir du digest moteur historique, des nouvelles données/catalogue/IDs et des composants V27 concernés. Ne jamais garder le digest historique après ajout de nouveaux IDs.",
+        "Conserver l’entrée actuelle et le lecteur de replays historiques pour les replays V26. Le lecteur V27 doit router explicitement un replay selon son contrat ; un export V27 ne doit pas prétendre compatible V26.",
+        "Une version du contrôleur Opérations peut choisir l’entrée V27 uniquement pour les scènes V27, tout en conservant window/origin/requestId/started/stageName/UID/rounds/idempotence. Les checkpoints anciens ne contiennent pas de stage, donc conserver route/index/seed/health et documenter le recalcul.",
+        "Un nouvel écran ou lien joueur mène au choix de ces arènes et au vrai duel ; l’accès ne se limite pas à une galerie de PNG.",
+        "La garde V27 doit vérifier les nouveaux montages/contrats ainsi que tous les octets historiques protégés. Conserver gardes et rapports R34 ; ne pas mettre les nouveaux chemins dans une empreinte ancienne."
+      ],
+      "tests_required": [
+        "Parcours réel clavier/manette personnages → arène → combat, aller-retour et confirmation unique, filtres et mobile 320px/texte200%.",
+        "Décor réellement chargé dans le canvas de combat, proportions/appuis à y568, bords, rendu des deux acteurs, erreurs réseau sans repli silencieusement rebaptisé.",
+        "Duel terminé par le vrai moteur ; résultat accepté seulement pour le bon nom de scène et la bonne requête, reprise après rechargement et aucune double récompense.",
+        "Export/import replay V27 se rejoue identiquement; replay V26 s’ouvre sur le contrat historique et n’est pas silencieusement relabellisé.",
+        "Diff/hashes historiques inchangés et correspondance des assets packagés dans dist."
+      ]
+    }
+  },
+  "reference_files": [
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/re0_factory_final_7.webp",
+      "url": "https://www.faxagate.com/resources/-/gaming/resident-evil-0-walkthrough/4-factory/7.webp",
+      "bytes": 126790,
+      "dimensions": [
+        1280,
+        957
+      ],
+      "sha256": "726e65073dd3ab82610f2b19bb293054066ee800c7bf215bcb2aeb294c5aa464",
+      "visually_inspected": true,
+      "qualification": "native_screenshot_third_party_reference_only"
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/re0_factory_final_8.webp",
+      "url": "https://www.faxagate.com/resources/-/gaming/resident-evil-0-walkthrough/4-factory/8.webp",
+      "bytes": 126962,
+      "dimensions": [
+        1280,
+        957
+      ],
+      "sha256": "e6e7b39a7ca727931d44524e0b1e83443ccb10e3c9b53fdaea61cb869f630924",
+      "visually_inspected": true,
+      "qualification": "native_screenshot_third_party_reference_only"
+    },
+    {
+      "url": "https://www.faxagate.com/resources/-/gaming/resident-evil-0-walkthrough/4-factory/9.webp",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/rev2_quarry_4.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/522eedda219efddaa7142bb4b39fa586.jpg",
+      "bytes": 153355,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "3764a3ac4c1a9f265dfc98ee61346f7888ba03b522a0a2ca52f8f9bd2276f660",
+      "visually_inspected": false,
+      "qualification": "native_screenshot_third_party_reference_only"
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/rev2_quarry_5.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/91e74b72d94df9b08f30a260d2eaa312.jpg",
+      "bytes": 174672,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "16968c4162e5ac8d3fa4eb1ed9e5843b885fce38077ec3b882558ea6bc27e0c3",
+      "visually_inspected": true,
+      "qualification": "native_screenshot_third_party_reference_only"
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/rev2_quarry_6.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/36862365f09879e48ab862797a085ce8.jpg",
+      "bytes": 212952,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "9a248d01229e63ad8247c3de5297714c2d4099dde5368969ede544327b758c96",
+      "visually_inspected": true,
+      "qualification": "native_screenshot_third_party_reference_only"
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/rev2_quarry_7.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/9c85010bdfda427b5540266452f1ea9b.jpg",
+      "bytes": 259054,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "a511c8af4e8bcfc63cdadfdf14ebfdbd237b26b074dd5db601a6d51f14941c92",
+      "visually_inspected": true,
+      "qualification": "native_screenshot_third_party_reference_only"
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/rev2_quarry_8.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/8837a286230c83c971fb938fb54dca59.jpg",
+      "bytes": 185751,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "a36893b965c646f362179001cb11730f478f6242b817782f2c2e772a95fa152d",
+      "visually_inspected": true,
+      "qualification": "native_screenshot_third_party_reference_only"
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/rev2_quarry_9.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/c5f6085b30e792eb9a1b8639536fb2a1.jpg",
+      "bytes": 82086,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "363fe64af2f2e52d5e9229f5d872948b78dd643f94ba35c6b69dca5c0e60b6e8",
+      "visually_inspected": false,
+      "qualification": "native_screenshot_third_party_reference_only"
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/rev2_quarry_10.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/12e370dd64933a1c198b19977e4000a7.jpg",
+      "bytes": 250985,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "6da4542ff351650c06dfcc422636d2d3c5300578c4437e80598f7fcaf24de3b9",
+      "visually_inspected": true,
+      "qualification": "native_screenshot_third_party_reference_only"
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/rev2_quarry_11.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/005bc305e61eb543308804aa10dbbd70.jpg",
+      "bytes": 230078,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "69b59a2fcef664ff3be51639d456408913378048194dcc566d4432199d5d07ad",
+      "visually_inspected": false,
+      "qualification": "native_screenshot_third_party_reference_only"
+    },
+    {
+      "url": "https://cdn.cheatcc.com/guide_screens/resident_evil_revelations_2/rer2_story6_16.jpg",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://cdn.cheatcc.com/guide_screens/resident_evil_revelations_2/rer2_story6_17.jpg",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://cdn.cheatcc.com/guide_screens/resident_evil_revelations_2/rer2_story6_18.jpg",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/re0_turntable_1.png",
+      "url": "https://les-archives-resident-evil-biohazard.fr/wp-content/uploads/2024/07/Plateforme-de-la-Plaque-Pivotante-1.png",
+      "bytes": 394535,
+      "dimensions": [
+        512,
+        448
+      ],
+      "sha256": "708abd9cd1a9751051474309cbfb1682119c36a42e209ac33df0abb35107b68a",
+      "visually_inspected": true,
+      "qualification": "excluded_as_retail_reference_trial_edition_background",
+      "reason": "Le miroir Les Archives crédite RE Wiki. La galerie RE0 de la page source B4F_turntable_room qualifie ces 17 images de fonds extraits de Biohazard 0 TRIAL EDITION, pas de la version commerciale."
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/re0_turntable_2.png",
+      "url": "https://les-archives-resident-evil-biohazard.fr/wp-content/uploads/2024/07/Plateforme-de-la-Plaque-Pivotante-2.png",
+      "bytes": 374496,
+      "dimensions": [
+        512,
+        448
+      ],
+      "sha256": "1c645b5917a6db12a8852feccadecb3451597a31141d714e0aad0d167d742d4d",
+      "visually_inspected": false,
+      "qualification": "excluded_as_retail_reference_trial_edition_background",
+      "reason": "Le miroir Les Archives crédite RE Wiki. La galerie RE0 de la page source B4F_turntable_room qualifie ces 17 images de fonds extraits de Biohazard 0 TRIAL EDITION, pas de la version commerciale."
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/re0_turntable_3.png",
+      "url": "https://les-archives-resident-evil-biohazard.fr/wp-content/uploads/2024/07/Plateforme-de-la-Plaque-Pivotante-3.png",
+      "bytes": 354252,
+      "dimensions": [
+        512,
+        448
+      ],
+      "sha256": "7f556d72a6edccae840be1e1b51d45529c5b8aa8710c324a37ba09c55dd10499",
+      "visually_inspected": false,
+      "qualification": "excluded_as_retail_reference_trial_edition_background",
+      "reason": "Le miroir Les Archives crédite RE Wiki. La galerie RE0 de la page source B4F_turntable_room qualifie ces 17 images de fonds extraits de Biohazard 0 TRIAL EDITION, pas de la version commerciale."
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/re0_turntable_7.png",
+      "url": "https://les-archives-resident-evil-biohazard.fr/wp-content/uploads/2024/07/Plateforme-de-la-Plaque-Pivotante-7.png",
+      "bytes": 355215,
+      "dimensions": [
+        512,
+        448
+      ],
+      "sha256": "c8136fbc639dcc578a014c762eaf6b507ade589cfd40afef2d9f3a1c132342db",
+      "visually_inspected": false,
+      "qualification": "excluded_as_retail_reference_trial_edition_background",
+      "reason": "Le miroir Les Archives crédite RE Wiki. La galerie RE0 de la page source B4F_turntable_room qualifie ces 17 images de fonds extraits de Biohazard 0 TRIAL EDITION, pas de la version commerciale."
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/re0_turntable_9.png",
+      "url": "https://les-archives-resident-evil-biohazard.fr/wp-content/uploads/2024/07/Plateforme-de-la-Plaque-Pivotante-9.png",
+      "bytes": 358006,
+      "dimensions": [
+        512,
+        448
+      ],
+      "sha256": "970e9d7720ca6e745ab3d2e040657006594978f4870a64287ba6491d445fc728",
+      "visually_inspected": true,
+      "qualification": "excluded_as_retail_reference_trial_edition_background",
+      "reason": "Le miroir Les Archives crédite RE Wiki. La galerie RE0 de la page source B4F_turntable_room qualifie ces 17 images de fonds extraits de Biohazard 0 TRIAL EDITION, pas de la version commerciale."
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/re0_turntable_10.png",
+      "url": "https://les-archives-resident-evil-biohazard.fr/wp-content/uploads/2024/07/Plateforme-de-la-Plaque-Pivotante-10.png",
+      "bytes": 357838,
+      "dimensions": [
+        512,
+        448
+      ],
+      "sha256": "214eef3a497136e6215013bb57e08a3d15e922afc48d1bcf2b55bc9a979f35e0",
+      "visually_inspected": false,
+      "qualification": "excluded_as_retail_reference_trial_edition_background",
+      "reason": "Le miroir Les Archives crédite RE Wiki. La galerie RE0 de la page source B4F_turntable_room qualifie ces 17 images de fonds extraits de Biohazard 0 TRIAL EDITION, pas de la version commerciale."
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/re0_turntable_14.png",
+      "url": "https://les-archives-resident-evil-biohazard.fr/wp-content/uploads/2024/07/Plateforme-de-la-Plaque-Pivotante-14.png",
+      "bytes": 345463,
+      "dimensions": [
+        512,
+        448
+      ],
+      "sha256": "b85cdd1ea740bc4345be128a6bd3e921a25cf514dbd55dc183d791ae00000c15",
+      "visually_inspected": false,
+      "qualification": "excluded_as_retail_reference_trial_edition_background",
+      "reason": "Le miroir Les Archives crédite RE Wiki. La galerie RE0 de la page source B4F_turntable_room qualifie ces 17 images de fonds extraits de Biohazard 0 TRIAL EDITION, pas de la version commerciale."
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/re0_turntable_17.png",
+      "url": "https://les-archives-resident-evil-biohazard.fr/wp-content/uploads/2024/07/Plateforme-de-la-Plaque-Pivotante-17.png",
+      "bytes": 391012,
+      "dimensions": [
+        512,
+        448
+      ],
+      "sha256": "f407a33f3e6858ce770408b220b2e7c908ff50ba394266f73634f323b7f329c9",
+      "visually_inspected": true,
+      "qualification": "excluded_as_retail_reference_trial_edition_background",
+      "reason": "Le miroir Les Archives crédite RE Wiki. La galerie RE0 de la page source B4F_turntable_room qualifie ces 17 images de fonds extraits de Biohazard 0 TRIAL EDITION, pas de la version commerciale."
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/rev2_quarry_0.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/210cc3826d60d4fb436a9d224bccbcd8.jpg",
+      "bytes": 218208,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "162f0c9e83746f6a36ce4b2fbff5b161b5b1c330b359160cceb9a90852985e0a",
+      "visually_inspected": true,
+      "qualification": "native_screenshot_third_party_reference_only"
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/rev2_quarry_1.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/47b682c3271cb0931ef745bd2f4c2e50.jpg",
+      "bytes": 191949,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "cae9ed096303b8923d01e60914a5bee0afc505ba2f25c1a886d40c9db67de2c7",
+      "visually_inspected": false,
+      "qualification": "native_screenshot_third_party_reference_only"
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/rev2_quarry_2.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/bf11de0b24ac7d8a38abf631b9905036.jpg",
+      "bytes": 242812,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "34d0126dbafe2c6001da70285a1c7f93b53e00969a7e8c4d5b019849c81931d7",
+      "visually_inspected": true,
+      "qualification": "native_screenshot_third_party_reference_only"
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/rev2_quarry_3.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/b0244216400501fda9e5188e6335874f.jpg",
+      "bytes": 184078,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "sha256": "eff39ed0568cd509f71f4895c05c32aa99e4ebe7f326dd269adf0b2788b9a40b",
+      "visually_inspected": true,
+      "qualification": "native_screenshot_third_party_reference_only"
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v27-stage-references/re0hd-proto-techtudo.png",
+      "url": "https://s2-techtudo.glbimg.com/XGUVWLl0HyuW7jy6vRWXrwpnf1E%3D/0x0%3A695x391/1000x0/smart/filters%3Astrip_icc%28%29/i.s3.glbimg.com/v1/AUTH_08fbf48bc0524877943fe86e43087e7a/internal_photos/bs/2021/S/f/ptwvFcRui4bLH11Oc4oQ/2016-01-25-resident-evil-zero-proto-tyrant-1.png",
+      "bytes": 104903,
+      "dimensions": [
+        1000,
+        563
+      ],
+      "format": "JPEG",
+      "sha256": "07899b9e6e6667259c68fbd3d16c9d9c76dd733a9fdfbf802a93224194bc153e",
+      "visually_inspected": true,
+      "qualification": "native_screenshot_third_party_reference_only"
+    }
+  ],
+  "blocked_sources": [
+    {
+      "url": "https://residentevil.fandom.com/wiki/B4F_turntable_room",
+      "local_http": "403",
+      "web_search_text_available": true
+    },
+    {
+      "url": "https://www.mobygames.com/game/7746/resident-evil-0/screenshots/playstation-4/",
+      "local_http": "403"
+    },
+    {
+      "url": "https://www.supersoluce.com/soluce/resident-evil-revelations-2/la-carriere",
+      "local_http": "403"
+    },
+    {
+      "url": "https://www.supersoluce.com/soluce/resident-evil-zero-hd-remaster/enrico-et-le-proto-tyrant",
+      "local_http": "403"
+    },
+    {
+      "url": "https://i.s3.glbimg.com/v1/AUTH_08fbf48bc0524877943fe86e43087e7a/internal_photos/bs/2021/S/f/ptwvFcRui4bLH11Oc4oQ/2016-01-25-resident-evil-zero-proto-tyrant-1.png",
+      "local_http": "503",
+      "effect": "L’original non transformé n’a pas été obtenu."
+    }
+  ],
+  "post_reconnection_verification": {
+    "date": "2026-12-14",
+    "reference_sha256_checks": [
+      {
+        "file": "re0hd-proto-techtudo.png",
+        "sha256": "07899b9e6e6667259c68fbd3d16c9d9c76dd733a9fdfbf802a93224194bc153e"
+      },
+      {
+        "file": "re0_factory_final_8.webp",
+        "sha256": "e6e7b39a7ca727931d44524e0b1e83443ccb10e3c9b53fdaea61cb869f630924"
+      },
+      {
+        "file": "rev2_quarry_2.jpg",
+        "sha256": "34d0126dbafe2c6001da70285a1c7f93b53e00969a7e8c4d5b019849c81931d7"
+      },
+      {
+        "file": "rev2_quarry_3.jpg",
+        "sha256": "eff39ed0568cd509f71f4895c05c32aa99e4ebe7f326dd269adf0b2788b9a40b"
+      }
+    ],
+    "document": "docs/STAGES_V27.md",
+    "relative_links_valid": true,
+    "trailing_whitespace": false,
+    "final_newline": true,
+    "runtime_edits": false
+  },
+  "output_inspection": {
+    "reviewed_on": "2026-12-14",
+    "reviewer": "audit_gameplay",
+    "documentation": "docs/STAGES_V27.md",
+    "combat_admission_in_this_wave": false,
+    "four_v26_unresolved_fallbacks_remain_open": true,
+    "outputs": [
+      {
+        "id": "re0hd_factory_b4_elevator_bay_v27",
+        "source_output": "/workspace/scratch/310aab2e7385/generated_images/exec-db7f081d-ae93-4bbe-9570-7d330339023b.png",
+        "delivered_path": "modules/rec-content-v27/assets/re0hd_factory_b4_elevator_bay_v27.png",
+        "primary_reference": "re0hd-proto-techtudo.png",
+        "preserved_visible_geometry": [
+          "Caméra oblique de la baie et état fermé du passage arrière.",
+          "Porte à droite, panneau d’appel, tube rose, portique à croisillons et conduite.",
+          "Deux rails en perspective, câble, fûts à gauche et gravats près du seuil."
+        ],
+        "observed_lighting_differences": [
+          "Éclairage plus uniforme du mur et du sol.",
+          "Ombre du portique en croisillons sur le mur du fond fortement atténuée ; ce constat est distinct du retrait de l’ombre du boss.",
+          "Tube rose conservé, halo et noyau lumineux redessinés."
+        ],
+        "reconstructed_occlusions": [
+          "Mur et sol auparavant masqués par le Proto-Tyrant.",
+          "Petite portion de personnage au bord inférieur droit."
+        ],
+        "redrawn_details": [
+          "Microdétails de corrosion et de béton plus nets que la source compressée.",
+          "Marques de porte, fûts, courbure du câble et gravats non identiques pixel pour pixel."
+        ],
+        "finding": "Organisation de la baie reconnaissable et guidée par la source. Écart de lumière et surfaces cachées reconstruites ; aucune certification 1:1.",
+        "inspection_method": "Direct visual comparison of full generated output and primary native capture using view_image; supporting references inspected during source research.",
+        "format": "PNG",
+        "mode": "RGB",
+        "width": 1672,
+        "height": 941,
+        "alpha": false,
+        "bytes": 2723430,
+        "sha256": "de869de0621faf39777226bd544502bec379c43ca1e245b356dfabab62fe9e39",
+        "delivered_bytes_identical_to_generated": true,
+        "status": "source_guided_generated_candidate",
+        "engineAdmitted": false,
+        "canMirror": false,
+        "parallax_layers_delivered": false,
+        "collision_delivered": false,
+        "combat_floor_tested": false,
+        "one_to_one_certified": false
+      },
+      {
+        "id": "rev2_quarry_storehouse_forecourt_v27",
+        "source_output": "/workspace/scratch/310aab2e7385/generated_images/exec-77843c60-b120-4b23-8794-120d02e223cc.png",
+        "delivered_path": "modules/rec-content-v27/assets/rev2_quarry_storehouse_forecourt_v27.png",
+        "primary_reference": "rev2_quarry_2.jpg",
+        "preserved_visible_geometry": [
+          "Façade en panneaux, toit bas, vitrage en deux parties à gauche.",
+          "Porte surélevée à droite, escalier montant vers la droite, palier et supports.",
+          "Conteneur au bord gauche et sol terreux continu ; aucun rail, pont ni vide de carrière ajouté.",
+          "Le grillage de la vue latérale n’est pas transporté devant la façade."
+        ],
+        "observed_lighting_differences": [
+          "Ambiance brun-gris de fin de journée conservée.",
+          "Façade, escalier et sol plus clairs et nettement plus détaillés que la capture native."
+        ],
+        "reconstructed_occlusions": [
+          "Façade basse et sol derrière Natalia.",
+          "Intérieur des fenêtres après retrait de la silhouette de créature.",
+          "Terrain sous le HUD inférieur droit.",
+          "Ciel et relief sous la mini-carte supérieure droite."
+        ],
+        "redrawn_details": [
+          "Ondulations du toit, coulures et montants de fenêtre.",
+          "Plis de toile du garde-corps et touffes d’herbe."
+        ],
+        "finding": "Topologie de la façade visible conservée. Zones masquées et éclairage reconstruits ; aucune certification 1:1.",
+        "inspection_method": "Direct visual comparison of full generated output and primary native capture using view_image; supporting references inspected during source research.",
+        "format": "PNG",
+        "mode": "RGB",
+        "width": 1672,
+        "height": 941,
+        "alpha": false,
+        "bytes": 2593577,
+        "sha256": "c2f23aebfae23895baba69f18e601e011c4d356840f52003b3cd5cee81ec7bdd",
+        "delivered_bytes_identical_to_generated": true,
+        "status": "source_guided_generated_candidate",
+        "engineAdmitted": false,
+        "canMirror": false,
+        "parallax_layers_delivered": false,
+        "collision_delivered": false,
+        "combat_floor_tested": false,
+        "one_to_one_certified": false
+      }
+    ]
+  }
+}
