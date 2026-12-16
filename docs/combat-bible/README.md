@@ -279,3 +279,7 @@ Registres complémentaires :
 - [EXTENSION_ORIGINALE_CORRIDOR_QUARANTAINE](EXTENSION_ORIGINALE_CORRIDOR_QUARANTAINE.md)
 
 Les états historiques ne prouvent pas les absences actuelles. Les 20 anciens boss manquants sont présents dans le roster ; fidélité, animations et intégration des nouveaux médias restent à qualifier.
+
+### Matrice consolidée
+
+- [MATRICE_IDENTITES_PRODUCTION](MATRICE_IDENTITES_PRODUCTION.md) : 389 identifiants uniques, 19 groupes, aucun recouvrement exact entre les 115 principaux et les 274 dossiers annexes. Requiem : 27 dossiers (22 expérimentaux et 5 contextuels). Les chemins déclarés ne certifient pas les fichiers.
