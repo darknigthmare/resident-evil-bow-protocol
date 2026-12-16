@@ -275,5 +275,7 @@ Registres complémentaires :
 - [AUDIT_FINISHERS_CINEMATIQUES](AUDIT_FINISHERS_CINEMATIQUES.md)
 - [AUDIT_OBJETS_PIEGES_INTERACTIONS](AUDIT_OBJETS_PIEGES_INTERACTIONS.md)
 - [AUDIT_ANIMATIONS_VFX_SFX](AUDIT_ANIMATIONS_VFX_SFX.md)
+- [AUDIT_STAGES_SOUS_ZONES](AUDIT_STAGES_SOUS_ZONES.md)
+- [EXTENSION_ORIGINALE_CORRIDOR_QUARANTAINE](EXTENSION_ORIGINALE_CORRIDOR_QUARANTAINE.md)
 
 Les états historiques ne prouvent pas les absences actuelles. Les 20 anciens boss manquants sont présents dans le roster ; fidélité, animations et intégration des nouveaux médias restent à qualifier.
