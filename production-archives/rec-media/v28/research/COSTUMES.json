@@ -1,0 +1,237 @@
+{
+  "schema": "rec.costume-research/v28",
+  "date": "2026-12-14",
+  "timezone": "Europe/Paris",
+  "repository": "darknigthmare/resident-evil-bow-protocol",
+  "commit_inspected": "714d78156c9aac5898a10669642af50a4267df83",
+  "task_scope": "Three official missing individual costume PNGs; references first, root owns generation. No retry of refused costumes.",
+  "inventory_audit": {
+    "claire_re2r_noir_military_elza": "Excluded: all already have individual V22 PNGs, Military also V25 key poses.",
+    "prior_v27": "Excluded Leon Noir, Ashley Romantic/Casual. Arklay Sheriff refused and never retried.",
+    "method": "Full git ls-tree nominal paths plus V22 38-costume reconciliation and V27 manifest.",
+    "compressed_archives": "V3/V4 compressed contents not exhaustively audited; global absence claim withheld."
+  },
+  "candidates": [
+    {
+      "id": "leon_re2r_classic_police_v28",
+      "character": "Leon S. Kennedy",
+      "game": "Resident Evil 2 (2019 remake)",
+      "release_year": 2019,
+      "costume": "Classic Police",
+      "primary_name_sources": [
+        "https://www.youtube.com/watch?v=30BQjlXXamY"
+      ],
+      "reference_images": [
+        "leon_re2r_classic_gallery.jpg",
+        "leon_re2r_classic_gamewith.jpg"
+      ],
+      "observed_locks": [
+        "2019 photoreal Leon face and side-parted brown hair, not original 1998 low-poly mesh",
+        "Blue-purple police uniform, dark R.P.D. vest, rounded shoulder pads, pale sleeves, elbow/knee pads, black gloves and boots",
+        "Classic gallery stance holding the olive-green launcher horizontally at shoulder height; do not remove or add weapons",
+        "Right thigh holster and utility belt; complete boots with unchanged stance"
+      ],
+      "limitations": [
+        "Gallery screenshot is a compressed CDN WEBP despite .jpg URL. It is not a UHD asset.",
+        "Launcher partly obscures face; upper-body GameWith native screenshot supplements appearance.",
+        "No rear view supplied; do not invent rear-view pose."
+      ],
+      "prompt": "Create a new production sprite based closely on the attached native-game references. One complete character, head to both feet visible, transparent PNG background with clean alpha and generous padding. Preserve the observed pose, proportions, orientation, equipment and costume details; never mirror, crop, stretch, redesign, add accessories or invent hidden details. No menu, background, pedestal, frame, text overlay, watermark, particles, gore or motion blur. This is a new reconstruction for a DEV art gallery, not an original extracted game frame. Reconstruct Leon S. Kennedy wearing Classic Police in Resident Evil 2 remake (2019), precisely the modern detailed model in the first reference, with the same full-body launcher-holding gallery pose and visible thigh holster. Use the second reference only to clarify the same edition face/hair/shoulder details. Retain the launcher as depicted. Do not mix with the Police default, Noir, RE4 RPD, 1998 DLC polygonal appearance or an injured variant.",
+      "official_content": true,
+      "official_costume_confirmed": true,
+      "fan_design": false,
+      "source_full_body_evidence_available": true,
+      "new_generation_attempted": false,
+      "engine_admitted": false,
+      "canonical_one_to_one_certified": false,
+      "runtime_id": null,
+      "missing_evidence": "No matching nominal image path in full git tree at 714d78156c9aac5898a10669642af50a4267df83, and not among generated V22/V27 individual costume variants. Absence inside compressed V3/V4 packs is not certified.",
+      "reference_paths": [
+        "/workspace/scratch/310aab2e7385/v28-costume-references/leon_re2r_classic_gallery.jpg",
+        "/workspace/scratch/310aab2e7385/v28-costume-references/leon_re2r_classic_gamewith.jpg"
+      ]
+    },
+    {
+      "id": "leon_re2r_98_v28",
+      "character": "Leon S. Kennedy",
+      "game": "Resident Evil 2 (2019 remake), Leon Costume: 98 DLC",
+      "release_year": 2019,
+      "costume": "98'",
+      "primary_name_sources": [
+        "https://store.steampowered.com/app/920565/RESIDENT_EVIL_2__Leon_Costume_98/",
+        "https://www.xbox.com/en-US/games/store/leon-costume-98/c3b4n09q3b25"
+      ],
+      "reference_images": [
+        "leon_re2r_98_gallery.jpg",
+        "leon_re2r_98_steam_0.jpg"
+      ],
+      "observed_locks": [
+        "Official 1998 low-polygon appearance as supplied in the 2019 remake DLC",
+        "Angular face and limbs, blocky shoulders, coarse texture color blocks, blue uniform with R.P.D. vest and gray belt",
+        "Exact gallery stance with handgun held in both hands aiming toward image right; both angular boots visible",
+        "No photoreal enhancement or smoothing of the canonical low-poly silhouette"
+      ],
+      "limitations": [
+        "Full-body evidence is a native gallery screenshot hosted by a community wiki.",
+        "Publisher Steam screenshot confirms appearance but crops lower body.",
+        "This is a low-poly-style static reconstruction; not a new high-detail realistic interpretation or extracted mesh."
+      ],
+      "prompt": "Create a new production sprite based closely on the attached native-game references. One complete character, head to both feet visible, transparent PNG background with clean alpha and generous padding. Preserve the observed pose, proportions, orientation, equipment and costume details; never mirror, crop, stretch, redesign, add accessories or invent hidden details. No menu, background, pedestal, frame, text overlay, watermark, particles, gore or motion blur. This is a new reconstruction for a DEV art gallery, not an original extracted game frame. Reconstruct the official Leon Costume 98 DLC as seen in Resident Evil 2 remake (2019). Preserve the intentionally 1998 low-poly model: flat angular polygonal face, shoulders, forearms, hands, knees and shoes, low-resolution blocky textures, and original blue R.P.D. uniform. Match the first full-body gallery image with both hands aiming the handgun toward image right. Use the publisher screenshot for texture and head confirmation only. Do not make this photoreal, do not smooth the polygons, do not replace it with 2019 Classic Police or add modern tactical pouches.",
+      "official_content": true,
+      "official_costume_confirmed": true,
+      "fan_design": false,
+      "source_full_body_evidence_available": true,
+      "new_generation_attempted": false,
+      "engine_admitted": false,
+      "canonical_one_to_one_certified": false,
+      "runtime_id": null,
+      "missing_evidence": "No matching nominal image path in full git tree at 714d78156c9aac5898a10669642af50a4267df83, and not among generated V22/V27 individual costume variants. Absence inside compressed V3/V4 packs is not certified.",
+      "reference_paths": [
+        "/workspace/scratch/310aab2e7385/v28-costume-references/leon_re2r_98_gallery.jpg",
+        "/workspace/scratch/310aab2e7385/v28-costume-references/leon_re2r_98_steam_0.jpg"
+      ]
+    },
+    {
+      "id": "ashley_re4r_armor_v28",
+      "character": "Ashley Graham",
+      "game": "Resident Evil 4 (2023 remake)",
+      "release_year": 2023,
+      "costume": "Armor",
+      "primary_name_sources": [
+        "https://game.capcom.com/manual/re4/en/ps5/page/8/4"
+      ],
+      "primary_name_limitation": "Capcom manual confirms costume-system terminology; the native Extras menu screenshot explicitly verifies Ashley Armor. Do not claim the manual itself names Armor.",
+      "reference_images": [
+        "ashley_armor_menu_neoseeker.jpg",
+        "ashley_armor_fullbody_mythras.webp"
+      ],
+      "observed_locks": [
+        "2023 remake Ashley face inside raised visor, tiny red plume at helmet top",
+        "Engraved silver plate armor with gold-toned etched trim and matching articulated pauldrons, gauntlets, tassets, knee guards and pointed sabatons",
+        "Both hands rest at hips, elbows out, torso gently turned, complete standing pose as native menu",
+        "Spurs visible at ankles; no sword, shield, lance or invented fantasy ornament"
+      ],
+      "limitations": [
+        "Primary visual proof is native-game menu hosted by a guide; no source game files were extracted locally.",
+        "The isolated second reference is secondary-hosted and corroborative, not publisher provenance.",
+        "No rear view; do not claim animation or invulnerability implemented in REC."
+      ],
+      "prompt": "Create a new production sprite based closely on the attached native-game references. One complete character, head to both feet visible, transparent PNG background with clean alpha and generous padding. Preserve the observed pose, proportions, orientation, equipment and costume details; never mirror, crop, stretch, redesign, add accessories or invent hidden details. No menu, background, pedestal, frame, text overlay, watermark, particles, gore or motion blur. This is a new reconstruction for a DEV art gallery, not an original extracted game frame. Reconstruct Ashley Graham Armor from Resident Evil 4 remake (2023), exactly the complete native Extras menu model. Match the second isolated reference pose only where it agrees with the menu: hands at hips, elbows out, visor raised with the 2023 Ashley face visible, tiny red plume, ornate engraved polished silver plate and thin gold-toned etched trim, articulated thigh/knee plates, pointed sabatons and small ankle spurs. Do not substitute RE4 2005 Ashley, an Armadura enemy, a generic knight, a closed visor, a sword, a shield or extra adornment.",
+      "official_content": true,
+      "official_costume_confirmed": true,
+      "fan_design": false,
+      "source_full_body_evidence_available": true,
+      "new_generation_attempted": false,
+      "engine_admitted": false,
+      "canonical_one_to_one_certified": false,
+      "runtime_id": null,
+      "missing_evidence": "No matching nominal image path in full git tree at 714d78156c9aac5898a10669642af50a4267df83, and not among generated V22/V27 individual costume variants. Absence inside compressed V3/V4 packs is not certified.",
+      "reference_paths": [
+        "/workspace/scratch/310aab2e7385/v28-costume-references/ashley_armor_menu_neoseeker.jpg",
+        "/workspace/scratch/310aab2e7385/v28-costume-references/ashley_armor_fullbody_mythras.webp"
+      ]
+    }
+  ],
+  "reference_images": [
+    {
+      "id": "leon_re2r_classic_gallery.jpg",
+      "path": "/workspace/scratch/310aab2e7385/v28-costume-references/leon_re2r_classic_gallery.jpg",
+      "page": "https://residentevil.fandom.com/wiki/Models_(RE2_remake)",
+      "image": "https://static.wikia.nocookie.net/residentevil/images/6/66/RE2_remake_MODEL_-_Leon_%28Classic_Police%29.jpg/revision/latest?cb=20190202174726",
+      "role": "native_model_gallery_screenshot",
+      "bytes": 28906,
+      "sha256": "60b820255467796cf0df04cf3d210248280108ab132f2e57ecb3a118454315ca",
+      "width": 1920,
+      "height": 1080,
+      "format": "WEBP",
+      "visually_inspected": true,
+      "observations": "Entire classic police model and launcher; boots, holster, knees, elbows, R.P.D. vest visible; face partly obscured by launcher.",
+      "modified": false
+    },
+    {
+      "id": "leon_re2r_classic_gamewith.jpg",
+      "path": "/workspace/scratch/310aab2e7385/v28-costume-references/leon_re2r_classic_gamewith.jpg",
+      "page": "https://gamewith.net/residentevil2/article/show/3486",
+      "image": "https://img.gamewith.net/img/907edd8ed892711140c38a460dfe8233.jpg",
+      "role": "native_game_screenshot_detail",
+      "bytes": 14505,
+      "sha256": "1d94d6261465182325484e591756f718956746f4a718dfe596e3c2d28b9f68c8",
+      "width": 416,
+      "height": 253,
+      "format": "JPEG",
+      "visually_inspected": true,
+      "observations": "Classic Police upper body, hair, face and rounded shoulder pads visible. Cropped; supplement only, not full-body evidence.",
+      "modified": false
+    },
+    {
+      "id": "leon_re2r_98_gallery.jpg",
+      "path": "/workspace/scratch/310aab2e7385/v28-costume-references/leon_re2r_98_gallery.jpg",
+      "page": "https://residentevil.fandom.com/wiki/Models_(RE2_remake)",
+      "image": "https://static.wikia.nocookie.net/residentevil/images/9/92/RE2_remake_MODEL_-_Leon_%28%2798%29.jpg/revision/latest?cb=20190216030000",
+      "role": "native_model_gallery_screenshot",
+      "bytes": 34050,
+      "sha256": "5af0d20209245c9d42df34cb71a00adb38f7d2e360c5be49c5e59070e5d2966b",
+      "width": 1920,
+      "height": 1080,
+      "format": "WEBP",
+      "visually_inspected": true,
+      "observations": "Entire low-polygon model aiming handgun right; geometric silhouette, low-resolution textures, square shoulder pads and boots visible.",
+      "modified": false
+    },
+    {
+      "id": "leon_re2r_98_steam_0.jpg",
+      "path": "/workspace/scratch/310aab2e7385/v28-costume-references/leon_re2r_98_steam_0.jpg",
+      "page": "https://store.steampowered.com/app/920565/RESIDENT_EVIL_2__Leon_Costume_98/",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/920565/ss_ecdb7476174d7b8a4124f4f334681611b4bcc090.1920x1080.jpg?t=1592791564",
+      "role": "publisher_native_screenshot",
+      "bytes": 278191,
+      "sha256": "6874759d19b3ece84b694bb2e590e8e4b299532057ce73329a11dfc08a54f631",
+      "width": 1920,
+      "height": 1080,
+      "format": "JPEG",
+      "visually_inspected": true,
+      "observations": "Official Capcom Steam screenshot verifies low-poly face, flat geometric forearms, square shoulders and pixelated textures; lower body cropped.",
+      "modified": false
+    },
+    {
+      "id": "ashley_armor_menu_neoseeker.jpg",
+      "path": "/workspace/scratch/310aab2e7385/v28-costume-references/ashley_armor_menu_neoseeker.jpg",
+      "page": "https://www.neoseeker.com/resident-evil-4-2023/guides/How_To_Unlock_Ashley_Armor_Costume",
+      "image": "https://cdn.staticneo.com/ew/d/dd/Resident_Evil_4_Ashley_Armor.jpg",
+      "role": "native_costume_menu_screenshot",
+      "bytes": 75628,
+      "sha256": "24b921af716814256ae4f6a514d1e9177db040139497d89e7971db8ec2cebe02",
+      "width": 1600,
+      "height": 900,
+      "format": "JPEG",
+      "visually_inspected": true,
+      "observations": "Native Extras menu spells Ashley costume Armor, with complete body in engraved silver plate, raised visor, red plume, hands on hips, sabatons and spurs visible.",
+      "modified": false
+    },
+    {
+      "id": "ashley_armor_fullbody_mythras.webp",
+      "path": "/workspace/scratch/310aab2e7385/v28-costume-references/ashley_armor_fullbody_mythras.webp",
+      "page": "https://gamertagmythras.com/blog/resident-evil-4/resident-evil-4-remake-ashley-guide",
+      "image": "https://gamertagmythras.com/images/blog/resident-evil-4/resident-evil-4-remake-ashley-guide/ashley-armor-costume.webp",
+      "role": "secondary_hosted_native_render",
+      "bytes": 117588,
+      "sha256": "db72a4c315a302d48ca3022e0a2926b9b17109e2a4df0c838ee726576553aa40",
+      "width": 454,
+      "height": 1200,
+      "format": "WEBP",
+      "visually_inspected": true,
+      "observations": "Full body render visually matches native menu pose and costume. Secondary hosting/extraction provenance only; cross-check against native menu.",
+      "modified": false
+    }
+  ],
+  "recommended_integration": "New V28 data manifest plus shared V27 gallery, explicit strict lot selector. No false fighter/duel links or gameplay admission.",
+  "source_access_notes": [
+    "Fandom model-gallery HTML accessible via ordinary public urllib request; web-open returned error. Images downloaded from actual links in that HTML.",
+    "Do not upscale source dimensions or call generated images official frames.",
+    "GameWith small thumbnails excluded as sole full-body evidence.",
+    "No source reference bytes modified."
+  ],
+  "runtime_modified": false,
+  "git_mutation_performed_by_this_agent": false,
+  "historical_reports_modified": false
+}

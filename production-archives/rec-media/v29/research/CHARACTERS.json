@@ -1,0 +1,475 @@
+{
+  "schema": "rec.v29.character-research/1",
+  "date": "2026-12-14",
+  "timezone": "Europe/Paris",
+  "baseline": "d21fbcbd6d3860fd07c0cfddce0e26865ae1f2aa",
+  "repository": "darknigthmare/resident-evil-bow-protocol",
+  "scope": "Read-only inventory audit, official native reference acquisition, visual inspection and prompt preparation; no runtime edit or image generation by this research agent.",
+  "candidates": [
+    {
+      "id": "becca_resistance_default_v29",
+      "identityId": "resistance-becca-woollett",
+      "person": "Becca Woollett",
+      "kind": "character",
+      "label": "Becca Woollett — Default",
+      "edition": "Resident Evil Resistance (2020), default outfit represented in the official Capcom web manual",
+      "costume": "Default",
+      "view": "Three-quarter front standing; face toward image right; anatomical right hand on hip, anatomical left arm lowered partly behind the torso.",
+      "sourceRole": "publisher_native_character_render",
+      "status": "reference_ready_for_source_guided_static_candidate",
+      "runtimePathProposal": "modules/rec-content-v29/assets/becca_resistance_default_v29.png",
+      "source": {
+        "page": "https://game.capcom.com/manual/resistance/en/ps4/page/2/3",
+        "identityPageFrench": "https://game.capcom.com/manual/resistance/fr/ps4/page/2/3",
+        "image": "https://game.capcom.com/manual/resistance/locale_resistance/page/23_27_1.png",
+        "dataURL": "https://game.capcom.com/manual/resistance/locale_resistance/data/en.json",
+        "dataPath": [
+          "contents",
+          "Survivor Gameplay",
+          "Characteristics and Skills",
+          "26"
+        ],
+        "dataTitle": "Becca Woollett",
+        "role": "publisher_native_character_render",
+        "publisher": "Capcom",
+        "path": "/workspace/scratch/310aab2e7385/v29-character-references/becca-resistance-official-manual.png",
+        "width": 761,
+        "height": 2000,
+        "mode": "P",
+        "bytes": 334320,
+        "sha256": "6dff2f7dc90e7f63151627182ced05b35c52711743a9afc7b372a24ed80f9159",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "inspectedWithViewImage": true,
+        "fullBodyVisible": true,
+        "completeFeetVisible": true
+      },
+      "locks": [
+        "Blonde shoulder-length wavy hair, head and gaze toward image right.",
+        "Pink plaid tied shirt with rolled sleeves and existing chest-pocket/button layout; no additional lettering.",
+        "Blue frayed shorts, black belt with the visible oval ornamental buckle and projecting strap end.",
+        "Bracelets on the anatomical right wrist, that hand on the hip; keep the partly occluded left hand and arm exactly where visible.",
+        "Both pink/dark-brown embroidered cowboy boots with complete soles, heels and native foot directions."
+      ],
+      "letteringAndOcclusion": "No readable verbal inscription identified in this render. The buckle and boot embroidery are visual motifs, not an invitation to invent lettering.",
+      "prompt": "Create one source-guided static presentation sprite of Becca Woollett in Resident Evil Resistance (2020), default costume, using the attached complete official Capcom render. Preserve its three-quarter standing pose and image-right gaze: right hand on hip, other arm lowered and partly occluded. Match shoulder-length blonde hair, pink plaid tied shirt, bracelets, frayed blue shorts, black belt and oval buckle, and both embroidered pink/brown boots. Preserve the visible embroidery and existing occlusions; do not invent hidden details or writing. Keep the whole body, both soles and boot heels inside a transparent canvas with margin. No mirror, new pose, weapons, background, pedestal, caption or duplicate figure. This is a new static illustration, not an extracted game frame.",
+      "audit": {
+        "baseline": "d21fbcbd6d3860fd07c0cfddce0e26865ae1f2aa",
+        "nominalTrackedPathMatches": [],
+        "runtimeScopes": {
+          "mainFighters": {
+            "rows": 115,
+            "matches": []
+          },
+          "mainCatalogue": {
+            "rows": 389,
+            "matches": []
+          },
+          "expansionFighters": {
+            "rows": 231,
+            "matches": []
+          },
+          "expansionRecords": {
+            "rows": 274,
+            "matches": []
+          }
+        },
+        "historicalReconciliationPath": "production-archives/rec-media/v22/inventory/characters-v1-reconciliation.json",
+        "historicalStatusV22": "NOT_OBSERVED_IN_AUDITED_LISTS_ARCHIVE_REVIEW_REQUIRED",
+        "historicalDecisionV22": "Pas de raccord observé dans les listes et arbres inspectés ; récupérer V3/V4 et documenter l’incarnation avant de conclure à une nouvelle image nécessaire.",
+        "historicalRefusals": [],
+        "assetRowsV21ToV28": 0,
+        "globalAbsenceCertified": false,
+        "newRosterIdentityClaimed": false,
+        "archivalOverlapPotential": false,
+        "archiveRecoveryHoldClosed": false
+      },
+      "notes": [
+        "All inspected V21–V28 asset lists and nominal tracked paths lack this specific source-guided PNG; absence inside unrecovered historical V3/V4 packs is not certified.",
+        "Preserve the official source view and occlusion. No native animation, combat admission or exact artistic 1:1 certification is supplied."
+      ],
+      "canMirror": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false,
+      "generationReview": {
+        "status": "reviewed_static_candidate_with_limits",
+        "outputPath": "modules/rec-content-v29/assets/becca_resistance_default_v29.png",
+        "sha256": "3f428890173bd26c40bb07319d9e872bc028cff83bdce51128c85e4d3abdbee1",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "report": "qa-v29/INDEPENDENT_CHARACTERS.json",
+        "archiveRecoveryHoldClosed": false
+      },
+      "sourceIdentityId": "RES_BECCA_WOOLLETT"
+    },
+    {
+      "id": "martin_resistance_default_v29",
+      "identityId": "resistance-martin-sandwich",
+      "person": "Martin Sandwich",
+      "kind": "character",
+      "label": "Martin Sandwich — Default",
+      "edition": "Resident Evil Resistance (2020), default outfit represented in the official Capcom web manual",
+      "costume": "Default",
+      "view": "Near-front three-quarter standing; gaze toward image left; both arms lowered, farther arm partly occluded.",
+      "sourceRole": "publisher_native_character_render",
+      "status": "reference_ready_for_source_guided_static_candidate",
+      "runtimePathProposal": "modules/rec-content-v29/assets/martin_resistance_default_v29.png",
+      "source": {
+        "page": "https://game.capcom.com/manual/resistance/en/ps4/page/2/3",
+        "identityPageFrench": "https://game.capcom.com/manual/resistance/fr/ps4/page/2/3",
+        "image": "https://game.capcom.com/manual/resistance/locale_resistance/page/23_22_1.png",
+        "dataURL": "https://game.capcom.com/manual/resistance/locale_resistance/data/en.json",
+        "dataPath": [
+          "contents",
+          "Survivor Gameplay",
+          "Characteristics and Skills",
+          "21"
+        ],
+        "dataTitle": "Martin Sandwich",
+        "role": "publisher_native_character_render",
+        "publisher": "Capcom",
+        "path": "/workspace/scratch/310aab2e7385/v29-character-references/martin-resistance-official-manual.png",
+        "width": 703,
+        "height": 2000,
+        "mode": "P",
+        "bytes": 431116,
+        "sha256": "a16de9d6552115d15264e4b80d3c531e33cd77ef4125bec82010e08c4bf06d56",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "inspectedWithViewImage": true,
+        "fullBodyVisible": true,
+        "completeFeetVisible": true
+      },
+      "locks": [
+        "Dark curly hair; no glasses in this native view.",
+        "Open blue short-sleeve shirt over mottled gray tee-shirt; preserve white buttons and rolled sleeve hems.",
+        "Small triangular red/yellow graphic patch on anatomical right sleeve, with no invented letters.",
+        "Brown backpack, two shoulder straps and closed black horizontal sternum buckle; reproduce only visible side-pocket items.",
+        "Relaxed hands, loose blue jeans and both gray-blue lace-up running shoes with complete soles."
+      ],
+      "letteringAndOcclusion": "The sleeve patch is a small geometric red/yellow insignia. No legible word is established; do not turn it into invented text or a new logo.",
+      "prompt": "Create one source-guided static presentation sprite of Martin Sandwich in Resident Evil Resistance (2020), default costume, using the attached complete official Capcom render. Keep the same near-front three-quarter standing pose, image-left gaze and lowered arms. Match dark curly hair without glasses, open blue short-sleeve shirt, gray tee-shirt, brown backpack with closed black chest buckle, loose blue jeans and both gray-blue sneakers. Preserve the small triangular sleeve patch as the visible graphic, not invented lettering. Preserve the exact occlusion of the farther arm and backpack; do not add unseen tools. Keep complete hair, hands and both soles within a transparent canvas with margin. No mirror, weapon, new pose, background, pedestal, caption or duplicate figure. This is a new static illustration, not an extracted game frame.",
+      "audit": {
+        "baseline": "d21fbcbd6d3860fd07c0cfddce0e26865ae1f2aa",
+        "nominalTrackedPathMatches": [],
+        "runtimeScopes": {
+          "mainFighters": {
+            "rows": 115,
+            "matches": []
+          },
+          "mainCatalogue": {
+            "rows": 389,
+            "matches": []
+          },
+          "expansionFighters": {
+            "rows": 231,
+            "matches": []
+          },
+          "expansionRecords": {
+            "rows": 274,
+            "matches": []
+          }
+        },
+        "historicalReconciliationPath": "production-archives/rec-media/v22/inventory/characters-v1-reconciliation.json",
+        "historicalStatusV22": "NOT_OBSERVED_IN_AUDITED_LISTS_ARCHIVE_REVIEW_REQUIRED",
+        "historicalDecisionV22": "Pas de raccord observé dans les listes et arbres inspectés ; récupérer V3/V4 et documenter l’incarnation avant de conclure à une nouvelle image nécessaire.",
+        "historicalRefusals": [],
+        "assetRowsV21ToV28": 0,
+        "globalAbsenceCertified": false,
+        "newRosterIdentityClaimed": false,
+        "archivalOverlapPotential": false,
+        "archiveRecoveryHoldClosed": false
+      },
+      "notes": [
+        "All inspected V21–V28 asset lists and nominal tracked paths lack this specific source-guided PNG; absence inside unrecovered historical V3/V4 packs is not certified.",
+        "Preserve the official source view and occlusion. No native animation, combat admission or exact artistic 1:1 certification is supplied."
+      ],
+      "canMirror": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false,
+      "generationReview": {
+        "status": "reviewed_static_candidate_with_limits",
+        "outputPath": "modules/rec-content-v29/assets/martin_resistance_default_v29.png",
+        "sha256": "fa0967084fca1216359c5c3c06260be50330072fbf4aa96d5b0a5caa5b85c0bc",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "report": "qa-v29/INDEPENDENT_CHARACTERS.json",
+        "archiveRecoveryHoldClosed": false
+      },
+      "sourceIdentityId": "RES_MARTIN_SANDWICH"
+    },
+    {
+      "id": "samuel_resistance_default_v29",
+      "identityId": "resistance-samuel-jordan",
+      "person": "Samuel Jordan",
+      "kind": "character",
+      "label": "Samuel Jordan — Default",
+      "edition": "Resident Evil Resistance (2020), default outfit represented in the official Capcom web manual",
+      "costume": "Default",
+      "view": "Near-front three-quarter static standing; shoulders and torso slightly turned, both arms lowered and hands relaxed; both feet complete.",
+      "sourceRole": "publisher_native_character_render",
+      "status": "reference_ready_static_only_with_archive_overlap_hold",
+      "runtimePathProposal": "modules/rec-content-v29/assets/samuel_resistance_default_v29.png",
+      "source": {
+        "page": "https://game.capcom.com/manual/resistance/en/ps4/page/2/3",
+        "identityPageFrench": "https://game.capcom.com/manual/resistance/fr/ps4/page/2/3",
+        "image": "https://game.capcom.com/manual/resistance/locale_resistance/page/23_17_1.png",
+        "dataURL": "https://game.capcom.com/manual/resistance/locale_resistance/data/en.json",
+        "dataPath": [
+          "contents",
+          "Survivor Gameplay",
+          "Characteristics and Skills",
+          "16"
+        ],
+        "dataTitle": "Samuel Jordan",
+        "role": "publisher_native_character_render",
+        "publisher": "Capcom",
+        "path": "/workspace/scratch/310aab2e7385/v29-character-references/samuel-resistance-official-manual.png",
+        "width": 761,
+        "height": 2000,
+        "mode": "P",
+        "bytes": 415258,
+        "sha256": "53396015ff6e43b8c6643efb9f274ada40253315be86a487815293ea451cf4c4",
+        "alphaRange": [
+          0,
+          255
+        ],
+        "inspectedWithViewImage": true,
+        "fullBodyVisible": true,
+        "completeFeetVisible": true
+      },
+      "locks": [
+        "Short swept dark hair, near-frontal adult face and source head direction.",
+        "Burgundy/dusty-rose varsity jacket with white sleeves, striped cuffs/hem and original visible buttons.",
+        "Gray open hoodie under the jacket, white tee-shirt, hanging metal neck tags.",
+        "Preserve the visible split jacket lettering, folds and occlusion exactly; visible numbers 19 and 96 must not be changed, joined or moved.",
+        "Loose blue jeans, dark belt, relaxed ungloved hands and both pale gray lace-up sneakers."
+      ],
+      "letteringAndOcclusion": "Large varsity lettering is split by the open jacket and partly hidden by folds/arm; visible numbers are 19 on image left and 96 on image right. Do not complete concealed letters or smooth the print into a new phrase.",
+      "prompt": "Create one source-guided STATIC near-front presentation sprite of Samuel Jordan in Resident Evil Resistance (2020), default costume, from the attached complete official Capcom render. Preserve this exact standing view, relaxed lowered arms and both feet, not a side-facing boxing animation. Keep the burgundy/white varsity jacket, gray open hoodie, white tee-shirt, metal neck tags, blue jeans and pale sneakers. Preserve the visible jacket lettering and its exact occlusion; keep 19 at image left and 96 at image right without completing concealed letters. No gloves, weapon, new equipment, mirrored pose or extra view. Keep the complete body and both soles within a transparent canvas with margin; no background, pedestal, caption or duplicate. This static candidate does not recover or replace the twelve historical V4 frames.",
+      "audit": {
+        "baseline": "d21fbcbd6d3860fd07c0cfddce0e26865ae1f2aa",
+        "nominalTrackedPathMatches": [],
+        "runtimeScopes": {
+          "mainFighters": {
+            "rows": 115,
+            "matches": []
+          },
+          "mainCatalogue": {
+            "rows": 389,
+            "matches": []
+          },
+          "expansionFighters": {
+            "rows": 231,
+            "matches": []
+          },
+          "expansionRecords": {
+            "rows": 274,
+            "matches": []
+          }
+        },
+        "historicalReconciliationPath": "production-archives/rec-media/v22/inventory/characters-v1-reconciliation.json",
+        "historicalStatusV22": "ARCHIVE_RECOVERY_HOLD",
+        "historicalDecisionV22": "V4 annonce 12 frames droites de Samuel, non récupérées ici. Récupérer, identifier et comparer cette animation annoncée avant toute nouvelle série.",
+        "historicalRefusals": [],
+        "assetRowsV21ToV28": 0,
+        "globalAbsenceCertified": false,
+        "newRosterIdentityClaimed": false,
+        "archivalOverlapPotential": true,
+        "archiveRecoveryHoldClosed": false
+      },
+      "notes": [
+        "All inspected V21–V28 asset lists and nominal tracked paths lack this specific source-guided PNG; absence inside unrecovered historical V3/V4 packs is not certified.",
+        "Preserve the official source view and occlusion. No native animation, combat admission or exact artistic 1:1 certification is supplied.",
+        "V4 reportedly contained twelve right-facing Samuel frames. That ARCHIVE_RECOVERY_HOLD remains open. This proposal is only a separately qualified near-front static presentation; it must not be counted as recovery of those frames or a new roster identity."
+      ],
+      "canMirror": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false,
+      "detailInspection": {
+        "path": "/workspace/scratch/310aab2e7385/v29-character-references/samuel-varsity-numbers-inspection.png",
+        "sha256": "0493cc3dec1333c07c92f9743ea81225e25fb35963422a5683894f0619549921",
+        "role": "read_only_source_pixel_magnification_for_review",
+        "sourceModified": false,
+        "imageSmoothingEnabled": false,
+        "inspectedWithViewImage": true,
+        "finding": "The visible numbers are 19 at image left and 96 at image right. The first low-magnification reading of 98 was incorrect and was corrected before generation. No full hidden varsity word is inferred."
+      },
+      "generationReview": {
+        "status": "reviewed_static_candidate_with_archive_overlap_hold",
+        "outputPath": "modules/rec-content-v29/assets/samuel_resistance_default_v29.png",
+        "sha256": "3bee279e5253ab681bd7a95f7215bee4ab142d0e8f424ec4a594f7f529f83ded",
+        "dimensions": [
+          836,
+          1881
+        ],
+        "report": "qa-v29/INDEPENDENT_CHARACTERS.json",
+        "archiveRecoveryHoldClosed": false
+      },
+      "sourceIdentityId": "RES_SAMUEL_JORDAN"
+    }
+  ],
+  "selectedCount": 3,
+  "priorityOrder": [
+    "becca_resistance_default_v29",
+    "martin_resistance_default_v29",
+    "samuel_resistance_default_v29"
+  ],
+  "manifestAudits": [
+    {
+      "release": "V21",
+      "path": "production-archives/rec-media/v21/ASSET_MANIFEST_V21.json",
+      "sha256": "4dd3a173a9671e9c9834bfcce43db5c3e7d067514b7747427cde0b1d02f12aee",
+      "assetRows": 29,
+      "candidateRows": []
+    },
+    {
+      "release": "V22",
+      "path": "production-archives/rec-media/v22/ASSET_MANIFEST_V22.json",
+      "sha256": "b7c705921bc0cf353ea5e7ef8742d5cde39e1187095e5e5f884def7912eb0a35",
+      "assetRows": 80,
+      "candidateRows": []
+    },
+    {
+      "release": "V23",
+      "path": "production-archives/rec-media/v23/ASSET_MANIFEST_V23.json",
+      "sha256": "9cac198ee8040930e9832856b1f45afb9d094405eeba07c04ef0e86907cc0294",
+      "assetRows": 11,
+      "candidateRows": []
+    },
+    {
+      "release": "V24",
+      "path": "production-archives/rec-media/v24/ASSET_MANIFEST_V24.json",
+      "sha256": "c97b3c08a75f6920c75330a76712021b432261e4841724efa1cbf1437eda1452",
+      "assetRows": 23,
+      "candidateRows": []
+    },
+    {
+      "release": "V25",
+      "path": "production-archives/rec-media/v25/ASSET_MANIFEST_V25.json",
+      "sha256": "348ceb2ddb183a40da6a73dada8b42c024af42710124b0378286577430dc9901",
+      "assetRows": 8,
+      "candidateRows": []
+    },
+    {
+      "release": "V26",
+      "path": "production-archives/rec-media/v26/ASSET_MANIFEST_V26.json",
+      "sha256": "246f9ff685a9647b122a2ecace28dff7afba6ea8eb81fefc152671f2bd4f59ca",
+      "assetRows": 12,
+      "candidateRows": []
+    },
+    {
+      "release": "V27",
+      "path": "production-archives/rec-media/v27/ASSET_MANIFEST_V27.json",
+      "sha256": "0b4fcd57f1621baab289e703c78087f76e727554b16708b405417b1f6a8cde94",
+      "assetRows": 8,
+      "candidateRows": []
+    },
+    {
+      "release": "V28",
+      "path": "production-archives/rec-media/v28/ASSET_MANIFEST_V28.json",
+      "sha256": "602599188db42e7555d2613628b41ccd30aeb4ce69313821055167c7d231f44b",
+      "assetRows": 6,
+      "candidateRows": []
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "/workspace/scratch/310aab2e7385/v29-character-references/manual-official-en.html",
+      "url": "https://game.capcom.com/manual/resistance/en/ps4/page/2/3",
+      "bytes": 2700,
+      "sha256": "e5b5624f4299dd2619209c6201995d3a92214dd8fad2a411cd1c73be38e5f75c"
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v29-character-references/manual-official-bundle.js",
+      "url": "https://game.capcom.com/manual/resistance/bundle.js?t=202206201100",
+      "bytes": 456425,
+      "sha256": "d1209ff755ddff10fdea12a6552d23a93029c637862d81d42077d7c371ea5f87"
+    },
+    {
+      "path": "/workspace/scratch/310aab2e7385/v29-character-references/manual-official-data-en.json",
+      "url": "https://game.capcom.com/manual/resistance/locale_resistance/data/en.json",
+      "bytes": 171187,
+      "sha256": "bf2ddd67898a16b42f3ddacda09d04cba5ddc9c9d95d0cf00294e29ef4b82a3c"
+    }
+  ],
+  "runtimeSourceHashes": {
+    "src/re-data.js": "090cf6e14a5ddf73291bcc443db1500e1810911beb926b4b4e26f9b0160b355a",
+    "data/catalog-expansion-v070.json": "42c26f9c46886059c53a401700c85b4b2d3aec687d2517a18a68af849270addb"
+  },
+  "historicalArchiveRecovery": {
+    "trackedV4ArchivePaths": [],
+    "SamuelHold": "ARCHIVE_RECOVERY_HOLD remains open; V4 twelve right-facing frames not recovered or compared.",
+    "globalAbsenceCertified": false
+  },
+  "excludedKnownHolds": [
+    {
+      "identity": "January Van Sant Resistance",
+      "status": "blocked_lettering_mismatch",
+      "release": "V28",
+      "action": "No retry proposed in this research."
+    },
+    {
+      "identity": "Leon RE2R Classic Police",
+      "status": "generation_refused_V28",
+      "action": "No retry."
+    },
+    {
+      "identity": "Leon Arklay Sheriff",
+      "status": "generation_refused_V27",
+      "action": "No retry."
+    },
+    {
+      "identity": "Jake RE6",
+      "status": "retail_badge_source_hold",
+      "action": "No generation proposed."
+    }
+  ],
+  "limits": [
+    "Publisher-native references establish visible designs and poses, not extracted meshes or animation completeness.",
+    "Only the visible inscriptions and surfaces are to be reproduced; hidden detail must remain occluded.",
+    "No combat or roster mutation is authorized by this research artifact."
+  ],
+  "deferredAlternative": {
+    "person": "Daniel Fabron",
+    "edition": "Resident Evil Resistance (2020)",
+    "status": "not_qualified_for_full_body_sprite",
+    "reason": "The native publisher image available in this manual is a head-and-torso portrait. It supplies no legs, feet or complete stance, so it cannot replace the three full-body references without inventing unseen anatomy/costume.",
+    "source": {
+      "page": "https://game.capcom.com/manual/resistance/en/ps4/page/3/4",
+      "image": "https://game.capcom.com/manual/resistance/locale_resistance/page/34_6_1.jpg",
+      "dataURL": "https://game.capcom.com/manual/resistance/locale_resistance/data/en.json",
+      "dataPath": [
+        "contents",
+        "Mastermind Gameplay",
+        "Characteristics and Skills",
+        "5"
+      ],
+      "role": "publisher_native_character_portrait",
+      "path": "/workspace/scratch/310aab2e7385/v29-character-references/daniel-resistance-official-manual.jpg",
+      "bytes": 1048345,
+      "sha256": "a0a360f9b6c4214c3eeec694859f0e1107f6c8dbc5b256a8caf307189039e1c0",
+      "width": 1080,
+      "height": 1222,
+      "mode": "RGB",
+      "inspectedWithViewImage": true,
+      "fullBodyVisible": false
+    },
+    "generationProposed": false,
+    "globalAbsenceCertified": false
+  }
+}

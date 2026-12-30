@@ -1,0 +1,77 @@
+name: V28 targeted shared gallery and content delivery
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'codex/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: content-v28-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  integration:
+    name: V28 real media, shared gallery and V27 regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install existing pinned verification tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/v28-venv"
+          "$RUNNER_TEMP/v28-venv/bin/python" -m pip install --timeout 60 --retries 2 Pillow==12.3.0
+          echo "$RUNNER_TEMP/v28-venv/bin" >> "$GITHUB_PATH"
+          npm install --no-audit --no-fund --no-save --package-lock=false --fetch-timeout=60000 --fetch-retries=2 playwright@1.64.1 @puppeteer/browsers@2.10.10
+      - name: Verify preserved V27 data with the original verifier and domain recipe
+        run: |
+          mkdir -p qa-v27/v28-regression qa-v28
+          python3 scripts/assemble-v27.py --check
+          node --test tests/rec-content-v27.test.mjs
+          node scripts/verify-v27-content.mjs --report=qa-v27/v28-regression/content-source.json
+      - name: Verify actual V28 data, explicit profiles and protected original bytes
+        run: |
+          python3 scripts/assemble-v28.py --check
+          node --test tests/rec-content-v28.test.mjs
+          node scripts/verify-v28-content.mjs --report=qa-v28/content-source.json
+      - name: Build complete checkout and compare both delivered lots byte for byte
+        run: |
+          npm run build
+          node scripts/verify-v27-content.mjs --dist=dist --report=qa-v27/v28-regression/content-build.json
+          node scripts/verify-v28-content.mjs --dist=dist --report=qa-v28/content-build.json
+      - name: Install the browser version already used by the project
+        run: |
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {install, Browser} from '@puppeteer/browsers';
+          const browser = await install({browser: Browser.CHROME, buildId: '154.0.8037.57',
+            cacheDir: path.join(process.env.RUNNER_TEMP, 'v28-chrome')});
+          fs.appendFileSync(process.env.GITHUB_ENV, 'CHROME_BIN=' + browser.executablePath + '\n');
+          JS
+      - name: Run the unchanged V27 Chromium recipe against the shared reader
+        run: node tests/browser-v27-integration.mjs --root=dist --report=qa-v27/v28-regression/browser.json
+      - name: Exercise actual V28 PNGs, lot switching, late resources and native history restoration
+        run: node tests/browser-v28-integration.mjs --root=dist --report=qa-v28/browser.json
+      - name: Preserve fresh V28 evidence and separately named V27 regression evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v28-targeted-${{ github.run_id }}
+          path: |
+            qa-v28/
+            qa-v27/v28-regression/
+          if-no-files-found: warn
+          retention-days: 14

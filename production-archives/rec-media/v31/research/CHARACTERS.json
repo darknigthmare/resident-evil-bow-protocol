@@ -1,0 +1,735 @@
+{
+  "schema": "rec.v31.character-research/1",
+  "release": "V31",
+  "date": "2026-12-14",
+  "baseline": "f5eef3f032c5538277d1697c616ede0d7be0fc1d",
+  "researcher": "audit_assets",
+  "status": "Five first-Outbreak base-outfit CG masters and ten native corroborants visually inspected; candidates qualified for static generation with explicit source limits.",
+  "guides": {
+    "reused": [
+      "create-game-assets"
+    ],
+    "revision": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+    "AGENTSReadAgain": true
+  },
+  "audit": {
+    "registries": [
+      {
+        "release": "V21",
+        "path": "production-archives/rec-media/v21/ASSET_MANIFEST_V21.json",
+        "sha256": "4dd3a173a9671e9c9834bfcce43db5c3e7d067514b7747427cde0b1d02f12aee",
+        "assetRows": 29,
+        "candidateMatches": []
+      },
+      {
+        "release": "V22",
+        "path": "production-archives/rec-media/v22/ASSET_MANIFEST_V22.json",
+        "sha256": "b7c705921bc0cf353ea5e7ef8742d5cde39e1187095e5e5f884def7912eb0a35",
+        "assetRows": 80,
+        "candidateMatches": []
+      },
+      {
+        "release": "V23",
+        "path": "production-archives/rec-media/v23/ASSET_MANIFEST_V23.json",
+        "sha256": "9cac198ee8040930e9832856b1f45afb9d094405eeba07c04ef0e86907cc0294",
+        "assetRows": 11,
+        "candidateMatches": []
+      },
+      {
+        "release": "V24",
+        "path": "production-archives/rec-media/v24/ASSET_MANIFEST_V24.json",
+        "sha256": "c97b3c08a75f6920c75330a76712021b432261e4841724efa1cbf1437eda1452",
+        "assetRows": 23,
+        "candidateMatches": []
+      },
+      {
+        "release": "V25",
+        "path": "production-archives/rec-media/v25/ASSET_MANIFEST_V25.json",
+        "sha256": "348ceb2ddb183a40da6a73dada8b42c024af42710124b0378286577430dc9901",
+        "assetRows": 8,
+        "candidateMatches": []
+      },
+      {
+        "release": "V26",
+        "path": "production-archives/rec-media/v26/ASSET_MANIFEST_V26.json",
+        "sha256": "246f9ff685a9647b122a2ecace28dff7afba6ea8eb81fefc152671f2bd4f59ca",
+        "assetRows": 12,
+        "candidateMatches": []
+      },
+      {
+        "release": "V27",
+        "path": "production-archives/rec-media/v27/ASSET_MANIFEST_V27.json",
+        "sha256": "0b4fcd57f1621baab289e703c78087f76e727554b16708b405417b1f6a8cde94",
+        "assetRows": 8,
+        "candidateMatches": []
+      },
+      {
+        "release": "V28",
+        "path": "production-archives/rec-media/v28/ASSET_MANIFEST_V28.json",
+        "sha256": "602599188db42e7555d2613628b41ccd30aeb4ce69313821055167c7d231f44b",
+        "assetRows": 6,
+        "candidateMatches": []
+      },
+      {
+        "release": "V29",
+        "path": "production-archives/rec-media/v29/ASSET_MANIFEST_V29.json",
+        "sha256": "05e873ea763c11cd95901818c1361109fb5b0e576d1b2680f341d03b320c9119",
+        "assetRows": 9,
+        "candidateMatches": []
+      },
+      {
+        "release": "V30",
+        "path": "production-archives/rec-media/v30/ASSET_MANIFEST_V30.json",
+        "sha256": "f98f8d5e4460017b18088490ce52e3cbdfed8faf4893332bc4748a5ab5ec6846",
+        "assetRows": 9,
+        "candidateMatches": []
+      }
+    ],
+    "totalRowsInspected": 195,
+    "nominalTrackedPathMatches": [],
+    "trackedTreeEntries": 20480,
+    "runtimeLists": [
+      {
+        "path": "src/re-data.js",
+        "list": "fighters",
+        "entries": 115,
+        "matches": []
+      },
+      {
+        "path": "src/re-data.js",
+        "list": "catalog",
+        "entries": 389,
+        "matches": []
+      },
+      {
+        "path": "data/catalog-expansion-v070.json",
+        "list": "fighters",
+        "entries": 231,
+        "matches": []
+      },
+      {
+        "path": "data/catalog-expansion-v070.json",
+        "list": "records",
+        "entries": 274,
+        "matches": []
+      }
+    ],
+    "historicalInventory": "production-archives/rec-media/v22/inventory/INVENTAIRE_COMPLET_V22_20261124.json",
+    "historicalInventorySHA256": "32adcbffef77053995cacd6d0b5fc5077ecb697851cf29922d395c655720dee0",
+    "fullArchivesV3V4Recovered": false
+  },
+  "candidates": [
+    {
+      "id": "alyssa_outbreak_default_v31",
+      "identityId": "outbreak-alyssa-ashcroft",
+      "sourceIdentityId": "RES_ALYSSA_ASHCROFT",
+      "label": "Alyssa Ashcroft",
+      "person": "Alyssa Ashcroft",
+      "kind": "character",
+      "costume": "Base outfit — first Outbreak",
+      "edition": "Resident Evil Outbreak (PlayStation 2, 2003 Japan / 2004 Western release) — full-body CG render reproduced by a community guide",
+      "status": "qualified_for_source_guided_static_generation_with_limits",
+      "pose": "Standing near-front three-quarter pose, head and gaze toward image left, anatomical-right forearm raised at image left with curled empty fingers; anatomical-left arm crosses the waist beneath it.",
+      "asymmetry": [
+        "Raised anatomical-right hand at image left is empty; no lock pick, needle, cigarette or other object is visible.",
+        "Anatomical-left wrist has the metal watch; the hand remains near the right elbow/waist.",
+        "Press badge remains on anatomical-left chest, image right, without mirroring."
+      ],
+      "details": [
+        "Short layered light-brown/blond bob with a long front strand across one side of the face.",
+        "Burgundy double-breasted tailored jacket and matching trousers over a small visible black top.",
+        "Original jacket button pattern, lapels, pockets, watch and dark low shoes retained.",
+        "Both shoes, all visible fingers and the complete outer silhouette are inside the source canvas."
+      ],
+      "lettering": {
+        "verified": [
+          "813"
+        ],
+        "visibleButNotFullyTranscribed": [
+          "Small press-badge header/name/profession lines"
+        ],
+        "lock": "Keep the visible number 813, portrait on the right half and dark bar pattern below. Copy the remaining small badge shapes from the master without inventing expanded text.",
+        "detailInspection": "source-detail-inspection.png"
+      },
+      "prompt": "Create one static full-body illustration of Alyssa Ashcroft in the first Resident Evil Outbreak base outfit, using the supplied whole-body CG reference as the sole pose and camera authority. Preserve the reference proportions, facial identity, orientation and visible silhouette. Standing near-front three-quarter pose, head and gaze toward image left, anatomical-right forearm raised at image left with curled empty fingers; anatomical-left arm crosses the waist beneath it. Raised anatomical-right hand at image left is empty; no lock pick, needle, cigarette or other object is visible. Anatomical-left wrist has the metal watch; the hand remains near the right elbow/waist. Press badge remains on anatomical-left chest, image right, without mirroring. Short layered light-brown/blond bob with a long front strand across one side of the face. Burgundy double-breasted tailored jacket and matching trousers over a small visible black top. Original jacket button pattern, lapels, pockets, watch and dark low shoes retained. Both shoes, all visible fingers and the complete outer silhouette are inside the source canvas. Keep the visible number 813, portrait on the right half and dark bar pattern below. Copy the remaining small badge shapes from the master without inventing expanded text. Preserve natural self-occlusion; do not invent hidden hands or alter the pose from supporting screenshots. Isolate the complete visible figure on genuine transparent RGBA, with clear transparent margin above the hair and below all shoes and around every visible extremity. Remove any source white background without adding a ground plane, shadow backdrop, halo, caption or interface. No mirroring, tight cropping or extra props. Fine unresolved details remain source-guided rather than invented text. This is a new presentation illustration, not an extracted native frame.",
+      "sources": [
+        {
+          "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+          "image": "https://static.wixstatic.com/media/716f3f_34254dd80ae34d44bb339960ffe9baac~mv2.png",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/alyssa-outbreak-guide-render.png",
+          "bytes": 452628,
+          "sha256": "731620518ac0753a171a748509a7e64cd9fe62fae4fd37aa58ec3037b4cc5c3c",
+          "width": 644,
+          "height": 1242,
+          "mode": "RGBA",
+          "alphaRange": [
+            0,
+            255
+          ],
+          "role": "full_body_cg_reference_community_mirror",
+          "inspectedWithViewImage": true,
+          "notes": "The sole full-body pose authority. Community-hosted CG reproduction; upstream press-original provenance and any original cutout treatment are unverified."
+        },
+        {
+          "page": "https://www.evilresource.com/resident-evil-outbreak/characters/alyssa-ashcroft",
+          "image": "https://www.evilresource.com/images/data/full/reoutbreak/alyssa-ashcroft.png?d473914d",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/alyssa-outbreak-evilresource.png",
+          "bytes": 89384,
+          "sha256": "46df6a79713a5b117f9a44992f896390a14b73cee3e954bfa4f8664ce7f61664",
+          "width": 450,
+          "height": 360,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_character_face_reference",
+          "inspectedWithViewImage": true,
+          "notes": "The native portrait corroborates the hairstyle, face and burgundy lapels. The backstep frame shows the same jacket/trousers and shoes in a different pose; it cannot replace the master camera."
+        },
+        {
+          "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+          "image": "https://static.wixstatic.com/media/716f3f_fdf798ab2dd148fb9fcb7396ae324b4e~mv2.jpg",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/alyssa-outbreak-native-backstep.jpg",
+          "bytes": 273302,
+          "sha256": "bcadd8d17cca1786a21ebe6e80e9634cf6758811fdd7dee8f00006ebeacaaad6",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_gameplay_corroboration",
+          "inspectedWithViewImage": true,
+          "notes": "The native portrait corroborates the hairstyle, face and burgundy lapels. The backstep frame shows the same jacket/trousers and shoes in a different pose; it cannot replace the master camera."
+        }
+      ],
+      "referencePathsForGeneration": [
+        "/workspace/scratch/310aab2e7385/v31-character-references/alyssa-outbreak-guide-render.png"
+      ],
+      "supportReferencesNotPoseAuthorities": [
+        "/workspace/scratch/310aab2e7385/v31-character-references/alyssa-outbreak-evilresource.png",
+        "/workspace/scratch/310aab2e7385/v31-character-references/alyssa-outbreak-native-backstep.jpg"
+      ],
+      "sourceLimits": [
+        "The badge contains readable large digits but the small lines do not justify a full textual transcription.",
+        "The raised fingers contain no confirmed object. Hidden surfaces and fine watch detail are not inferred."
+      ],
+      "primarySourceIsDirectPublisherHost": false,
+      "exactPressReleaseDateEstablished": false,
+      "confidence": {
+        "identity": "corroborated by named first-Outbreak portrait and native gameplay",
+        "pose": "whole-body community CG master inspected; single camera only",
+        "microdetail": "limited by source resolution and explicitly unresolved lettering",
+        "upstreamCGProvenance": "not certified"
+      },
+      "historicalTarget": {
+        "id": "RES_ALYSSA_ASHCROFT",
+        "edition": "Resident Evil Outbreak File #2",
+        "status": "NOT_OBSERVED_IN_AUDITED_LISTS_ARCHIVE_REVIEW_REQUIRED",
+        "notClosedByThisCandidate": true,
+        "historicalRefusals": [],
+        "relatedCostumeRefusals": [],
+        "sourceHolds": []
+      },
+      "absenceScope": "No match among V21–V30 asset rows, nominal published Git paths or the four inspected runtime lists. Unresolved V3/V4 archives prevent a global absence claim.",
+      "newRosterIdentityCertified": false,
+      "globalAbsenceCertified": false,
+      "canonicalFidelityCertified": false,
+      "combatAdmission": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "canMirror": false
+    },
+    {
+      "id": "cindy_outbreak_default_v31",
+      "identityId": "outbreak-cindy-lennox",
+      "sourceIdentityId": "RES_CINDY_LENNOX",
+      "label": "Cindy Lennox",
+      "person": "Cindy Lennox",
+      "kind": "character",
+      "costume": "Base outfit — first Outbreak",
+      "edition": "Resident Evil Outbreak (PlayStation 2, 2003 Japan / 2004 Western release) — full-body CG render reproduced by a community guide",
+      "status": "qualified_for_source_guided_static_generation_with_limits",
+      "pose": "Standing three-quarter pose with crossed legs, head turned toward image left; anatomical-right arm lowered at image left, anatomical-left arm behind the body with its visible hand holding the other forearm.",
+      "asymmetry": [
+        "Preserve the visible left-hand fingers holding the right forearm from behind the body; do not reveal the hidden left arm.",
+        "The thin bracelet remains on the lowered anatomical-right wrist.",
+        "Gold rectangular name badge is on anatomical-left chest, image right.",
+        "The shoes naturally overlap in this pose; preserve their visible contours and self-occlusion instead of spreading the legs."
+      ],
+      "details": [
+        "Blond updo with loose front strands, gray-blue and pale vertically striped shirt with rolled cuffs.",
+        "Black bow tie, gray fitted buttoned waistcoat and dark knee-length skirt.",
+        "Black pointed pumps with slender heels; all visible shoe contours lie inside the full source canvas.",
+        "No apron or herb case is visible in the selected master."
+      ],
+      "lettering": {
+        "verified": [],
+        "visibleButNotFullyTranscribed": [
+          "Small pale marks on the gold name badge"
+        ],
+        "lock": "Preserve the small badge as shown without typesetting a guessed name or extra lettering.",
+        "detailInspection": "source-detail-inspection.png"
+      },
+      "prompt": "Create one static full-body illustration of Cindy Lennox in the first Resident Evil Outbreak base outfit, using the supplied whole-body CG reference as the sole pose and camera authority. Preserve the reference proportions, facial identity, orientation and visible silhouette. Standing three-quarter pose with crossed legs, head turned toward image left; anatomical-right arm lowered at image left, anatomical-left arm behind the body with its visible hand holding the other forearm. Preserve the visible left-hand fingers holding the right forearm from behind the body; do not reveal the hidden left arm. The thin bracelet remains on the lowered anatomical-right wrist. Gold rectangular name badge is on anatomical-left chest, image right. The shoes naturally overlap in this pose; preserve their visible contours and self-occlusion instead of spreading the legs. Blond updo with loose front strands, gray-blue and pale vertically striped shirt with rolled cuffs. Black bow tie, gray fitted buttoned waistcoat and dark knee-length skirt. Black pointed pumps with slender heels; all visible shoe contours lie inside the full source canvas. No apron or herb case is visible in the selected master. Preserve the small badge as shown without typesetting a guessed name or extra lettering. Preserve natural self-occlusion; do not invent hidden hands or alter the pose from supporting screenshots. Isolate the complete visible figure on genuine transparent RGBA, with clear transparent margin above the hair and below all shoes and around every visible extremity. Remove any source white background without adding a ground plane, shadow backdrop, halo, caption or interface. No mirroring, tight cropping or extra props. Fine unresolved details remain source-guided rather than invented text. This is a new presentation illustration, not an extracted native frame.",
+      "sources": [
+        {
+          "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+          "image": "https://static.wixstatic.com/media/716f3f_6e9c98afeb86463598d085e764ec2f62~mv2.png",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/cindy-outbreak-guide-render.png",
+          "bytes": 455828,
+          "sha256": "36b5455d117ffb718f556a2ebce82caf8fc2a71e4475a870690a7e28dfee2d75",
+          "width": 480,
+          "height": 1666,
+          "mode": "RGBA",
+          "alphaRange": [
+            0,
+            255
+          ],
+          "role": "full_body_cg_reference_community_mirror",
+          "inspectedWithViewImage": true,
+          "notes": "The sole full-body pose authority. Community-hosted CG reproduction; upstream press-original provenance and any original cutout treatment are unverified."
+        },
+        {
+          "page": "https://www.evilresource.com/resident-evil-outbreak/characters/cindy-lennox",
+          "image": "https://www.evilresource.com/images/data/full/reoutbreak/cindy-lennox.png?74c36179",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/cindy-outbreak-evilresource.png",
+          "bytes": 90074,
+          "sha256": "246f45f6fbb7e9998c0096bfa0ef59708c5bb1956c3ac5c72b363d44e100c614",
+          "width": 450,
+          "height": 360,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_character_face_reference",
+          "inspectedWithViewImage": true,
+          "notes": "The native portrait corroborates hair, bow tie and striped shirt. The duck frame corroborates the waitress outfit, skirt, footwear and wrist accessories in another pose; it is not a silhouette authority."
+        },
+        {
+          "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+          "image": "https://static.wixstatic.com/media/716f3f_86dc05902bba4e7a8314ba720f3fadfd~mv2.jpg",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/cindy-outbreak-native-duck.jpg",
+          "bytes": 287725,
+          "sha256": "ee8f6a5cfb9ecd21836a08ee602249aa0d3b185792c494c9899b46895beb5751",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_gameplay_corroboration",
+          "inspectedWithViewImage": true,
+          "notes": "The native portrait corroborates hair, bow tie and striped shirt. The duck frame corroborates the waitress outfit, skirt, footwear and wrist accessories in another pose; it is not a silhouette authority."
+        }
+      ],
+      "referencePathsForGeneration": [
+        "/workspace/scratch/310aab2e7385/v31-character-references/cindy-outbreak-guide-render.png"
+      ],
+      "supportReferencesNotPoseAuthorities": [
+        "/workspace/scratch/310aab2e7385/v31-character-references/cindy-outbreak-evilresource.png",
+        "/workspace/scratch/310aab2e7385/v31-character-references/cindy-outbreak-native-duck.jpg"
+      ],
+      "sourceLimits": [
+        "The rear shoe and left arm are partly hidden by her own body, not missing from the source crop.",
+        "Tiny name-tag text is unreadable. The native duck animation has different hands and must not be mixed into this pose."
+      ],
+      "primarySourceIsDirectPublisherHost": false,
+      "exactPressReleaseDateEstablished": false,
+      "confidence": {
+        "identity": "corroborated by named first-Outbreak portrait and native gameplay",
+        "pose": "whole-body community CG master inspected; single camera only",
+        "microdetail": "limited by source resolution and explicitly unresolved lettering",
+        "upstreamCGProvenance": "not certified"
+      },
+      "historicalTarget": {
+        "id": "RES_CINDY_LENNOX",
+        "edition": "Resident Evil Outbreak File #2",
+        "status": "NOT_OBSERVED_IN_AUDITED_LISTS_ARCHIVE_REVIEW_REQUIRED",
+        "notClosedByThisCandidate": true,
+        "historicalRefusals": [],
+        "relatedCostumeRefusals": [],
+        "sourceHolds": []
+      },
+      "absenceScope": "No match among V21–V30 asset rows, nominal published Git paths or the four inspected runtime lists. Unresolved V3/V4 archives prevent a global absence claim.",
+      "newRosterIdentityCertified": false,
+      "globalAbsenceCertified": false,
+      "canonicalFidelityCertified": false,
+      "combatAdmission": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "canMirror": false
+    },
+    {
+      "id": "george_outbreak_default_v31",
+      "identityId": "outbreak-george-hamilton",
+      "sourceIdentityId": "RES_GEORGE_HAMILTON",
+      "label": "George Hamilton",
+      "person": "George Hamilton",
+      "kind": "character",
+      "costume": "Base outfit — first Outbreak",
+      "edition": "Resident Evil Outbreak (PlayStation 2, 2003 Japan / 2004 Western release) — full-body CG render reproduced by a community guide",
+      "status": "qualified_for_source_guided_static_generation_with_limits",
+      "pose": "Upright near-front three-quarter stance, head and gaze toward image left, arms behind the torso with both hands hidden; both shoes on the ground in the master directions.",
+      "asymmetry": [
+        "Keep both hands out of view behind the back rather than inventing a hand pose.",
+        "Pale folded pocket square on anatomical-left breast, image right.",
+        "Retain the different orientations of the two dark-brown shoes."
+      ],
+      "details": [
+        "Short dark-brown hair with a loose front strand.",
+        "Gray tailored jacket with two dark front buttons and flap pockets.",
+        "Brown buttoned waistcoat, pale small-check shirt with open collar, no tie.",
+        "Dark slightly green trousers and complete dark-brown shoes.",
+        "No lab coat, stethoscope, medicine set or weapon is visible in this master."
+      ],
+      "lettering": {
+        "verified": [],
+        "visibleButNotFullyTranscribed": [],
+        "lock": "No new text, medical insignia or equipment."
+      },
+      "prompt": "Create one static full-body illustration of George Hamilton in the first Resident Evil Outbreak base outfit, using the supplied whole-body CG reference as the sole pose and camera authority. Preserve the reference proportions, facial identity, orientation and visible silhouette. Upright near-front three-quarter stance, head and gaze toward image left, arms behind the torso with both hands hidden; both shoes on the ground in the master directions. Keep both hands out of view behind the back rather than inventing a hand pose. Pale folded pocket square on anatomical-left breast, image right. Retain the different orientations of the two dark-brown shoes. Short dark-brown hair with a loose front strand. Gray tailored jacket with two dark front buttons and flap pockets. Brown buttoned waistcoat, pale small-check shirt with open collar, no tie. Dark slightly green trousers and complete dark-brown shoes. No lab coat, stethoscope, medicine set or weapon is visible in this master. No new text, medical insignia or equipment. Preserve natural self-occlusion; do not invent hidden hands or alter the pose from supporting screenshots. Isolate the complete visible figure on genuine transparent RGBA, with clear transparent margin above the hair and below all shoes and around every visible extremity. Remove any source white background without adding a ground plane, shadow backdrop, halo, caption or interface. No mirroring, tight cropping or extra props. Fine unresolved details remain source-guided rather than invented text. This is a new presentation illustration, not an extracted native frame.",
+      "sources": [
+        {
+          "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+          "image": "https://static.wixstatic.com/media/716f3f_f8b1438e2ae64d0f84d4b2a526e73cca~mv2.png",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/george-outbreak-guide-render.png",
+          "bytes": 647609,
+          "sha256": "a227335526f9f406e4383edda60dc20347dad80c703e02d7d7ead45da626f748",
+          "width": 525,
+          "height": 1519,
+          "mode": "RGBA",
+          "alphaRange": [
+            0,
+            255
+          ],
+          "role": "full_body_cg_reference_community_mirror",
+          "inspectedWithViewImage": true,
+          "notes": "The sole full-body pose authority. Community-hosted CG reproduction; upstream press-original provenance and any original cutout treatment are unverified."
+        },
+        {
+          "page": "https://www.evilresource.com/resident-evil-outbreak/characters/george-hamilton",
+          "image": "https://www.evilresource.com/images/data/full/reoutbreak/george-hamilton.png?6d492483",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/george-outbreak-evilresource.png",
+          "bytes": 100730,
+          "sha256": "f65ce98eb5d433b7f7e8ad8ede6c2eaf74d902d742283ba5d80aabec6f031f30",
+          "width": 450,
+          "height": 360,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_character_face_reference",
+          "inspectedWithViewImage": true,
+          "notes": "The native portrait corroborates face, open collar and layers. The tackle frame shows the same suit, waistcoat, shirt, pocket square and footwear, but its action and visible hands are not transferred into the standing pose."
+        },
+        {
+          "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+          "image": "https://static.wixstatic.com/media/716f3f_ea65638565f64afebd2a83cf2ba00556~mv2.jpg",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/george-outbreak-native-tackle.jpg",
+          "bytes": 273016,
+          "sha256": "f5a507b1b22e4f6b2d2e468874567d0aa27c1c5d97c77fd7c92283f21d954bac",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_gameplay_corroboration",
+          "inspectedWithViewImage": true,
+          "notes": "The native portrait corroborates face, open collar and layers. The tackle frame shows the same suit, waistcoat, shirt, pocket square and footwear, but its action and visible hands are not transferred into the standing pose."
+        }
+      ],
+      "referencePathsForGeneration": [
+        "/workspace/scratch/310aab2e7385/v31-character-references/george-outbreak-guide-render.png"
+      ],
+      "supportReferencesNotPoseAuthorities": [
+        "/workspace/scratch/310aab2e7385/v31-character-references/george-outbreak-evilresource.png",
+        "/workspace/scratch/310aab2e7385/v31-character-references/george-outbreak-native-tackle.jpg"
+      ],
+      "sourceLimits": [
+        "Hands and rear garment surfaces remain hidden; no secondary pose may reveal invented anatomy.",
+        "Tiny fabric pattern and buttons are defined only by the resolution of the full CG master."
+      ],
+      "primarySourceIsDirectPublisherHost": false,
+      "exactPressReleaseDateEstablished": false,
+      "confidence": {
+        "identity": "corroborated by named first-Outbreak portrait and native gameplay",
+        "pose": "whole-body community CG master inspected; single camera only",
+        "microdetail": "limited by source resolution and explicitly unresolved lettering",
+        "upstreamCGProvenance": "not certified"
+      },
+      "historicalTarget": {
+        "id": "RES_GEORGE_HAMILTON",
+        "edition": "Resident Evil Outbreak File #2",
+        "status": "NOT_OBSERVED_IN_AUDITED_LISTS_ARCHIVE_REVIEW_REQUIRED",
+        "notClosedByThisCandidate": true,
+        "historicalRefusals": [],
+        "relatedCostumeRefusals": [],
+        "sourceHolds": []
+      },
+      "absenceScope": "No match among V21–V30 asset rows, nominal published Git paths or the four inspected runtime lists. Unresolved V3/V4 archives prevent a global absence claim.",
+      "newRosterIdentityCertified": false,
+      "globalAbsenceCertified": false,
+      "canonicalFidelityCertified": false,
+      "combatAdmission": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "canMirror": false
+    },
+    {
+      "id": "jim_outbreak_default_v31",
+      "identityId": "outbreak-jim-chapman",
+      "sourceIdentityId": "RES_JIM_CHAPMAN",
+      "label": "Jim Chapman",
+      "person": "Jim Chapman",
+      "kind": "character",
+      "costume": "Base outfit — first Outbreak",
+      "edition": "Resident Evil Outbreak (PlayStation 2, 2003 Japan / 2004 Western release) — full-body CG render reproduced by a community guide",
+      "status": "qualified_for_source_guided_static_generation_with_limits",
+      "pose": "Standing near-front three-quarter pose, head and gaze toward image right with mouth open; anatomical-left hand raised open at image right, anatomical-right hand lowered at image left holding the cap.",
+      "asymmetry": [
+        "The dark-blue cap with red band remains in the lowered anatomical-right hand, not on the head.",
+        "Raised anatomical-left hand stays open with the master finger positions; no coin is clearly visible to add.",
+        "Small blue/white transit patch remains on anatomical-right chest, image left."
+      ],
+      "details": [
+        "Short bleached-blond curls and dark skin; preserve the native face proportions.",
+        "Open dark-blue zip jacket with red shoulder stripes, pale-blue shirt and diagonal-striped dark purple tie.",
+        "Gray trousers, belt and both complete gray/black/white sneakers with the visible small colored accents.",
+        "Complete cap and shoe silhouettes are visible in the full master."
+      ],
+      "lettering": {
+        "verified": [],
+        "visibleButNotFullyTranscribed": [
+          "Blue/white transit chest logo with a large R-shaped element and tiny lines"
+        ],
+        "lock": "Copy the small logo shapes from the master. Do not invent a full transit-company name or typeset guessed initials.",
+        "detailInspection": "source-detail-inspection.png"
+      },
+      "prompt": "Create one static full-body illustration of Jim Chapman in the first Resident Evil Outbreak base outfit, using the supplied whole-body CG reference as the sole pose and camera authority. Preserve the reference proportions, facial identity, orientation and visible silhouette. Standing near-front three-quarter pose, head and gaze toward image right with mouth open; anatomical-left hand raised open at image right, anatomical-right hand lowered at image left holding the cap. The dark-blue cap with red band remains in the lowered anatomical-right hand, not on the head. Raised anatomical-left hand stays open with the master finger positions; no coin is clearly visible to add. Small blue/white transit patch remains on anatomical-right chest, image left. Short bleached-blond curls and dark skin; preserve the native face proportions. Open dark-blue zip jacket with red shoulder stripes, pale-blue shirt and diagonal-striped dark purple tie. Gray trousers, belt and both complete gray/black/white sneakers with the visible small colored accents. Complete cap and shoe silhouettes are visible in the full master. Copy the small logo shapes from the master. Do not invent a full transit-company name or typeset guessed initials. Preserve natural self-occlusion; do not invent hidden hands or alter the pose from supporting screenshots. Isolate the complete visible figure on genuine transparent RGBA, with clear transparent margin above the hair and below all shoes and around every visible extremity. Remove any source white background without adding a ground plane, shadow backdrop, halo, caption or interface. No mirroring, tight cropping or extra props. Fine unresolved details remain source-guided rather than invented text. This is a new presentation illustration, not an extracted native frame.",
+      "sources": [
+        {
+          "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+          "image": "https://static.wixstatic.com/media/716f3f_ed7915ef4cc8461ebadcb9759de9dbc1~mv2.png",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/jim-outbreak-guide-render.png",
+          "bytes": 538394,
+          "sha256": "b1bcc1bf86b6e6ac6edb1d4cf7302c8b1fa460f804e389b1c577152af13abb8f",
+          "width": 600,
+          "height": 1200,
+          "mode": "RGBA",
+          "alphaRange": [
+            0,
+            255
+          ],
+          "role": "full_body_cg_reference_community_mirror",
+          "inspectedWithViewImage": true,
+          "notes": "The sole full-body pose authority. Community-hosted CG reproduction; upstream press-original provenance and any original cutout treatment are unverified."
+        },
+        {
+          "page": "https://www.evilresource.com/resident-evil-outbreak/characters/jim-chapman",
+          "image": "https://www.evilresource.com/images/data/full/reoutbreak/jim-chapman.png?69aa4253",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/jim-outbreak-evilresource.png",
+          "bytes": 107644,
+          "sha256": "d661b4f841b740df57bd504c8867e364de38cfc740ead1c2c32f7084921badc4",
+          "width": 450,
+          "height": 360,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_character_face_reference",
+          "inspectedWithViewImage": true,
+          "notes": "The portrait corroborates hair, face, shirt and jacket. The coin-action frame corroborates the uniform, tie, cap design and footwear but has a different stance, headwear placement and overlaid Heads text; none of those pose/UI changes is transferred."
+        },
+        {
+          "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+          "image": "https://static.wixstatic.com/media/716f3f_550a0b561e744e1f90bc776f9472151e~mv2.jpg",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/jim-outbreak-native-coin.jpg",
+          "bytes": 286515,
+          "sha256": "627bbbc8ded195e8a459379b2a412d73bab7d0fc8dd64df5592d6ca42e28f87d",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_gameplay_corroboration",
+          "inspectedWithViewImage": true,
+          "notes": "The portrait corroborates hair, face, shirt and jacket. The coin-action frame corroborates the uniform, tie, cap design and footwear but has a different stance, headwear placement and overlaid Heads text; none of those pose/UI changes is transferred."
+        }
+      ],
+      "referencePathsForGeneration": [
+        "/workspace/scratch/310aab2e7385/v31-character-references/jim-outbreak-guide-render.png"
+      ],
+      "supportReferencesNotPoseAuthorities": [
+        "/workspace/scratch/310aab2e7385/v31-character-references/jim-outbreak-evilresource.png",
+        "/workspace/scratch/310aab2e7385/v31-character-references/jim-outbreak-native-coin.jpg"
+      ],
+      "sourceLimits": [
+        "The RGBA master includes an opaque white background region; this is source presentation, not a white panel to reproduce in the final sprite.",
+        "The native coin-action corroborant wears the cap on his head; only the full CG master controls the cap-in-hand pose.",
+        "No new coin, weapon or enlarged lettering may be inferred from his gameplay abilities."
+      ],
+      "primarySourceIsDirectPublisherHost": false,
+      "exactPressReleaseDateEstablished": false,
+      "confidence": {
+        "identity": "corroborated by named first-Outbreak portrait and native gameplay",
+        "pose": "whole-body community CG master inspected; single camera only",
+        "microdetail": "limited by source resolution and explicitly unresolved lettering",
+        "upstreamCGProvenance": "not certified"
+      },
+      "historicalTarget": {
+        "id": "RES_JIM_CHAPMAN",
+        "edition": "Resident Evil Outbreak File #2",
+        "status": "NOT_OBSERVED_IN_AUDITED_LISTS_ARCHIVE_REVIEW_REQUIRED",
+        "notClosedByThisCandidate": true,
+        "historicalRefusals": [],
+        "relatedCostumeRefusals": [],
+        "sourceHolds": []
+      },
+      "absenceScope": "No match among V21–V30 asset rows, nominal published Git paths or the four inspected runtime lists. Unresolved V3/V4 archives prevent a global absence claim.",
+      "newRosterIdentityCertified": false,
+      "globalAbsenceCertified": false,
+      "canonicalFidelityCertified": false,
+      "combatAdmission": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "canMirror": false
+    },
+    {
+      "id": "yoko_outbreak_default_v31",
+      "identityId": "outbreak-yoko-suzuki",
+      "sourceIdentityId": "RES_YOKO_SUZUKI",
+      "label": "Yoko Suzuki",
+      "person": "Yoko Suzuki",
+      "kind": "character",
+      "costume": "Base outfit — first Outbreak",
+      "edition": "Resident Evil Outbreak (PlayStation 2, 2003 Japan / 2004 Western release) — full-body CG render reproduced by a community guide",
+      "status": "qualified_for_source_guided_static_generation_with_limits",
+      "pose": "Near-front standing/step pose with head and gaze toward image right, anatomical-right hand gripping the backpack strap at image left and anatomical-left arm lowered at image right; right foot forward and the other shoe behind.",
+      "asymmetry": [
+        "Keep the gripping right hand on the image-left strap and the free left hand lowered.",
+        "The backpack is largely hidden behind the torso; retain only the source-visible straps and small exposed parts.",
+        "Retain the staggered feet, trouser cuffs and visible brown shoe contours."
+      ],
+      "details": [
+        "Short straight dark-brown bob, open green long-sleeve overshirt and charcoal tee-shirt.",
+        "Gray-blue jeans with broad rolled cuffs and brown lace-up shoes with warm-colored soles.",
+        "Dark backpack straps on both shoulders; no glasses or weapon in the master.",
+        "All visible fingers and both shoes lie inside the original canvas."
+      ],
+      "lettering": {
+        "verified": [],
+        "visibleButNotFullyTranscribed": [],
+        "lock": "No added text, badges or logos."
+      },
+      "prompt": "Create one static full-body illustration of Yoko Suzuki in the first Resident Evil Outbreak base outfit, using the supplied whole-body CG reference as the sole pose and camera authority. Preserve the reference proportions, facial identity, orientation and visible silhouette. Near-front standing/step pose with head and gaze toward image right, anatomical-right hand gripping the backpack strap at image left and anatomical-left arm lowered at image right; right foot forward and the other shoe behind. Keep the gripping right hand on the image-left strap and the free left hand lowered. The backpack is largely hidden behind the torso; retain only the source-visible straps and small exposed parts. Retain the staggered feet, trouser cuffs and visible brown shoe contours. Short straight dark-brown bob, open green long-sleeve overshirt and charcoal tee-shirt. Gray-blue jeans with broad rolled cuffs and brown lace-up shoes with warm-colored soles. Dark backpack straps on both shoulders; no glasses or weapon in the master. All visible fingers and both shoes lie inside the original canvas. No added text, badges or logos. Preserve natural self-occlusion; do not invent hidden hands or alter the pose from supporting screenshots. Isolate the complete visible figure on genuine transparent RGBA, with clear transparent margin above the hair and below all shoes and around every visible extremity. Remove any source white background without adding a ground plane, shadow backdrop, halo, caption or interface. No mirroring, tight cropping or extra props. Fine unresolved details remain source-guided rather than invented text. This is a new presentation illustration, not an extracted native frame.",
+      "sources": [
+        {
+          "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+          "image": "https://static.wixstatic.com/media/716f3f_f3421058697d493b89eb033d9b37d4bb~mv2.png",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/yoko-outbreak-guide-render.png",
+          "bytes": 410462,
+          "sha256": "ed659df429ee3f729180143ab9b740666e865f8e48013142afc2e1b0940b434b",
+          "width": 550,
+          "height": 1200,
+          "mode": "RGBA",
+          "alphaRange": [
+            0,
+            255
+          ],
+          "role": "full_body_cg_reference_community_mirror",
+          "inspectedWithViewImage": true,
+          "notes": "The sole full-body pose authority. Community-hosted CG reproduction; upstream press-original provenance and any original cutout treatment are unverified."
+        },
+        {
+          "page": "https://www.evilresource.com/resident-evil-outbreak/characters/yoko-suzuki",
+          "image": "https://www.evilresource.com/images/data/full/reoutbreak/yoko-suzuki.png?26511709",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/yoko-outbreak-evilresource.png",
+          "bytes": 94371,
+          "sha256": "477c2ad66e9b5011d84e2540b440060bd3af298141b26e0cd05db7888bd39d8e",
+          "width": 450,
+          "height": 360,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_character_face_reference",
+          "inspectedWithViewImage": true,
+          "notes": "The portrait corroborates face, haircut, green shirt, dark tee-shirt and strap grip. The escape frame corroborates jeans, broad cuffs, shoes and backpack from a different action/back view; no camera fusion."
+        },
+        {
+          "page": "https://sairentoz7.wixsite.com/reoutbreakguide/characters",
+          "image": "https://static.wixstatic.com/media/716f3f_4b7a8c5958a148b2a09dce966b89d232~mv2.jpg",
+          "local": "/workspace/scratch/310aab2e7385/v31-character-references/yoko-outbreak-native-escape.jpg",
+          "bytes": 279999,
+          "sha256": "dfe18c330bc0fd3590c645affdfdb667709b0ff748e8fff58d93e440734f0c6b",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "alphaRange": null,
+          "role": "native_gameplay_corroboration",
+          "inspectedWithViewImage": true,
+          "notes": "The portrait corroborates face, haircut, green shirt, dark tee-shirt and strap grip. The escape frame corroborates jeans, broad cuffs, shoes and backpack from a different action/back view; no camera fusion."
+        }
+      ],
+      "referencePathsForGeneration": [
+        "/workspace/scratch/310aab2e7385/v31-character-references/yoko-outbreak-guide-render.png"
+      ],
+      "supportReferencesNotPoseAuthorities": [
+        "/workspace/scratch/310aab2e7385/v31-character-references/yoko-outbreak-evilresource.png",
+        "/workspace/scratch/310aab2e7385/v31-character-references/yoko-outbreak-native-escape.jpg"
+      ],
+      "sourceLimits": [
+        "The RGBA master includes an opaque white background region that must not be copied as a sprite backdrop.",
+        "The prone escape corroborant exposes more of the backpack but is not authority for expanding hidden surfaces in the standing master."
+      ],
+      "primarySourceIsDirectPublisherHost": false,
+      "exactPressReleaseDateEstablished": false,
+      "confidence": {
+        "identity": "corroborated by named first-Outbreak portrait and native gameplay",
+        "pose": "whole-body community CG master inspected; single camera only",
+        "microdetail": "limited by source resolution and explicitly unresolved lettering",
+        "upstreamCGProvenance": "not certified"
+      },
+      "historicalTarget": {
+        "id": "RES_YOKO_SUZUKI",
+        "edition": "Resident Evil Outbreak File #2",
+        "status": "NOT_OBSERVED_IN_AUDITED_LISTS_ARCHIVE_REVIEW_REQUIRED",
+        "notClosedByThisCandidate": true,
+        "historicalRefusals": [],
+        "relatedCostumeRefusals": [],
+        "sourceHolds": []
+      },
+      "absenceScope": "No match among V21–V30 asset rows, nominal published Git paths or the four inspected runtime lists. Unresolved V3/V4 archives prevent a global absence claim.",
+      "newRosterIdentityCertified": false,
+      "globalAbsenceCertified": false,
+      "canonicalFidelityCertified": false,
+      "combatAdmission": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "canMirror": false
+    }
+  ],
+  "publisherIdentitySource": {
+    "page": "https://game.capcom.com/residentevil/en/re-history.html",
+    "title": "Looking back on the Resident Evil universe | Resident Evil Portal | CAPCOM",
+    "role": "publisher_identity_listing_only",
+    "observedVia": "Current web search result names Kevin, David, Mark, Cindy, George, Alyssa, Jim and Yoko under the first Outbreak. Direct web open failed and direct HTTP returned403, so no page/image bytes were acquired.",
+    "notAnatomyOrPoseReference": true
+  },
+  "provenanceBoundary": {
+    "wholeBodyMasters": "Five full-body CG reproductions hosted by a community guide of the first Outbreak. No direct-publisher-original byte claim.",
+    "corroborants": "Named Evil Resource native character portraits and first-Outbreak gameplay screenshots corroborate identity/outfit. They do not replace or combine poses with the master. Exact capture/emulator build is unspecified.",
+    "upstreamPressAttribution": "No exact E3 2003 press-disk byte equivalence established. V30 bibliography is not carried forward as proof for these five files.",
+    "firstGameVersusFile2": "First-Outbreak base outfits and inspected poses only. Historical File #2 records and V3/V4 recovery holds remain open."
+  },
+  "detailInspection": {
+    "path": "/workspace/scratch/310aab2e7385/v31-character-references/source-detail-inspection.png",
+    "bytes": 50023,
+    "sha256": "824f6843541be34767046dc1e2790ab856bee451dbe1cc0c6c75ee2985e7a808",
+    "inspectedWithViewImage": true,
+    "method": "Small QA-only source crops enlarged with nearest-neighbor sampling. No source pixels or delivered images rewritten. Not a generation input."
+  },
+  "acquisitionLog": "/workspace/scratch/310aab2e7385/v31-character-references/downloads.json",
+  "downloadedOriginalReferenceBytes": 4387681,
+  "diskFreeAtCompletion": 139808768,
+  "limitations": [
+    "Five static illustrations would complete this eight-survivor presentation set with the three V30 poses; that does not establish a complete combat roster or any native animation.",
+    "No global absence certification across unresolved compressed V3/V4 archives.",
+    "Unreadable badge lines are not expanded. Alyssa only has the large digits813 explicitly transcribed; her raised hand is empty.",
+    "Jim and Yoko masters contain opaque white background regions despite RGBA; the generated cutout must use actual transparency.",
+    "Source dimensions are recorded exactly. Generated dimensions, margins, alpha and fidelity still require independent review of the actual outputs."
+  ],
+  "knownExclusionsPreserved": [
+    "January V28 lettering mismatch remains blocked; no automatic retry.",
+    "Samuel V4 twelve right-facing frames remain under ARCHIVE_RECOVERY_HOLD.",
+    "Historical generation refusals are not relaunched under alternative names.",
+    "Jake RE6 commercial-badge source hold and older File #2/V3/V4 holds are unchanged."
+  ],
+  "generationPerformed": false,
+  "runtimeDataEdited": false
+}

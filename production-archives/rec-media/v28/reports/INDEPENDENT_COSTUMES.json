@@ -1,0 +1,233 @@
+{
+  "schema": "rec.v28.costume-visual-review/1",
+  "reviewer": "audit_assets",
+  "date": "2026-12-14",
+  "baseline": "714d78156c9aac5898a10669642af50a4267df83",
+  "status": "Two static costume candidates independently reviewed with fidelity limits",
+  "method": {
+    "pixelDecode": "Pillow 13.0.0 read-only RGBA decode",
+    "composition": "@napi-rs/canvas and shared drawRectangle, native reference + dark/light generated panels",
+    "backgrounds": [
+      "#101719",
+      "#e4e6e3"
+    ],
+    "originalFilesModified": false,
+    "browserExecution": false
+  },
+  "assets": [
+    {
+      "id": "leon_re2r_98_v28",
+      "path": "modules/rec-content-v28/assets/leon_re2r_98_v28.png",
+      "sha256": "3855d5af6921018ade893700ec8cf3aff2d20c9d321c6aeaeff2e12eb507e0b4",
+      "bytes": 1421017,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 1112594,
+        "boundsByThreshold": {
+          "1": [
+            0,
+            67,
+            1010,
+            1536
+          ],
+          "16": [
+            157,
+            80,
+            877,
+            1522
+          ],
+          "128": [
+            157,
+            80,
+            877,
+            1521
+          ],
+          "250": [
+            159,
+            81,
+            872,
+            1520
+          ]
+        },
+        "visibleMarginsAt128": {
+          "left": 157,
+          "top": 80,
+          "right": 147,
+          "bottom": 15
+        },
+        "edgeMax": {
+          "top": 0,
+          "bottom": 1,
+          "left": 1,
+          "right": 0
+        }
+      },
+      "sources": [
+        {
+          "id": "leon_re2r_98_gallery.jpg",
+          "path": "/workspace/scratch/310aab2e7385/v28-costume-references/leon_re2r_98_gallery.jpg",
+          "page": "https://residentevil.fandom.com/wiki/Models_(RE2_remake)",
+          "image": "https://static.wikia.nocookie.net/residentevil/images/9/92/RE2_remake_MODEL_-_Leon_%28%2798%29.jpg/revision/latest?cb=20190216030000",
+          "role": "native_model_gallery_screenshot",
+          "bytes": 34050,
+          "sha256": "5af0d20209245c9d42df34cb71a00adb38f7d2e360c5be49c5e59070e5d2966b",
+          "width": 1920,
+          "height": 1080,
+          "format": "WEBP",
+          "visually_inspected": true,
+          "observations": "Entire low-polygon model aiming handgun right; geometric silhouette, low-resolution textures, square shoulder pads and boots visible.",
+          "modified": false
+        }
+      ],
+      "sourceFilesIndependentlyInspectedWithViewImage": [
+        "leon_re2r_98_gallery.jpg"
+      ],
+      "comparison": {
+        "path": "qa-v28/leon_re2r_98_v28-native-comparison.png",
+        "sha256": "e236c3ae8e4ac6ca9e688dc187bc345053efd3b2614765775e221eec97148428",
+        "inspectedWithViewImage": true,
+        "referenceCropForComparisonOnly": [
+          710,
+          60,
+          520,
+          990
+        ]
+      },
+      "reviewStatus": "reviewed_static_candidate_with_limits",
+      "observations": [
+        "The intended low-polygon character is retained: angular head, square shoulders/forearms, coarse blue uniform textures, R.P.D. chest lettering, pale belt and complete polygonal shoes.",
+        "Both hands aim the single handgun toward image right as in the full native gallery capture. No modern realistic body or extra tactical equipment was substituted.",
+        "Face shading, badge markings, hair texture and exact polygon edges remain regenerated approximations. The low-polygon appearance is an intentional edition feature, not a defect to smooth away."
+      ],
+      "hardStructuralDefectIdentified": false,
+      "opaqueBackgroundOrMassiveHaloObserved": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false
+    },
+    {
+      "id": "ashley_re4r_armor_v28",
+      "path": "modules/rec-content-v28/assets/ashley_re4r_armor_v28.png",
+      "sha256": "3a6fd31b2b7cdac82f630d61c59eb75de342f409b97366fcf0ebc6167d716c03",
+      "bytes": 1893618,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 1164503,
+        "boundsByThreshold": {
+          "1": [
+            139,
+            19,
+            966,
+            1518
+          ],
+          "16": [
+            234,
+            23,
+            787,
+            1511
+          ],
+          "128": [
+            234,
+            26,
+            787,
+            1511
+          ],
+          "250": [
+            241,
+            41,
+            786,
+            1510
+          ]
+        },
+        "visibleMarginsAt128": {
+          "left": 234,
+          "top": 26,
+          "right": 237,
+          "bottom": 25
+        },
+        "edgeMax": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0
+        }
+      },
+      "sources": [
+        {
+          "id": "ashley_armor_menu_neoseeker.jpg",
+          "path": "/workspace/scratch/310aab2e7385/v28-costume-references/ashley_armor_menu_neoseeker.jpg",
+          "page": "https://www.neoseeker.com/resident-evil-4-2023/guides/How_To_Unlock_Ashley_Armor_Costume",
+          "image": "https://cdn.staticneo.com/ew/d/dd/Resident_Evil_4_Ashley_Armor.jpg",
+          "role": "native_costume_menu_screenshot",
+          "bytes": 75628,
+          "sha256": "24b921af716814256ae4f6a514d1e9177db040139497d89e7971db8ec2cebe02",
+          "width": 1600,
+          "height": 900,
+          "format": "JPEG",
+          "visually_inspected": true,
+          "observations": "Native Extras menu spells Ashley costume Armor, with complete body in engraved silver plate, raised visor, red plume, hands on hips, sabatons and spurs visible.",
+          "modified": false
+        },
+        {
+          "id": "ashley_armor_fullbody_mythras.webp",
+          "path": "/workspace/scratch/310aab2e7385/v28-costume-references/ashley_armor_fullbody_mythras.webp",
+          "page": "https://gamertagmythras.com/blog/resident-evil-4/resident-evil-4-remake-ashley-guide",
+          "image": "https://gamertagmythras.com/images/blog/resident-evil-4/resident-evil-4-remake-ashley-guide/ashley-armor-costume.webp",
+          "role": "secondary_hosted_native_render",
+          "bytes": 117588,
+          "sha256": "db72a4c315a302d48ca3022e0a2926b9b17109e2a4df0c838ee726576553aa40",
+          "width": 454,
+          "height": 1200,
+          "format": "WEBP",
+          "visually_inspected": true,
+          "observations": "Full body render visually matches native menu pose and costume. Secondary hosting/extraction provenance only; cross-check against native menu.",
+          "modified": false
+        }
+      ],
+      "sourceFilesIndependentlyInspectedWithViewImage": [
+        "ashley_armor_menu_neoseeker.jpg",
+        "ashley_armor_fullbody_mythras.webp"
+      ],
+      "comparison": {
+        "path": "qa-v28/ashley_re4r_armor_v28-native-comparison.png",
+        "sha256": "874ca49c0357893ec0fcf9e81f87dda5c1254a5b784baa3492ae7cd82cabf2e7",
+        "inspectedWithViewImage": true,
+        "referenceCropForComparisonOnly": null
+      },
+      "reviewStatus": "reviewed_static_candidate_with_limits",
+      "observations": [
+        "The native Armor costume identity is retained: visible face inside raised visor, small red plume, engraved silver plates with gold-toned trim, hands at hips and elbows outward.",
+        "Articulated knee and thigh plates, both pointed sabatons and both rear ankle spurs remain visible. No closed-visor monster, weapon, shield or new fantasy ornament was identified.",
+        "Generated highlights are brighter and engraved lines/face shading are reinterpreted. The complete standing pose agrees with the native menu and corroborative isolated reference; exact surface texture is not certified."
+      ],
+      "hardStructuralDefectIdentified": false,
+      "opaqueBackgroundOrMassiveHaloObserved": false,
+      "canonicalFidelityCertified": false,
+      "originalGameFrames": false,
+      "nativeAnimationCertified": false,
+      "combatAdmission": false
+    }
+  ],
+  "limits": [
+    "Source-specific static images only, not combat admission or exact native-frame certification.",
+    "Composition does not prove browser PNG decoding; the exact-byte Chromium recipe is separate.",
+    "No automatic pixel cleanup or smoothing was performed."
+  ]
+}

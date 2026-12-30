@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark"><title>Atelier personnages, costumes et décors V27 — B.O.W. Protocol</title>
+  <link rel="stylesheet" href="style.css">
+</head><body>
+  <a class="skip" href="#main">Aller à l’atelier</a>
+  <header><a class="brand" href="../../index.html">B.O.W. PROTOCOL</a><nav aria-label="Navigation"><a href="../../dev.html">Centre DEV</a><a href="../rec-animation-v26/index.html">Atelier des créatures</a></nav></header>
+  <main id="main">
+    <p class="eyebrow" id="releaseName">PRODUCTION / V27</p>
+    <h1>Personnages, costumes et décors</h1>
+    <p class="intro">Parcourez les nouveaux visuels, comparez leur édition et retrouvez les références de chaque création.</p>
+    <div class="filters" aria-label="Filtrer les fichiers">
+      <label class="lot">Lot<select id="lot"><option value="" disabled hidden>Choisir</option><option value="V27" selected>V27</option><option value="V28">V28</option><option value="V29">V29</option><option value="V30">V30</option><option value="V31">V31</option></select></label>
+      <label class="category">Catégorie<select id="category" disabled><option value="all">Tout le lot</option><option value="character">Personnages</option><option value="costume">Costumes</option><option value="stage">Décors</option></select></label>
+      <label class="search">Rechercher<input id="search" type="search" maxlength="120" placeholder="Nom, costume ou édition…" disabled></label>
+      <button id="clearFilters" type="button" disabled>Effacer les filtres</button>
+    </div>
+    <div class="workspace">
+      <section class="catalogue" aria-labelledby="listTitle">
+        <div class="list-heading"><h2 id="listTitle">Fichiers du lot</h2><p id="resultCount" aria-live="polite">Chargement…</p></div>
+        <ul id="assetList" aria-label="Choisir un fichier"></ul>
+        <p id="empty" hidden>Aucun fichier ne correspond à ces filtres.</p>
+      </section>
+      <section class="preview" id="preview" aria-labelledby="assetName">
+        <div class="preview-heading"><div><p class="tag" id="assetKind">APERÇU DE PRODUCTION</p><h2 id="assetName">Choisissez un fichier</h2><p id="edition"></p></div>
+          <label class="background">Fond<select id="background"><option value="dark">Sombre</option><option value="light">Clair</option><option value="checker">Damier</option></select></label>
+        </div>
+        <canvas id="canvas" width="960" height="640" role="img" aria-label="Aucun aperçu chargé"></canvas>
+        <div class="feedback"><p id="status" role="status" aria-live="polite">Chargement du registre…</p><button id="retry" type="button" hidden>Recharger</button></div>
+        <div class="asset-actions"><a id="assetLink" target="_blank" rel="noopener" aria-disabled="true">Ouvrir le PNG</a><a id="downloadLink" aria-disabled="true">Télécharger le PNG</a></div>
+        <div class="details-grid">
+          <div>
+            <dl class="identity"><div id="personRow" hidden><dt>Personnage</dt><dd id="person">—</dd></div><div id="costumeRow" hidden><dt>Costume</dt><dd id="costume">—</dd></div><div><dt>Fichier</dt><dd id="dimensions">—</dd></div><div><dt>Présentation</dt><dd id="presentation">Image entière, proportions conservées</dd></div></dl>
+            <h3>Références</h3><ul id="sourceList" class="sources"></ul>
+          </div>
+          <div><h3>État du visuel</h3><p id="scope">Les images générées sont des propositions statiques pour le projet. La fidélité exacte et leur emploi en combat restent à qualifier.</p><ul id="notes" class="notes"></ul></div>
+        </div>
+        <details id="provenance"><summary>Provenance du fichier</summary><dl><dt>Identifiant</dt><dd id="assetId">—</dd><dt>Empreinte SHA-256</dt><dd id="checksum">—</dd><dt>Vérification à l’ouverture</dt><dd id="verification">Aucun fichier chargé</dd></dl><a id="manifestLink" href="manifest.json">Ouvrir le registre V27</a></details>
+      </section>
+    </div>
+    <p class="footnote">Cet atelier présente les fichiers du lot. Choisir un visuel ici change l’aperçu ; l’admission d’un personnage, d’un costume ou d’une arène dans le jeu se vérifie séparément.</p>
+  </main>
+  <script src="../fidelity-r31/performance/image-budget.js"></script>
+  <script type="module" src="page.js"></script>
+</body></html>

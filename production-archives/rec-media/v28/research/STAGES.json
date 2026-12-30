@@ -1,0 +1,600 @@
+{
+  "schema": "rec.stage-research.v28/1",
+  "created_on": "2026-12-14",
+  "head": "714d78156c9aac5898a10669642af50a4267df83",
+  "scope": "Deux nouveaux décors référencés, génération par root ; aucune modification moteur ni nouveau stageID autorisés dans cette recherche.",
+  "guides_reused_from_v27": [
+    "create-game-assets",
+    "camera-systems",
+    "level-design"
+  ],
+  "guides_revision": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "candidates": [
+    {
+      "proposal_id": "re0hd_restaurant_car_2f_2016",
+      "proposed_label": "ECLIPTIC EXPRESS — VOITURE-RESTAURANT 2F",
+      "edition": "Resident Evil 0 HD Remaster (2016), capture promotionnelle officielle publiée sur Steam ; plateforme de réalisation non précisée",
+      "original_game": "Resident Evil 0 (2002), édition à ne pas confondre avec le remaster retenu",
+      "phase": "Caméra de la salle de restaurant lors de la première rencontre de Mimicry Marcus, forme humaine de sangsues visible sur la capture officielle.",
+      "status": "ready_for_source_guided_generation_not_1to1_certified",
+      "engineAdmitted": false,
+      "recommended_primary_reference": "/workspace/scratch/310aab2e7385/v28-stage-references/re0_steam_3.jpg",
+      "supporting_reference": "/workspace/scratch/310aab2e7385/v28-stage-references/re0_train_faxagate_3.webp",
+      "primary_reference": {
+        "name": "re0_steam_3.jpg",
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_118273fd3c8aec4e98fc90e257cc01e30a133687.1920x1080.jpg?t=1768953920",
+        "status": 200,
+        "bytes": 520137,
+        "sha256": "65572f93e7c62483465a76210469b25b8100ca95c548eee968d7b9f76b53e37b",
+        "format": "JPEG",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "path": "/workspace/scratch/310aab2e7385/v28-stage-references/re0_steam_3.jpg",
+        "visually_inspected": true
+      },
+      "supporting_reference_record": {
+        "name": "re0_train_faxagate_3.webp",
+        "url": "https://www.faxagate.com/resources/-/gaming/resident-evil-0-walkthrough/1-train/3.webp",
+        "status": 200,
+        "bytes": 73718,
+        "sha256": "487c8d54dc6d7b43f3e142043b7f1340e264866f1ac53405a555cadfbad63132",
+        "format": "WEBP",
+        "width": 1280,
+        "height": 879,
+        "mode": "RGB",
+        "path": "/workspace/scratch/310aab2e7385/v28-stage-references/re0_train_faxagate_3.webp",
+        "visually_inspected": true
+      },
+      "source_pages": [
+        {
+          "url": "https://store.steampowered.com/app/339340/Resident_Evil_0/",
+          "role": "Publisher product gallery, native promotional screenshot, full 1920x1080 raster retrieved via public appdetails API",
+          "web_ref": "turn327682131search8"
+        },
+        {
+          "url": "https://www.faxagate.com/en/gaming/resident-evil-0-walkthrough-1-train",
+          "role": "Native gameplay screenshot with editorial map and arrow, closer view of the same restaurant rear emergency window. Edition/platform unstated; corroboration only.",
+          "web_ref": "turn156725519view1"
+        },
+        {
+          "url": "https://www.evilresource.com/resident-evil-zero/maps/train/train-2f/restaurant-car",
+          "role": "Confirms Restaurant Car 2F and first Mimicry Marcus encounter. Its downloaded 450x360 image is a map, not a scene master.",
+          "web_ref": "turn156725519view0"
+        }
+      ],
+      "geometry_visible": [
+        "Allée longitudinale étroite, tapis brun-rouge, tables nappées et chaises de part et d’autre.",
+        "Fenêtre de secours au fond sous une petite enseigne lumineuse, encadrement de bois et rideaux.",
+        "Plafond cintré avec moulures, conduites en bordure et deux lustres dans le champ.",
+        "Fenêtres latérales à rideaux, appliques et montant vertical cannelé à droite.",
+        "Vaisselle, bouteille et débris au sol et sur les tables, meubles de premier plan conservés."
+      ],
+      "lighting": [
+        "Ambiance brune et dorée, lueurs chaudes fortes sur la nappe avant gauche et le mobilier.",
+        "La zone orange de la nappe ne prouve pas des flammes actives ; ne pas ajouter de feu ni de nouvelle fumée."
+      ],
+      "occlusions": [
+        "Rebecca masque une grande zone de sol et du mobilier à droite de l’allée.",
+        "Mimicry Marcus masque le sol et le pied de table au centre.",
+        "Le corroborant montre un angle plus rapproché : il ne révèle pas tous les pixels masqués du cadrage maître."
+      ],
+      "generation_constraints": [
+        "Conserver intégralement le cadrage 16:9 du master 1920x1080, sans élargissement latéral ou changement de perspective.",
+        "Retirer seulement les personnages et leurs armes, en qualifiant comme reconstruits les pixels cachés.",
+        "Ne pas supprimer les tables, élargir le couloir ou créer une piste horizontale de combat.",
+        "Conserver l’éclairage du master ; aucune revendication de modèle 3D, collision ou géométrie intégrale.",
+        "Le corroborant contient une carte et une flèche éditoriale ; ces éléments ne font pas partie du décor.",
+        "Ne pas utiliser les fonds 528x464 du miroir RE Wiki ni mélanger GameCube, HD et TRIAL."
+      ],
+      "duplicate_check": [
+        "Différent de la voiture de voyageurs V22, du hall/salon du Stinger et de la baie Proto-Tyrant V27.",
+        "Absence établie dans les 52 stages runtime et inventaires V21-V27 inspectés, pas dans les archives V3/V4 toujours incomplètes."
+      ],
+      "combat_preview_warning": "L’allée est orientée dans la profondeur. Une ligne horizontale y=568 superposée à la vue 1280x720 traverse aussi des meubles de premier plan ; aucune largeur latérale jouable n’est prouvée. Le fond ne doit pas être déformé pour masquer cette incompatibilité.",
+      "generated_output_review": {
+        "asset": "modules/rec-content-v28/assets/re0hd_restaurant_car_2f_v28.png",
+        "sha256": "9ef7e2d876d0ef1e12bf13519016ad46ec7558f7ae192b6d74156daf8165da9a",
+        "width": 1672,
+        "height": 941,
+        "mode": "RGB",
+        "bytes": 2413951,
+        "review_result": "accepted_as_source_guided_presentation_candidate_with_open_limits",
+        "pixelCertified1to1": false
+      }
+    },
+    {
+      "proposal_id": "rev2_processing_plant_upper_corridor_2015",
+      "proposed_label": "USINE ALIMENTAIRE — COULOIR SUPÉRIEUR, PORTE BLEUE",
+      "edition": "Resident Evil Revelations 2 (2015), épisode 3 Judgment / Le verdict, parcours Claire et Moira ; plateforme de capture non précisée",
+      "phase": "Après récupération de la clé de l’usine et l’embuscade du couloir : la porte bleue forcée par Ironhead est ouverte. Moira est visible dans le master ; aucun Ironhead n’y est visible.",
+      "status": "ready_for_source_guided_generation_not_1to1_certified",
+      "engineAdmitted": false,
+      "recommended_primary_reference": "/workspace/scratch/310aab2e7385/v28-stage-references/rev2_processing_corridor_blue_gr.jpg",
+      "supporting_reference": "/workspace/scratch/310aab2e7385/v28-stage-references/rev2_processing_office_gr.jpg",
+      "primary_reference": {
+        "name": "rev2_processing_corridor_blue_gr.jpg",
+        "url": "https://cdn.mos.cms.futurecdn.net/39e3fae9d90bd5468d1028ada5dd7c23.jpg",
+        "status": 200,
+        "bytes": 269093,
+        "sha256": "c9659c0adb337218e974d9067655a0da8f8a59b70c781f68b6e14d61c2091625",
+        "format": "JPEG",
+        "width": 1280,
+        "height": 720,
+        "mode": "RGB",
+        "path": "/workspace/scratch/310aab2e7385/v28-stage-references/rev2_processing_corridor_blue_gr.jpg",
+        "visually_inspected": true
+      },
+      "supporting_reference_record": {
+        "name": "rev2_processing_office_gr.jpg",
+        "url": "https://cdn.mos.cms.futurecdn.net/ddd7ddcc8b5675c8906a0b70f7202e8c.jpg",
+        "status": 200,
+        "bytes": 277619,
+        "sha256": "9221e11568498a4178a95cb8fd5c9e620349b294f38bdc2a4308a0aad7915bad",
+        "format": "JPEG",
+        "width": 1280,
+        "height": 720,
+        "mode": "RGB",
+        "path": "/workspace/scratch/310aab2e7385/v28-stage-references/rev2_processing_office_gr.jpg",
+        "visually_inspected": true
+      },
+      "additional_context_reference": {
+        "name": "rev2_processing_corridor_bathroom_gr.jpg",
+        "url": "https://cdn.mos.cms.futurecdn.net/19637ef52f6645f6716c4ffa8c7e729d.jpg",
+        "status": 200,
+        "bytes": 204501,
+        "sha256": "567dcbb060360ef089e3f7dbe89d458b655b36cf6caea4d7b2a37b794e4430e7",
+        "format": "JPEG",
+        "width": 1280,
+        "height": 720,
+        "mode": "RGB",
+        "path": "/workspace/scratch/310aab2e7385/v28-stage-references/rev2_processing_corridor_bathroom_gr.jpg",
+        "visually_inspected": true
+      },
+      "source_pages": [
+        {
+          "url": "https://www.gamesradar.com/resident-evil-revelations-2-collectibles-guide/21/",
+          "role": "Native gameplay captures, Episode 3 Claire/Moira part 2, Military Box #2. Master is image 165: left corridor and blue door opened after the ambush. Corroborant is image 166: military box inside the office behind that door.",
+          "web_ref": "turn470473196view0"
+        },
+        {
+          "url": "https://www.cheatcc.com/guides/resident-evil-revelations-2-guide-walkthrough/walkthrough-28/episode-3-judgment-part-1/",
+          "role": "Explicitly identifies an Ironhead bursting through the blue door to the left when approaching after retrieval of the Processing Plant Key. Identifies military chest in the room behind it.",
+          "web_ref": "turn470473196view1"
+        },
+        {
+          "url": "https://www.evilresource.com/resident-evil-revelations-2/enemies/ironhead",
+          "role": "Independent episode/character-path check: Ironhead belongs to Claire/Moira; Food Processing Plant main building is listed for Episode 3.",
+          "web_ref": "turn895498134search3"
+        }
+      ],
+      "geometry_visible": [
+        "Distributeur vertical incliné par la perspective au bord gauche, mur blanc sale à soubassement vert.",
+        "Passage étroit décentré vers la gauche, deux bouteilles industrielles bleues et porte bleue reculée ; conserver cette profondeur, sans transformer le passage en large hall.",
+        "Cloison de petits carreaux gris-vert, pilier séparant le passage de la fenêtre vitrée à droite.",
+        "Néon horizontal au-dessus de la cloison et petite horloge ronde oblique au-dessous.",
+        "Fenêtre à encadrement brun et plusieurs divisions, avec partie ouverte/sombre ; garder sa position et ses asymétries.",
+        "Plafond bas sombre, tuyauterie et second luminaire dans la profondeur du passage.",
+        "Sol cassé et encombré de gravats/papiers ; quelques éléments sombres de mobilier à droite du cadre."
+      ],
+      "lighting": [
+        "Éclairage froid vert-gris du grand tube fluorescent, avec lumière locale venant de la lampe de Moira.",
+        "Conserver les ombres profondes du plafond, du bord droit et du passage. Retirer le personnage ne justifie pas une exposition uniforme ou une nouvelle source chaude."
+      ],
+      "occlusions": [
+        "Moira masque le bas gauche et le centre du passage, une partie du distributeur/mur et le sol.",
+        "Le HUD orange masque le sol et le mobilier en bas à droite.",
+        "Un petit amas au sol derrière Moira pourrait être un corps ou des débris ; la résolution ne permet pas de trancher. Ne pas le transformer en Ironhead visible.",
+        "La vue intérieure du bureau confirme le contexte et des matériaux, pas la géométrie des pixels du couloir cachés par Moira."
+      ],
+      "generation_constraints": [
+        "Conserver le master complet 1280x720, 16:9, caméra par-dessus l’épaule sans en déplacer le point de vue après retrait du personnage.",
+        "Retirer Moira, ses équipements et l’interface ; qualifier les pixels reconstruits. Ne pas ajouter Claire, un Ironhead ou une arme flottante.",
+        "Conserver les bouteilles bleues, le distributeur, les fenêtres, le néon et le passage dans leurs positions relatives.",
+        "Ne pas déplacer dans le couloir le coffre militaire, la vitrine, les tuyaux ou le bureau du corroborant ; ce dernier montre une autre pièce.",
+        "Ne pas ajouter les escaliers et cartons de la référence de contexte du corridor vers les toilettes.",
+        "Ne pas mêler l’abattoir, le broyeur à viande, la prison ou la carrière de Barry à cette caméra.",
+        "Conserver les débris visibles ; si une forme au sol est ambiguë, éviter une nouvelle identité anatomique non attestée.",
+        "Le rendu final est une plaque de présentation. Aucun stageID, collision, volume, apparition d’ennemi ou raccord Opérations ne sera déduit du bitmap."
+      ],
+      "duplicate_check": [
+        "Différent de la coursive de cellules du centre de détention V22 et de l’extérieur du grand entrepôt de carrière Barry/Natalia V27.",
+        "Absence du lieu exact établie dans les 52 stages runtime et les inventaires V21-V27 inspectés ; archives V3/V4 incomplètes, donc aucune prétention à l’absence historique totale."
+      ],
+      "combat_preview_warning": "La caméra donne sur un passage en profondeur, avec un mur et une fenêtre à droite. Une ligne horizontale de combat peut traverser le distributeur, le mur et les débris ; la largeur jouable de deux acteurs n’est pas attestée. Un simple passage en cover serait une adaptation de présentation à qualifier, pas une preuve de combat canonique.",
+      "generated_output_review": {
+        "asset": "modules/rec-content-v28/assets/rev2_food_factory_blue_door_corridor_v28.png",
+        "sha256": "d292f163969104e6e2ee5bfaa132376b57348f0f7c4f87ea3e21bd56ff928928",
+        "width": 1672,
+        "height": 941,
+        "mode": "RGB",
+        "bytes": 2271181,
+        "review_result": "accepted_as_source_guided_presentation_candidate_with_open_limits",
+        "pixelCertified1to1": false
+      }
+    }
+  ],
+  "pending": "Deux sorties inspectées ; acceptées comme candidats de présentation guidés par source, réserves explicites dans docs/STAGES_V28.md et qa-v28/INDEPENDENT_STAGES.json. Aucun raccord combat dans ce lot.",
+  "reference_files": [
+    {
+      "name": "rev2_escape_corridor_jvc.jpg",
+      "url": "https://image.noelshack.com/fichiers/2015/12/1426854398-2761-noelshack-capture-d-ecran.jpg",
+      "error": "cannot identify image file <_io.BytesIO object at 0x7fa973c5f6f0>",
+      "receipt_file": "download-receipts-fourth.json",
+      "valid_image": false,
+      "excluded_reason": "HTTP 200 response is HTML, not an image; original URL could not be retrieved as a raster. Never used as visual reference."
+    },
+    {
+      "name": "rev2_slaughterhouse_jvc_1.jpg",
+      "url": "https://image.noelshack.com/fichiers/2015/12/1426853903-916-noelshack-capture-d-ecran.jpg",
+      "error": "cannot identify image file <_io.BytesIO object at 0x7fa973c1d530>",
+      "receipt_file": "download-receipts-fourth.json",
+      "valid_image": false,
+      "excluded_reason": "HTTP 200 response is HTML, not an image; original URL could not be retrieved as a raster. Never used as visual reference."
+    },
+    {
+      "name": "rev2_slaughterhouse_jvc_2.jpg",
+      "url": "https://image.noelshack.com/fichiers/2015/12/1426853906-3446-noelshack-capture-d-ecran.jpg",
+      "error": "cannot identify image file <_io.BytesIO object at 0x7fa973c5c680>",
+      "receipt_file": "download-receipts-fourth.json",
+      "valid_image": false,
+      "excluded_reason": "HTTP 200 response is HTML, not an image; original URL could not be retrieved as a raster. Never used as visual reference."
+    },
+    {
+      "name": "re0_gamepressure_leech_oldhost.jpg",
+      "url": "https://guides.gamepressure.com/residentevilzerohd/gfx/word/353306197.jpg",
+      "error": "HTTP Error 403: Forbidden",
+      "receipt_file": "download-receipts-fourth.json"
+    },
+    {
+      "name": "re0_moby_ps4_gallery.html",
+      "url": "https://www.mobygames.com/game/7746/resident-evil-0/screenshots/playstation-4/",
+      "error": "HTTP Error 403: Forbidden",
+      "receipt_file": "download-receipts-fourth.json"
+    },
+    {
+      "name": "re0_restaurant_evilresource.png",
+      "url": "https://www.evilresource.com/images/maplocations/full/re0_train2f/5.png?9405e983=",
+      "status": 200,
+      "bytes": 4691,
+      "sha256": "746b83bf5b18ef7036cca78aaa5f479f947ba8249b8b4bd9d6054b69a22f7b0f",
+      "format": "PNG",
+      "width": 450,
+      "height": 360,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-initial.json"
+    },
+    {
+      "name": "re0_train_faxagate_3.webp",
+      "url": "https://www.faxagate.com/resources/-/gaming/resident-evil-0-walkthrough/1-train/3.webp",
+      "status": 200,
+      "bytes": 73718,
+      "sha256": "487c8d54dc6d7b43f3e142043b7f1340e264866f1ac53405a555cadfbad63132",
+      "format": "WEBP",
+      "width": 1280,
+      "height": 879,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-initial.json"
+    },
+    {
+      "name": "rev2_gamesradar_23.html",
+      "url": "https://www.gamesradar.com/resident-evil-revelations-2-collectibles-guide/23/",
+      "status": 200,
+      "bytes": 2227297,
+      "sha256": "2dd506f23e4c715306176f00fb4aaafa0ff6e4c1afd1d2a580b0fc0452faae33",
+      "receipt_file": "download-receipts-initial.json"
+    },
+    {
+      "name": "re0_faxagate_train.html",
+      "url": "https://www.faxagate.com/en/gaming/resident-evil-0-walkthrough-1-train",
+      "status": 200,
+      "bytes": 24497,
+      "sha256": "32cac39005d5715ab8bfc2fcaadc6be6010694bf79237042c6f90fa14f550855",
+      "receipt_file": "download-receipts-initial.json"
+    },
+    {
+      "name": "rev2_slaughterhouse_entry_gr.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/bfede51089d3228075c301c3d4dabc55.jpg",
+      "status": 200,
+      "bytes": 244233,
+      "sha256": "39bcda31df4d4eca310965af355b1152bd0f4443fb914131f82569c63321aaa5",
+      "format": "JPEG",
+      "width": 1280,
+      "height": 720,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-secondary.json"
+    },
+    {
+      "name": "rev2_slaughterhouse_yellow_door_gr.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/7a9b1d7467f5b1681798f8a6cf8639d3.jpg",
+      "status": 200,
+      "bytes": 224272,
+      "sha256": "033a7ba2a4241d0c632b3c0d59963e8f1d76780b9f922887eea996a53cee0e56",
+      "format": "JPEG",
+      "width": 1280,
+      "height": 720,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-secondary.json"
+    },
+    {
+      "name": "rev2_slaughterhouse_blood_basin_gr.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/4b65dc295e80aae034b6cb62cb61b14f.jpg",
+      "status": 200,
+      "bytes": 219451,
+      "sha256": "12d9811b6e48445aa82e6d23d806e708f822d8bf116aa16ec4707d5e85df614d",
+      "format": "JPEG",
+      "width": 1280,
+      "height": 720,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-secondary.json"
+    },
+    {
+      "name": "re0_supersoluce_billy.html",
+      "url": "https://www.supersoluce.com/soluce/resident-evil-zero-hd-remaster/lieutenant-billy-coen",
+      "error": "HTTP Error 403: Forbidden",
+      "receipt_file": "download-receipts-secondary.json"
+    },
+    {
+      "name": "re0_restaurant_archives.html",
+      "url": "https://les-archives-resident-evil-biohazard.fr/lieu-wagon-restaurant-re0/",
+      "status": 200,
+      "bytes": 178486,
+      "sha256": "b28c3504ee4fd37a90439dbf169d56d9d756b760644d5f4e682e63a6c8c398d9",
+      "receipt_file": "download-receipts-secondary.json"
+    },
+    {
+      "name": "rev2_neoseeker_judgment.html",
+      "url": "https://www.neoseeker.com/resident-evil-revelations-2/walkthrough/Episode_3_-_Judgment",
+      "error": "HTTP Error 403: Forbidden",
+      "receipt_file": "download-receipts-secondary.json"
+    },
+    {
+      "name": "re0_shortcutgstation.html",
+      "url": "https://shortcutgstation.com/resident-evil-0",
+      "error": "HTTP Error 403: Forbidden",
+      "receipt_file": "download-receipts-secondary.json"
+    },
+    {
+      "name": "re0_steam_0.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_d5a3942f55ef3740038f47b3cba060d8f7c30796.1920x1080.jpg?t=1768953920",
+      "status": 200,
+      "bytes": 650778,
+      "sha256": "c259af2cb049db627cbd7b3d593e74f260e1119a6ebca4ed2dfaceba2f3611ed",
+      "format": "JPEG",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-steam.json"
+    },
+    {
+      "name": "re0_steam_1.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_b0199743726c2c5a2ce61069dce8e106a80add04.1920x1080.jpg?t=1768953920",
+      "status": 200,
+      "bytes": 539869,
+      "sha256": "3cb86479e7d18ec65c1144db0b25548123408c884c90ad6b3856451fa5a83887",
+      "format": "JPEG",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-steam.json"
+    },
+    {
+      "name": "re0_steam_2.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_07f1cd2e785c0fc107727d7d3a87c6bfa8a2a14f.1920x1080.jpg?t=1768953920",
+      "status": 200,
+      "bytes": 379419,
+      "sha256": "141ac775ee0a3ea63e4f4d438794153176b9ec1572bbd5509ecee71dc57ccb3d",
+      "format": "JPEG",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-steam.json"
+    },
+    {
+      "name": "re0_steam_3.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_118273fd3c8aec4e98fc90e257cc01e30a133687.1920x1080.jpg?t=1768953920",
+      "status": 200,
+      "bytes": 520137,
+      "sha256": "65572f93e7c62483465a76210469b25b8100ca95c548eee968d7b9f76b53e37b",
+      "format": "JPEG",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-steam.json"
+    },
+    {
+      "name": "re0_steam_4.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_fdcfae4e8f5205673ce70b04c50890a3efe0bc95.1920x1080.jpg?t=1768953920",
+      "status": 200,
+      "bytes": 356730,
+      "sha256": "f78ac2c112aeac7e834e9ce47ad707cf8bbdf47ce5310031d45fbc05bc20e880",
+      "format": "JPEG",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-steam.json"
+    },
+    {
+      "name": "re0_steam_5.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_828ec43ddc35054f07f86c26d3f7bce2a1a0a618.1920x1080.jpg?t=1768953920",
+      "status": 200,
+      "bytes": 334961,
+      "sha256": "328eb10511f8c628f881c13e0a77da3353a622887214aa13267a73ffad90f590",
+      "format": "JPEG",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-steam.json"
+    },
+    {
+      "name": "re0_steam_6.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_bb0c7e991eb99cbbae1b88f7cf7ac591944d3acb.1920x1080.jpg?t=1768953920",
+      "status": 200,
+      "bytes": 659642,
+      "sha256": "533e74a03cc475355babf2826e3cc76c82e0ebff231d98225833667a3bf3f7dc",
+      "format": "JPEG",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-steam.json"
+    },
+    {
+      "name": "re0_steam_7.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_6acfba70b11e17510275814e54b15053caf08984.1920x1080.jpg?t=1768953920",
+      "status": 200,
+      "bytes": 427052,
+      "sha256": "baecf314492b328b6d64ccd5a78af1bfcd4b94b081d2a37414b01a9a322017c0",
+      "format": "JPEG",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-steam.json"
+    },
+    {
+      "name": "re0_gamepressure_leech.jpg",
+      "url": "https://www.gamepressure.com/residentevilzerohd/gfx/word/353306197.jpg",
+      "error": "HTTP Error 403: Forbidden",
+      "receipt_file": "download-receipts-tertiary.json"
+    },
+    {
+      "name": "re0_gamepressure_firstcars.html",
+      "url": "https://www.gamepressure.com/residentevilzerohd/exploring-first-cars/z48309",
+      "error": "HTTP Error 403: Forbidden",
+      "receipt_file": "download-receipts-tertiary.json"
+    },
+    {
+      "name": "re0_restaurant_archives_1.png",
+      "url": "https://les-archives-resident-evil-biohazard.fr/wp-content/uploads/2024/06/Wagon-Restaurant-1.png",
+      "status": 200,
+      "bytes": 436797,
+      "sha256": "ddd80bb00afc6856176129e0423d0d74f6b61aa943825d252ad7a5b49ccc121d",
+      "format": "PNG",
+      "width": 528,
+      "height": 464,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-tertiary.json"
+    },
+    {
+      "name": "re0_restaurant_archives_2.png",
+      "url": "https://les-archives-resident-evil-biohazard.fr/wp-content/uploads/2024/06/Wagon-Restaurant-2.png",
+      "status": 200,
+      "bytes": 432138,
+      "sha256": "b8e91622a3571f617ec7eb0854955bcfc51b8f599ad3c63f614fadf9d0c52abc",
+      "format": "PNG",
+      "width": 528,
+      "height": 464,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-tertiary.json"
+    },
+    {
+      "name": "re0_restaurant_archives_3.png",
+      "url": "https://les-archives-resident-evil-biohazard.fr/wp-content/uploads/2024/06/Wagon-Restaurant-3.png",
+      "status": 200,
+      "bytes": 342931,
+      "sha256": "e0280a0066ace7c73a64034e8e65332d14a4893ad14feb8d486403781e5f26bf",
+      "format": "PNG",
+      "width": 528,
+      "height": 464,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-tertiary.json"
+    },
+    {
+      "name": "rev2_processing_corridor_blue_gr.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/39e3fae9d90bd5468d1028ada5dd7c23.jpg",
+      "status": 200,
+      "bytes": 269093,
+      "sha256": "c9659c0adb337218e974d9067655a0da8f8a59b70c781f68b6e14d61c2091625",
+      "format": "JPEG",
+      "width": 1280,
+      "height": 720,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-gr-final.json",
+      "visually_inspected": true
+    },
+    {
+      "name": "rev2_processing_corridor_bathroom_gr.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/19637ef52f6645f6716c4ffa8c7e729d.jpg",
+      "status": 200,
+      "bytes": 204501,
+      "sha256": "567dcbb060360ef089e3f7dbe89d458b655b36cf6caea4d7b2a37b794e4430e7",
+      "format": "JPEG",
+      "width": 1280,
+      "height": 720,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-gr-final.json",
+      "visually_inspected": true
+    },
+    {
+      "name": "rev2_processing_office_gr.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/ddd7ddcc8b5675c8906a0b70f7202e8c.jpg",
+      "status": 200,
+      "bytes": 277619,
+      "sha256": "9221e11568498a4178a95cb8fd5c9e620349b294f38bdc2a4308a0aad7915bad",
+      "format": "JPEG",
+      "width": 1280,
+      "height": 720,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-gr-final.json",
+      "visually_inspected": true
+    },
+    {
+      "name": "rev2_butchery_stairs_gr.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/89028100d2e14e165ccddd9d3de7d488.jpg",
+      "status": 200,
+      "bytes": 241609,
+      "sha256": "d8aa085d040439eb162a3d34724e76ba6a649aab9820a0e5e18bc4fa17f54084",
+      "format": "JPEG",
+      "width": 1280,
+      "height": 720,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-gr-final.json",
+      "visually_inspected": false
+    },
+    {
+      "name": "rev2_butchery_basin_gr.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/863189e2a3d4e03b87a61f32f8fd923e.jpg",
+      "status": 200,
+      "bytes": 214114,
+      "sha256": "27431aaff110a97619feb7359ece0c19ce18d500b2057221806a89dc4c1bd2b3",
+      "format": "JPEG",
+      "width": 1280,
+      "height": 720,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-gr-final.json",
+      "visually_inspected": false
+    },
+    {
+      "name": "rev2_butchery_backroom_gr.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/2b8f4d1f3a686f3a8c1cfb82f0f2e75f.jpg",
+      "status": 200,
+      "bytes": 286254,
+      "sha256": "a118df7ed500badea39c2de3fdf48e5100e3392303916d0e1e755e3bda769e90",
+      "format": "JPEG",
+      "width": 1280,
+      "height": 720,
+      "mode": "RGB",
+      "receipt_file": "download-receipts-gr-final.json",
+      "visually_inspected": false
+    }
+  ],
+  "excluded_or_unresolved": [
+    "re0_steam_2.jpg : capture officielle HD du palier mais attribution exacte de la pièce non établie ; exclue de la génération.",
+    "re0_restaurant_archives_1/2/3.png : fonds 528x464 du miroir RE Wiki, édition/extraction non confirmées ; ne servent pas à produire la variante HD.",
+    "rev2_slaughterhouse_entry_gr.jpg montre la salle de préparation/broyeur ; une apparition exacte d’Ironhead dans cette vue n’est pas établie."
+  ],
+  "integration_read_only": {
+    "existing_preview": "modules/rec-content-v27/index.html: canvas 960x640 ; reader.js drawRectangle contain, image entière, sans acteurs.",
+    "engine_frame": {
+      "width": 1280,
+      "height": 720,
+      "floor_y": 568,
+      "left": 65,
+      "right": 1215,
+      "actor_scale": 1.12
+    },
+    "renderer_stage_fit": "RE_RENDERER.drawStage : cover 1344x756 à (-32,-18), panoramique camera*0.05, atmosphère et vignette. Ce chemin ne conserve pas le cadre source intégral.",
+    "recommended_preview": "Aperçu dédié 1280x720, contain sans crop, puis acteurs via CQC_ACTORS_060.draw et repères y=568. Garder appuis/cadrage visibles comme mesure de compatibilité, sans admission de stage ni simulation nouvelle.",
+    "historical_contracts": "RE_DATA.stages ne change pas ; aucun nouveau stageID, pas de réécriture digest ou replay historique.",
+    "current_wave_decision": "Conserver le cadre complet dans l’atelier partagé. Aucun nouvel écran, acteur superposé ou nouveau stage de combat ; la prévisualisation à l’échelle de combat demeure une proposition future."
+  }
+}

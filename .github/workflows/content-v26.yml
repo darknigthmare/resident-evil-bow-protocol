@@ -1,0 +1,70 @@
+name: V26 targeted operations and animation delivery
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'codex/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: content-v26-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: bash
+jobs:
+  integration:
+    name: V26 current source, actual build and Chromium
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.16.0'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install the existing pinned verification tools
+        run: |
+          python3 -m venv "$RUNNER_TEMP/v26-venv"
+          "$RUNNER_TEMP/v26-venv/bin/python" -m pip install --timeout 60 --retries 2 Pillow==12.3.0
+          echo "$RUNNER_TEMP/v26-venv/bin" >> "$GITHUB_PATH"
+          npm install --no-audit --no-fund --no-save --package-lock=false --fetch-timeout=60000 --fetch-retries=2 @napi-rs/canvas@0.1.80 playwright@1.64.1 @puppeteer/browsers@2.10.10
+      - name: Verify the V26 media, result boundary and original combat contracts
+        run: |
+          mkdir -p qa-v26
+          python3 modules/rec-animation-v26/finalize_manifest.py --check
+          node --test modules/rec-animation-v26/tests/reader.test.mjs
+          node tests/verify-operations-v26.mjs
+          node scripts/contract.mjs
+          node scripts/catalog-replay-contract.mjs
+          node scripts/verify-v26-integration.mjs --report=qa-v26/integration-source.json
+      - name: Build and verify the actual delivered module bytes
+        run: |
+          npm run build
+          node scripts/verify-v26-integration.mjs --dist=dist --report=qa-v26/integration-build.json
+      - name: Install the browser version already used by the project
+        run: |
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import {install, Browser} from '@puppeteer/browsers';
+          const browser = await install({browser: Browser.CHROME, buildId: '154.0.8037.57',
+            cacheDir: path.join(process.env.RUNNER_TEMP, 'v26-chrome')});
+          fs.appendFileSync(process.env.GITHUB_ENV, 'CHROME_BIN=' + browser.executablePath + '\n');
+          JS
+      - name: Exercise actual built pages, PNGs, checkpoints and the existing duel engine
+        run: node tests/browser-v26-integration.mjs --root=dist --report=qa-v26/browser.json
+      - name: Preserve fresh V26 source, build and browser evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v26-targeted-${{ github.run_id }}
+          path: qa-v26/
+          if-no-files-found: warn
+          retention-days: 14

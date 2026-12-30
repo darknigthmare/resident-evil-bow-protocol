@@ -1,0 +1,560 @@
+{
+  "schema": "rec.costume-research.v27/1",
+  "date": "2026-12-14",
+  "timezone": "Europe/Paris",
+  "repository": "darknigthmare/resident-evil-bow-protocol",
+  "commit_inspected": "8d947856716af3bf7e87b3c01fbc5479d8880ed9",
+  "task_scope": "Audit et références de 4 costumes officiels supplémentaires ; aucune génération, modification de runtime ou publication dans cette mission.",
+  "skill_read": {
+    "name": "create-game-assets",
+    "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9/skills/disciplines/create-game-assets/SKILL.md",
+    "retrieval": "Lecture complète via GitHub ; sous-module local absent, aucune installation."
+  },
+  "inventory_audit": {
+    "v21_variants": 38,
+    "v21_primary_name_confirmations": 25,
+    "v22_individual_static_candidates": 28,
+    "v22_existing_v21_safari_preserved": 1,
+    "v22_new_refusals_preserved": 7,
+    "v22_historical_refusal_preserved": 1,
+    "v22_base_costume_overlap": 1,
+    "v22_fan_design_annex_excluded": 4,
+    "v24_character_selection_families": [
+      "Helena Harper — agent promo janvier2012",
+      "Ada Wong — Separate Ways remake2023 DEFAULT"
+    ],
+    "v25_character_selection_families": [
+      "Claire Redfield — RE2 remake2019 Military",
+      "Billy Coen — RE0HD2016 Wolf Force"
+    ],
+    "v25_additional_corrections": [
+      "Helena désélection tête gauche",
+      "Claire Military désélection tête gauche"
+    ],
+    "known_leon_v22_costumes": [
+      "Casual RE4R",
+      "Villain RE4R",
+      "Pinstripe RE4R",
+      "R.P.D. RE4R"
+    ],
+    "excluded_refused_variants": [
+      "Chris RE5 Warrior",
+      "Chris RE5 Heavy Metal",
+      "Jill RE3R S.T.A.R.S. Gear",
+      "Leon RE4R Jacket",
+      "Leon RE4R Romantic",
+      "Leon RE4R Hero",
+      "Ada RE4R Undercover",
+      "Sheva RE5 Business gauche V5"
+    ],
+    "git_tree_files": 20386,
+    "nominal_path_matches_for_noir_arklay_sheriff_ashley_romantic": [
+      "production-archives/rec-media/v22/assets/claire_re2r_noir_left.png"
+    ],
+    "runtime_main_fighters": 115,
+    "runtime_experimental_fighters": 231,
+    "runtime_catalogue_records": 274,
+    "leon_or_ashley_runtime_name_or_uid_matches": 0,
+    "global_archive_absence_claimed": false
+  },
+  "candidates": [
+    {
+      "id": "REC_COST_LEON_RE2R_ARKLAY_SHERIFF",
+      "priority": 1,
+      "character": "Leon S. Kennedy",
+      "game": "Resident Evil 2 remake",
+      "release_year": 2019,
+      "costume": "Arklay Sheriff",
+      "official_content": "Extra DLC Pack / DLC Leon Costume: Arklay Sheriff",
+      "primary_name_sources": [
+        "https://blog.playstation.com/2018/07/20/resident-evil-2-collectors-edition-first-look-new-dev-details-from-comic-con/",
+        "https://store.steampowered.com/app/920560/Resident_Evil_2_Leon_Costume_Arklay_Sheriff/"
+      ],
+      "primary_name_web_refs": [
+        "turn814773633view2",
+        "turn103131935search7"
+      ],
+      "reference_images": [
+        "leon_re2r_arklay_sheriff_native_front.jpg",
+        "leon_re2r_arklay_sheriff_native_back.jpg",
+        "leon_re2r_arklay_sheriff_steam.jpg"
+      ],
+      "observed_locks": [
+        "Visage de Leon RE2 remake 2019, distinct de RE4 remake et de RE6.",
+        "Chapeau sombre à large bord et insigne étoilé ; chemise kaki à manches courtes, rabats de poches noirs.",
+        "Drapeau américain sur poitrine anatomique droite ; étoile et micro radio sur poitrine/épaule anatomique gauche.",
+        "Ceinturon noir à boucle rectangulaire, étui de hanche anatomique droite et petites poches ; montre au poignet anatomique gauche visible dans la vue arrière.",
+        "Pantalon olive sombre à coupe droite, chaussures/boots de cuir brun ; conserver bas de pantalon et talons vus sur la capture entière."
+      ],
+      "limitations": [
+        "La capture Steam est coupée aux cuisses ; elle ne suffit pas seule au corps entier.",
+        "Les vues galerie tierces mesurent 416×740 ; coutures et petits emblèmes nécessitent les détails de la capture Steam.",
+        "L’arme tenue varie selon la pose de galerie et ne définit pas le costume ; un éventuel sprite mains vides est une nouvelle pose de présentation, pas une capture native."
+      ],
+      "historical_identity_note": "Le refus historique REC_LEON_RE4R porte sur RE4 remake 2023, pas sur cette incarnation RE2 remake 2019. Ne pas réinterpréter un ancien refus comme effacé.",
+      "missing_evidence": {
+        "named_individual_sprite_found": false,
+        "matching_official_costume_in_v21_v22_v24_v25": false,
+        "runtime_fighter_found": false,
+        "runtime_catalogue_record_found": false,
+        "globally_absent_from_all_compressed_archives_proved": false,
+        "scope": "Manifestes nominatifs V21/V22/V24/V25, réconciliation des 24 héros et 60 extensions V22, arbre Git complet et registres runtime de la révision 8d947856. Les archives compressées V3/V4 et leurs alias internes ne sont pas toutes réouvertes."
+      },
+      "official_costume_confirmed": true,
+      "fan_design": false,
+      "new_generation_attempted": false,
+      "source_full_body_evidence_available": true,
+      "runtime_id": null,
+      "catalogue_id": null,
+      "engine_admitted": false,
+      "canonical_one_to_one_certified": false
+    },
+    {
+      "id": "REC_COST_LEON_RE2R_NOIR",
+      "priority": 2,
+      "character": "Leon S. Kennedy",
+      "game": "Resident Evil 2 remake",
+      "release_year": 2019,
+      "costume": "Noir",
+      "official_content": "Extra DLC Pack / DLC Leon Costume: Noir",
+      "primary_name_sources": [
+        "https://blog.playstation.com/2018/07/20/resident-evil-2-collectors-edition-first-look-new-dev-details-from-comic-con/",
+        "https://store.steampowered.com/app/920561/Resident_Evil_2_Leon_Costume_Noir/"
+      ],
+      "primary_name_web_refs": [
+        "turn814773633view2",
+        "turn103131935search8"
+      ],
+      "reference_images": [
+        "leon_re2r_noir_native_front.jpg",
+        "leon_re2r_noir_native_back.jpg",
+        "leon_re2r_noir_steam.jpg"
+      ],
+      "observed_locks": [
+        "Cheveux bruns peignés vers l’arrière, aucun chapeau ; visage Leon RE2 remake 2019.",
+        "Chemise blanche aux manches retroussées, cravate bordeaux desserrée, gilet et pantalon gris à fines rayures.",
+        "Harnais de cuir noir sur les épaules, croisement visible au dos ; étui sous le bras anatomique gauche.",
+        "Insigne métallique au côté anatomique gauche de la ceinture ; montre au poignet anatomique gauche.",
+        "Chaussures de ville sombres, pantalon droit sans bottes tactiques ni genouillères."
+      ],
+      "limitations": [
+        "Le filtre noir et blanc est une option séparée du jeu : la référence couleur confirme les vêtements et ne doit pas être remplacée par une décoloration inventée.",
+        "Les captures entières montrent l’avant et l’arrière, mais ne constituent pas une animation complète.",
+        "Ne pas confondre ce costume avec Leon Pinstripe RE4, déjà produit en V22."
+      ],
+      "historical_identity_note": "Variante RE2 remake 2019 hors des 38 entrées V21/V22, distincte des costumes RE4 dont certains ont des refus conservés.",
+      "missing_evidence": {
+        "named_individual_sprite_found": false,
+        "matching_official_costume_in_v21_v22_v24_v25": false,
+        "runtime_fighter_found": false,
+        "runtime_catalogue_record_found": false,
+        "globally_absent_from_all_compressed_archives_proved": false,
+        "scope": "Manifestes nominatifs V21/V22/V24/V25, réconciliation des 24 héros et 60 extensions V22, arbre Git complet et registres runtime de la révision 8d947856. Les archives compressées V3/V4 et leurs alias internes ne sont pas toutes réouvertes."
+      },
+      "official_costume_confirmed": true,
+      "fan_design": false,
+      "new_generation_attempted": false,
+      "source_full_body_evidence_available": true,
+      "runtime_id": null,
+      "catalogue_id": null,
+      "engine_admitted": false,
+      "canonical_one_to_one_certified": false
+    },
+    {
+      "id": "REC_COST_ASHLEY_RE4R_ROMANTIC",
+      "priority": 3,
+      "character": "Ashley Graham",
+      "game": "Resident Evil 4 remake",
+      "release_year": 2023,
+      "costume": "Romantic",
+      "official_content": "Leon & Ashley Costumes: Romantic / Extra DLC Pack",
+      "primary_name_sources": [
+        "https://store.steampowered.com/app/2109304/Resident_Evil_4_Leon__Ashley_Costumes_Romantic/",
+        "https://store.playstation.com/en-us/product/UP0102-PPSA07411_00-RE4RDLC000000005/"
+      ],
+      "primary_name_web_refs": [
+        "turn739818733view2",
+        "turn103131935search3"
+      ],
+      "reference_images": [
+        "ashley_re4r_romantic_native.png",
+        "ashley_re4r_romantic_steam_1.jpg"
+      ],
+      "do_not_use_as_target": [
+        "ashley_re4r_romantic_steam_0.jpg"
+      ],
+      "observed_locks": [
+        "Ashley est le personnage à GAUCHE sur le rendu promotionnel duo ; le personnage plus grand à droite est Leon et doit être exclu de la cible.",
+        "Cheveux courts argentés avec frange latérale, visage Ashley du remake 2023.",
+        "Blouse ivoire à col montant, jabot de dentelle et volants, petit nœud et broche centrale ambrée/dorée.",
+        "Pantalon sombre près du corps à motif damassé, taille haute et deux rangées verticales de boutons dorés.",
+        "Bottines noires à lacets, petit talon ; tenue complète visible sur le rendu promotionnel."
+      ],
+      "limitations": [
+        "Le rendu duo de 668×668 n’est pas une capture de menu et un bord d’épaule est partiellement recouvert par Leon ; la capture Steam individuelle complète les détails du buste et des mains.",
+        "Aucune vue arrière complète vérifiée ; une seule orientation de présentation peut être sourcée dans ce lot.",
+        "Conserver le rôle coopération/évasion d’Ashley ; aucun arsenal ni moveset combattant n’est attesté par ce costume."
+      ],
+      "historical_identity_note": "RES_ASHLEY_GRAHAM existe en extension documentaire V1/V22, sans fiche runtime observée ; réserve historique sur les archives V3/V4 maintenue.",
+      "missing_evidence": {
+        "named_individual_sprite_found": false,
+        "matching_official_costume_in_v21_v22_v24_v25": false,
+        "runtime_fighter_found": false,
+        "runtime_catalogue_record_found": false,
+        "globally_absent_from_all_compressed_archives_proved": false,
+        "scope": "Manifestes nominatifs V21/V22/V24/V25, réconciliation des 24 héros et 60 extensions V22, arbre Git complet et registres runtime de la révision 8d947856. Les archives compressées V3/V4 et leurs alias internes ne sont pas toutes réouvertes."
+      },
+      "official_costume_confirmed": true,
+      "fan_design": false,
+      "new_generation_attempted": false,
+      "source_full_body_evidence_available": true,
+      "runtime_id": null,
+      "catalogue_id": null,
+      "engine_admitted": false,
+      "canonical_one_to_one_certified": false
+    },
+    {
+      "id": "REC_COST_ASHLEY_RE4R_CASUAL",
+      "priority": 4,
+      "character": "Ashley Graham",
+      "game": "Resident Evil 4 remake",
+      "release_year": 2023,
+      "costume": "Casual",
+      "official_content": "Leon & Ashley Costumes: Casual / Extra DLC Pack",
+      "primary_name_sources": [
+        "https://store.steampowered.com/app/2109303/Resident_Evil_4_Leon__Ashley_Costumes_Casual/"
+      ],
+      "primary_name_web_refs": [
+        "turn103131935view0"
+      ],
+      "reference_images": [
+        "ashley_re4r_casual_native.png",
+        "ashley_re4r_casual_steam_1.jpg"
+      ],
+      "do_not_use_as_target": [
+        "ashley_re4r_casual_steam_0.jpg"
+      ],
+      "observed_locks": [
+        "Ashley est à GAUCHE dans le duo ; exclure Leon et son blouson bleu.",
+        "Coupe courte blonde/jaune avec mèches roses et mèche latérale asymétrique.",
+        "T-shirt noir à motif crâne ailé et roses, manches longues rayées bleues/noires à droite anatomique et roses/noires à gauche.",
+        "Colliers/choker et bracelets asymétriques ; couche rayée noir/blanc à la taille, ceintures et sangle verte à clous au côté droit anatomique.",
+        "Short clair, collants violets à motifs sombres, chaussures noires à semelles épaisses claires et lacets."
+      ],
+      "limitations": [
+        "Petits motifs, breloques, maillons et clous demandent une comparaison rapprochée ; ce sont les risques artistiques dominants.",
+        "Une épaule et une partie du bras sont recouvertes par Leon dans le rendu duo ; utiliser la capture Steam individuelle pour compléter.",
+        "Aucune vue arrière native vérifiée, aucune animation ou aptitude de combat validée."
+      ],
+      "historical_identity_note": "Le PNG V22 leon_re4r_casual_front concerne Leon seulement, pas Ashley ; le DLC partagé ne prouve pas la livraison des deux personnages.",
+      "missing_evidence": {
+        "named_individual_sprite_found": false,
+        "matching_official_costume_in_v21_v22_v24_v25": false,
+        "runtime_fighter_found": false,
+        "runtime_catalogue_record_found": false,
+        "globally_absent_from_all_compressed_archives_proved": false,
+        "scope": "Manifestes nominatifs V21/V22/V24/V25, réconciliation des 24 héros et 60 extensions V22, arbre Git complet et registres runtime de la révision 8d947856. Les archives compressées V3/V4 et leurs alias internes ne sont pas toutes réouvertes."
+      },
+      "official_costume_confirmed": true,
+      "fan_design": false,
+      "new_generation_attempted": false,
+      "source_full_body_evidence_available": true,
+      "runtime_id": null,
+      "catalogue_id": null,
+      "engine_admitted": false,
+      "canonical_one_to_one_certified": false
+    }
+  ],
+  "reference_images": {
+    "leon_re2r_arklay_sheriff_steam.jpg": {
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/920560/ss_6512822b10f70c84ac4ce5a50b35d82ae7190c51.1920x1080.jpg?t=1728438719",
+      "local_path": "/workspace/scratch/310aab2e7385/v27-costume-refs/leon_re2r_arklay_sheriff_steam.jpg",
+      "sha256": "186deaca439b1ed998dd7465375f0ea6bf26121c406917b703fb51e44304a0cb",
+      "bytes": 240422,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "source_kind": "publisher_native_game_screenshot",
+      "inspected_with_view_image": true,
+      "image_edited": false,
+      "target_character": "Leon S. Kennedy",
+      "coverage": "upper_body_only",
+      "source_page": "https://store.steampowered.com/app/920560/"
+    },
+    "leon_re2r_noir_steam.jpg": {
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/920561/ss_a3eb91231446d5429fd3b6af5daad62699a48957.1920x1080.jpg?t=1728438730",
+      "local_path": "/workspace/scratch/310aab2e7385/v27-costume-refs/leon_re2r_noir_steam.jpg",
+      "sha256": "2459a9c6946ae7e6ff7977505fa7ae4c98b4720f2dca82cfd044d62227a9901d",
+      "bytes": 349452,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "source_kind": "publisher_native_game_screenshot",
+      "inspected_with_view_image": true,
+      "image_edited": false,
+      "target_character": "Leon S. Kennedy",
+      "coverage": "upper_body_only",
+      "source_page": "https://store.steampowered.com/app/920561/"
+    },
+    "ashley_re4r_casual_steam_0.jpg": {
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2109303/ss_2f3bd56c35d3062e4d80b861619d5ec4152dbd1b.1920x1080.jpg?t=1772503008",
+      "local_path": "/workspace/scratch/310aab2e7385/v27-costume-refs/ashley_re4r_casual_steam_0.jpg",
+      "sha256": "8e289227f5659734046ad31a45c59b983246ad489f6c5dc6dd8b8f9713da5d01",
+      "bytes": 463531,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "source_kind": "publisher_native_game_screenshot",
+      "inspected_with_view_image": true,
+      "image_edited": false,
+      "target_character": "Leon S. Kennedy",
+      "coverage": "upper_body_only",
+      "source_page": "https://store.steampowered.com/app/2109303/"
+    },
+    "ashley_re4r_casual_steam_1.jpg": {
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2109303/ss_a0e5ef085763f31b0dd870a4ca3c8f0319ce9db0.1920x1080.jpg?t=1772503008",
+      "local_path": "/workspace/scratch/310aab2e7385/v27-costume-refs/ashley_re4r_casual_steam_1.jpg",
+      "sha256": "4173ee2d80208ebb5c4267be131c4d1d45f049f00af76faf59555cbab5bcc907",
+      "bytes": 535692,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "source_kind": "publisher_native_game_screenshot",
+      "inspected_with_view_image": true,
+      "image_edited": false,
+      "target_character": "Ashley Graham",
+      "coverage": "upper_body_only",
+      "source_page": "https://store.steampowered.com/app/2109303/"
+    },
+    "ashley_re4r_romantic_steam_0.jpg": {
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2109304/ss_5be9df095d177d60bc3598111011bf50a337fb73.1920x1080.jpg?t=1772503015",
+      "local_path": "/workspace/scratch/310aab2e7385/v27-costume-refs/ashley_re4r_romantic_steam_0.jpg",
+      "sha256": "8e9ebb65a4fa6bd912f9a12b2188a407cd8342fa9e82edf741638f0caca07c1d",
+      "bytes": 407454,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "source_kind": "publisher_native_game_screenshot",
+      "inspected_with_view_image": true,
+      "image_edited": false,
+      "target_character": "Leon S. Kennedy",
+      "coverage": "upper_body_only",
+      "source_page": "https://store.steampowered.com/app/2109304/"
+    },
+    "ashley_re4r_romantic_steam_1.jpg": {
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2109304/ss_39392daf456e0b7ca36bdc122d2b6c5a6c78acf1.1920x1080.jpg?t=1772503015",
+      "local_path": "/workspace/scratch/310aab2e7385/v27-costume-refs/ashley_re4r_romantic_steam_1.jpg",
+      "sha256": "8c54f012243e364d1732e874a288afe85eb6abfa62a9eec1f67a737f3cd28f5a",
+      "bytes": 386039,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "source_kind": "publisher_native_game_screenshot",
+      "inspected_with_view_image": true,
+      "image_edited": false,
+      "target_character": "Ashley Graham",
+      "coverage": "upper_body_only",
+      "source_page": "https://store.steampowered.com/app/2109304/"
+    },
+    "leon_re2r_arklay_sheriff_native_front.jpg": {
+      "url": "https://img.gamewith.net/img/f8f84d64fee6d8ff6743611408416159.jpg",
+      "local_path": "/workspace/scratch/310aab2e7385/v27-costume-refs/leon_re2r_arklay_sheriff_native_front.jpg",
+      "sha256": "a15846605fce39830d8c9c5cda42e9bd90471b4912f162ddd3ff49e2b0db2982",
+      "bytes": 17509,
+      "dimensions": [
+        416,
+        740
+      ],
+      "mode": "RGB",
+      "source_kind": "native_model_gallery_capture_republished_by_third_party",
+      "inspected_with_view_image": true,
+      "image_edited": false,
+      "target_character": "Leon S. Kennedy",
+      "coverage": "full_body_and_feet",
+      "source_page": "https://gamewith.net/residentevil2/article/show/3486"
+    },
+    "leon_re2r_arklay_sheriff_native_back.jpg": {
+      "url": "https://img.gamewith.net/img/e9b294cfc69a75ae9e95f6565cf6c40e.jpg",
+      "local_path": "/workspace/scratch/310aab2e7385/v27-costume-refs/leon_re2r_arklay_sheriff_native_back.jpg",
+      "sha256": "64c13f3cf1230f7d6dd424f2c4c65c02c48b2b47aaa4a6bce78ea3b6fd02d761",
+      "bytes": 17211,
+      "dimensions": [
+        416,
+        740
+      ],
+      "mode": "RGB",
+      "source_kind": "native_model_gallery_capture_republished_by_third_party",
+      "inspected_with_view_image": true,
+      "image_edited": false,
+      "target_character": "Leon S. Kennedy",
+      "coverage": "full_body_and_feet",
+      "source_page": "https://gamewith.net/residentevil2/article/show/3486"
+    },
+    "leon_re2r_noir_native_front.jpg": {
+      "url": "https://img.gamewith.net/img/e5189e7e62646f67d27f4d6fc99a261c.jpg",
+      "local_path": "/workspace/scratch/310aab2e7385/v27-costume-refs/leon_re2r_noir_native_front.jpg",
+      "sha256": "121b7b0f5882027ef4bc46b4ad9f0f14203b8c19a99eab814f3ce51d2ce1f38e",
+      "bytes": 20990,
+      "dimensions": [
+        416,
+        740
+      ],
+      "mode": "RGB",
+      "source_kind": "native_model_gallery_capture_republished_by_third_party",
+      "inspected_with_view_image": true,
+      "image_edited": false,
+      "target_character": "Leon S. Kennedy",
+      "coverage": "full_body_and_feet",
+      "source_page": "https://gamewith.net/residentevil2/article/show/3486"
+    },
+    "leon_re2r_noir_native_back.jpg": {
+      "url": "https://img.gamewith.net/img/a5223e97dbf4831407278a3fac5cfdc9.jpg",
+      "local_path": "/workspace/scratch/310aab2e7385/v27-costume-refs/leon_re2r_noir_native_back.jpg",
+      "sha256": "3b74afd61ea3d941b94d81d156ef125a301c5546d48ac599b70fc252ce1c0eba",
+      "bytes": 18735,
+      "dimensions": [
+        416,
+        740
+      ],
+      "mode": "RGB",
+      "source_kind": "native_model_gallery_capture_republished_by_third_party",
+      "inspected_with_view_image": true,
+      "image_edited": false,
+      "target_character": "Leon S. Kennedy",
+      "coverage": "full_body_and_feet",
+      "source_page": "https://gamewith.net/residentevil2/article/show/3486"
+    },
+    "ashley_re4r_casual_native.png": {
+      "url": "https://img.gamewith.jp/img/34af277dd60afdb7891062afe33f5ff5.png",
+      "local_path": "/workspace/scratch/310aab2e7385/v27-costume-refs/ashley_re4r_casual_native.png",
+      "sha256": "0e6b9826366cc953a73679e5c4554613445a81ebe108bf9b530130ae1fbffd72",
+      "bytes": 69152,
+      "dimensions": [
+        668,
+        668
+      ],
+      "mode": "RGB",
+      "source_kind": "native_promotional_pair_render_republished_by_third_party",
+      "inspected_with_view_image": true,
+      "image_edited": false,
+      "target_character": "Ashley Graham",
+      "coverage": "full_body_front_and_feet_pair_with_partial_shoulder_occlusion",
+      "source_page": "https://gamewith.net/resident-evil-4-remake/article/show/38396"
+    },
+    "ashley_re4r_romantic_native.png": {
+      "url": "https://img.gamewith.jp/img/177533bb006c7a984ee3f0ba20a329b8.png",
+      "local_path": "/workspace/scratch/310aab2e7385/v27-costume-refs/ashley_re4r_romantic_native.png",
+      "sha256": "22a987715c04395c4f0410a688ece3c52f8936106b6e109dcf235aa98a780162",
+      "bytes": 56197,
+      "dimensions": [
+        668,
+        668
+      ],
+      "mode": "RGB",
+      "source_kind": "native_promotional_pair_render_republished_by_third_party",
+      "inspected_with_view_image": true,
+      "image_edited": false,
+      "target_character": "Ashley Graham",
+      "coverage": "full_body_front_and_feet_pair_with_partial_shoulder_occlusion",
+      "source_page": "https://gamewith.net/resident-evil-4-remake/article/show/38396"
+    }
+  },
+  "recommended_integration": {
+    "initial_surface": "Registre de costumes et atelier héros versionné, avec sélection de vignette de présentation et comparaison de références.",
+    "identifier_rule": "Conserver un identifiant de costume distinct de l’identité/incarnation du héros. Les quatre identifiants REC_COST_... proposés ici sont des identifiants documentaires, pas des UID de combattant existants.",
+    "catalogue_link_rule": "Ne publier un lien vers catalog.html?id=... que lorsqu’un E.records.id réel correspond. Le code actuel affiche Identifiant inconnu sinon.",
+    "duel_link_rule": "Ne pas fabriquer de lien catalog-duel.html?uid=... pour Leon/Ashley : le runtime actuel retombe sur son premier prototype si l’UID manque.",
+    "active_selection_rule": "Une vignette, une URL, un nom de costume ou un panneau de consultation ne démontre pas que le costume est appliqué au modèle de combat. Rendre explicite si seule la prévisualisation est active.",
+    "combat_admission_remaining": [
+      "Entrée héros/incarnation réelle et contrat de sélection costumes",
+      "Corps de combat et poses dans les directions requises, sans miroir des équipements asymétriques",
+      "Ancrages, échelle, animations et transitions vérifiés",
+      "Compatibilité sélection, sauvegarde et replay",
+      "Recette navigateur du modèle effectivement rendu"
+    ],
+    "archive_rule": "Préserver V21/V22/V24/V25 et leurs refus. Ne pas modifier le manifeste ancien pour faire apparaître ces nouveaux costumes comme déjà livrés."
+  },
+  "source_access_notes": [
+    "API publique Steam appdetails?appids=...&filters=screenshots utilisée pour retrouver les URLs originales Capcom ; aucune session ni déclaration d’âge fabriquée.",
+    "Les pages Capcom re4 et API Fandom ont renvoyé403 lors de cette lecture. Aucun contournement essayé ; Steam primaire et captures natives tierces ont été utilisés.",
+    "Le suffixe _native.png des deux Ashley désigne ici un rendu promotionnel natif republié : le type de provenance détaillé prime sur le nom de fichier.",
+    "Les fichiers Ashley Steam_0 représentent Leon, conservés seulement comme contexte du DLC et explicitement exclus des références de génération Ashley."
+  ],
+  "source_files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "50125d45353ce2d112ebda9fb07a4c77c8cc569a8966af8a26d6e4d0a0d1d4c0"
+    },
+    {
+      "path": "docs/GAMEDEV_GUIDANCE.md",
+      "sha256": "2b4d425a23ef6c61026601a908e4b82fae9e7663e5caecfe37aa1532e44e6bef"
+    },
+    {
+      "path": "production-archives/rec-media/v21/inventory/costumes-officiels-auditer.json",
+      "sha256": "f23539da54053e798982327e53e5799520fb428d1a6326ab30ed0636e5c3159d"
+    },
+    {
+      "path": "production-archives/rec-media/v21/ASSET_MANIFEST_V21.json",
+      "sha256": "4dd3a173a9671e9c9834bfcce43db5c3e7d067514b7747427cde0b1d02f12aee"
+    },
+    {
+      "path": "production-archives/rec-media/v22/inventory/costumes-38-reconciliation.json",
+      "sha256": "11c623b06f73f917f6fab5e96e1802747b678b4acb0728472509bdffb26d5315"
+    },
+    {
+      "path": "production-archives/rec-media/v22/inventory/characters-v1-reconciliation.json",
+      "sha256": "8cc13d87587f2410d0f3b99b2f5fe79567c78b7c257921fe2a588fbc02fc522f"
+    },
+    {
+      "path": "production-archives/rec-media/v22/inventory/costumes-fan-design-annexe.json",
+      "sha256": "e4b816959fdd11687a549275ddade2043c0b7a3dbcd373f02805bc4fd715b5e1"
+    },
+    {
+      "path": "production-archives/rec-media/v22/ASSET_MANIFEST_V22.json",
+      "sha256": "b7c705921bc0cf353ea5e7ef8742d5cde39e1187095e5e5f884def7912eb0a35"
+    },
+    {
+      "path": "production-archives/rec-media/v24/characters/ASSET_MANIFEST_CHARACTERS_V24.json",
+      "sha256": "c2c5494766c201b988e4eba4a8433234f44c3c10a34e41cdf7786263f32b2454"
+    },
+    {
+      "path": "production-archives/rec-media/v25/ASSET_MANIFEST_V25.json",
+      "sha256": "348ceb2ddb183a40da6a73dada8b42c024af42710124b0378286577430dc9901"
+    },
+    {
+      "path": "data/roster.json",
+      "sha256": "e1aba741cea7e34ee653c0fc1d7c92b666182f03f2b00d5b72421c4c93ca1dc0"
+    },
+    {
+      "path": "data/playable.json",
+      "sha256": "f6a016b89c8b379f8fba2542e618e6243052dac1494448630c7610927ca3c370"
+    },
+    {
+      "path": "data/catalog-expansion-v070.json",
+      "sha256": "42c26f9c46886059c53a401700c85b4b2d3aec687d2517a18a68af849270addb"
+    },
+    {
+      "path": "src/catalog-page-v070.js",
+      "sha256": "56c0a60a2616a8b02715a23c56b53f9861e24286dcd42c6c0210437e586d452e"
+    },
+    {
+      "path": "src/catalog-duel-v070.js",
+      "sha256": "5ebfaa1c2c67afbf57ef62dabec5f54372b2fcf5ec855f7d83f53abbcf87c456"
+    }
+  ],
+  "runtime_modified": false,
+  "git_mutation_performed_by_this_agent": false,
+  "historical_reports_modified": false
+}

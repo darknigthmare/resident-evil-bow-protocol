@@ -1,0 +1,644 @@
+{
+  "schema": "rec.stage-research.v30/1",
+  "created_on": "2026-12-14",
+  "head": "f88039ba694183bc371a6550839e128402fea681",
+  "scope": "Three new source-guided scene candidates after V29, no generation or runtime modifications by stage researcher.",
+  "guides_reused": [
+    "create-game-assets",
+    "camera-systems",
+    "level-design"
+  ],
+  "guides_revision": "19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+  "inventory_review": {
+    "entry_count_including_trials": 53,
+    "inventory_count": 8,
+    "runtime_arena_count": 52,
+    "versions": [
+      21,
+      22,
+      24,
+      27,
+      28,
+      29
+    ],
+    "inventories": [
+      {
+        "path": "production-archives/rec-media/v21/reports/stages.json",
+        "entries": 13,
+        "sha256": "f75e52ed677beabb9be401bce1334cf08044d95171fa4b61d2fda204013a3a9e"
+      },
+      {
+        "path": "production-archives/rec-media/v21/reports/stages_b.json",
+        "entries": 5,
+        "sha256": "b60e0edb78fb72fbc7352bfdda93f447d7550912506f7dd0023918425c438b08"
+      },
+      {
+        "path": "production-archives/rec-media/v22/reports/stages.json",
+        "entries": 20,
+        "sha256": "87b9d14f170c55fc933d4bb1679b5f2102e30e17e54f4ad954b3ef8968b8a955"
+      },
+      {
+        "path": "production-archives/rec-media/v22/reports/stages_extra.json",
+        "entries": 5,
+        "sha256": "3935892349095f676804574d9defa170fc5de0433bfc97225868e6cb029f97dc"
+      },
+      {
+        "path": "production-archives/rec-media/v24/stages/manifest.json",
+        "entries": 3,
+        "sha256": "eb24ff6cdc8a14ed6a4bfdb9a8d19cdfcafa22851f1a10f90e34ad9a66eb6698"
+      },
+      {
+        "path": "modules/rec-content-v27/manifest.json",
+        "entries": 2,
+        "sha256": "863cd915f5fd2daf63e19fd60cd35df5ded25d9b3c86c2ce7b2f5fdbc30cdf67"
+      },
+      {
+        "path": "modules/rec-content-v28/manifest.json",
+        "entries": 2,
+        "sha256": "b27e57979409803861899f1a667052118d878207c278c62d9d469fd4e306fd8f"
+      },
+      {
+        "path": "modules/rec-content-v29/manifest.json",
+        "entries": 3,
+        "sha256": "b3d13c3987008a1acc9442fba54298ed44cf51b3c8f08dcc72b2bc28ccd84565"
+      }
+    ],
+    "runtime_arena_ids": [
+      "spencer_hall",
+      "spencer_lab",
+      "rpd_hall",
+      "raccoon_street",
+      "clock_tower",
+      "nest",
+      "dead_factory",
+      "rockfort",
+      "antarctic",
+      "village_square",
+      "salazar_castle",
+      "kijuju",
+      "queen_zenobia",
+      "edonia",
+      "baker_house",
+      "dimitrescu",
+      "heisenberg",
+      "ark",
+      "nest_escape_2019",
+      "clock_tower_plaza_2020",
+      "nest2_weapon_test_2020",
+      "village_lake_2023",
+      "castle_dungeon_2023",
+      "specimen_storage_2023",
+      "ancient_chantry_2023",
+      "island_docks_2023",
+      "dimitrescu_battlements_2021",
+      "moreau_reservoir_2021",
+      "heisenberg_yard_2021",
+      "edonia_crash_2012",
+      "guest_house_attic_2017",
+      "baker_garage_2017",
+      "processing_area_morgue_2017",
+      "old_house_lantern_2017",
+      "testing_area_2017",
+      "eveline_corridor_2017",
+      "re5_060_adjule",
+      "re5_060_big_man_majini",
+      "re5_060_chainsaw_majini",
+      "re5_060_executioner",
+      "re5_060_gatling_gun_majini",
+      "re5_060_jill_valentine_enemy",
+      "re5_060_licker_beta",
+      "re5_060_reaper",
+      "re5_060_popokarimu",
+      "re5_060_ndesu",
+      "re5_060_irving",
+      "re5_060_u_8",
+      "re5_060_uroboros",
+      "re5_060_uroboros_mkono",
+      "re5_060_uroboros_aheri",
+      "re5_060_uroboros_albert_wesker"
+    ]
+  },
+  "inventory_limits": [
+    "Seven V27–V29 delivered stage PNGs excluded. Some V21/V22/V24 rasters unavailable in sparse checkout; identity audited from published reports, not a fresh pixel review.",
+    "Unresolved V3/V4 history prevents claiming absolute absence across all historic production."
+  ],
+  "candidates": [
+    {
+      "id": "rev2_slaughterhouse_grinder_v30",
+      "status": "accepted_as_source_guided_presentation_candidate_with_open_limits",
+      "name": "Abattoir — broyeur et bassin central",
+      "edition": "Resident Evil Revelations 2 (2015), épisode 3 Judgment / Le verdict, parcours Claire et Moira ; plateforme de capture non précisée",
+      "view": "Caméra native complète 16:9 depuis la passerelle d’entrée vers le broyeur, avant la fuite dans l’usine en feu",
+      "master": {
+        "name": "rev2_slaughterhouse_grinder_gr.jpg",
+        "url": "https://cdn.mos.cms.futurecdn.net/bfede51089d3228075c301c3d4dabc55.jpg",
+        "path": "/workspace/scratch/310aab2e7385/v30-stage-references/rev2_slaughterhouse_grinder_gr.jpg",
+        "status": 200,
+        "bytes": 244233,
+        "sha256": "39bcda31df4d4eca310965af355b1152bd0f4443fb914131f82569c63321aaa5",
+        "format": "JPEG",
+        "width": 1280,
+        "height": 720,
+        "mode": "RGB",
+        "page": "https://www.gamesradar.com/resident-evil-revelations-2-collectibles-guide/23/",
+        "role": "Native gameplay screenshot, sole generation camera master"
+      },
+      "corroborants": [
+        {
+          "name": "rev2_slaughterhouse_grinder_side_gr.jpg",
+          "url": "https://cdn.mos.cms.futurecdn.net/7a9b1d7467f5b1681798f8a6cf8639d3.jpg",
+          "path": "/workspace/scratch/310aab2e7385/v30-stage-references/rev2_slaughterhouse_grinder_side_gr.jpg",
+          "status": 200,
+          "bytes": 224272,
+          "sha256": "033a7ba2a4241d0c632b3c0d59963e8f1d76780b9f922887eea996a53cee0e56",
+          "format": "JPEG",
+          "width": 1280,
+          "height": 720,
+          "mode": "RGB",
+          "page": "https://www.gamesradar.com/resident-evil-revelations-2-collectibles-guide/23/",
+          "role": "Same room from side walkway; geometry/material corroboration only, no camera fusion"
+        }
+      ],
+      "location_proofs": [
+        {
+          "url": "https://www.gamesradar.com/resident-evil-revelations-2-collectibles-guide/23/",
+          "claim": "Episode 3 Claire/Moira, Slaughterhouse entrance, then yellow door and blood basin."
+        },
+        {
+          "url": "https://www.evilresource.com/resident-evil-revelations-2/enemies/ironhead",
+          "claim": "Ironheads occur in the slaughterhouse building; this empty camera does not establish an exact spawn or boss fight."
+        }
+      ],
+      "duplicate_audit": "Absent from 53 retained/trial entries in eight inspected stage inventories and 52 runtime arena IDs. Different interior from V22 detention cell catwalk, V27 quarry facade, V28 processing-office blue-door corridor, and all three V29 stages. This source was downloaded during V28 research but never used for a delivered stage.",
+      "visible_geometry": [
+        "Two massive dirty white brick pillars frame the view.",
+        "Black waist-height guardrail spans foreground; walkway floor in front, lower blood basin beyond.",
+        "Central industrial meat grinder stands below two hanging carcass sections and overhead rails.",
+        "Right-hand metal framework, rear square wall panels, left recessed lit opening, ceiling beams and rusty pipes.",
+        "Red-orange overhead lighting, local white work light and dark damp surfaces; visible depths and barriers are structural."
+      ],
+      "occlusions": [
+        "Moira, her flashlight, equipment and silhouette occupy lower-left centre. Removal reconstructs hidden wall, rail, basin edge and floor.",
+        "Minimap overlays upper-right brick pillar; HUD overlays bottom-right floor and darkness.",
+        "Guardrails and pillars remain in place; no filling the basin or removing carcasses, grinder, rails or platforms to make a duel lane.",
+        "The corroborant shows a different angle, not every pixel behind Moira or HUD."
+      ],
+      "phase_limits": [
+        "No Ironhead visible in master; building-level encounter relevance only.",
+        "Do not add fire from the later burning-factory sequence.",
+        "Carcasses and stains are scenery to preserve, not monsters or HUD to erase."
+      ],
+      "combat_plan": "Foreground walkway has a barrier and a lower central basin. Native perspective and split levels do not establish a continuous horizontal duel surface. No collision, parallax or stage admission is proposed.",
+      "generation_guidance": [
+        "Use master only as input, keep the full native frame and exact camera; no mirror, no wide expansion.",
+        "Remove Moira and HUD only, qualify reconstructed regions. Preserve architecture, carcasses, light distribution, machinery, rails and blood basin."
+      ],
+      "canMirror": false,
+      "engineAdmitted": false,
+      "pixelCertified1to1": false,
+      "visualInspection": "Master and corroborant viewed directly with view_image, 2026-12-14.",
+      "output_review": {
+        "file": "exec-90055324-2172-4719-b971-eaa36cd84dd3.png",
+        "sha256": "f58778ed473e06fcf29c739b5af7598bd84a3170556e88285fe7732eda0cd6c5",
+        "bytes": 2223023,
+        "width": 1672,
+        "height": 941,
+        "result": "accepted_as_source_guided_presentation_candidate_with_open_limits",
+        "report": "qa-v30/INDEPENDENT_STAGES.json",
+        "runtime_asset": "modules/rec-content-v30/assets/rev2_slaughterhouse_grinder_v30.png",
+        "runtime_copy_identical_to_generated_output": true
+      }
+    },
+    {
+      "id": "re0hd_incinerator_furnace_v30",
+      "status": "accepted_as_source_guided_presentation_candidate_with_open_limits",
+      "name": "Incinérateur B9 — foyer et garde-corps",
+      "edition": "Resident Evil 0 HD Remaster (2016), capture promotionnelle officielle Steam ; plateforme précise non établie",
+      "view": "Caméra oblique basse officielle, vers le foyer de l’incinérateur ; garde-corps au premier plan et infestation de sangsues visible au bas du cadre",
+      "master": {
+        "name": "re0hd_incinerator_steam.jpg",
+        "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_6acfba70b11e17510275814e54b15053caf08984.1920x1080.jpg?t=1768953920",
+        "path": "/workspace/scratch/310aab2e7385/v30-stage-references/re0hd_incinerator_steam.jpg",
+        "bytes": 427052,
+        "sha256": "baecf314492b328b6d64ccd5a78af1bfcd4b94b081d2a37414b01a9a322017c0",
+        "format": "JPEG",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "page": "https://store.steampowered.com/app/339340/Resident_Evil_0/",
+        "role": "Official HD screenshot, sole generation camera master"
+      },
+      "corroborants": [
+        {
+          "name": "re0_incinerator_fax_42.webp",
+          "url": "https://www.faxagate.com/resources/-/gaming/resident-evil-0-walkthrough/5-treatment-plant/42.webp",
+          "path": "/workspace/scratch/310aab2e7385/v30-stage-references/re0_incinerator_fax_42.webp",
+          "bytes": 55318,
+          "sha256": "e7e2557621755858bccaf8403e2bbfa653cce6f22051df188283c805b98f52ad",
+          "format": "WEBP",
+          "width": 1280,
+          "height": 720,
+          "mode": "RGB",
+          "page": "https://www.faxagate.com/en/gaming/resident-evil-0-walkthrough-5-treatment-plant",
+          "role": "Native gameplay from the same incinerator during Queen Leech first-form combat; location/material confirmation only, no camera fusion. Edition/platform not stated by guide."
+        }
+      ],
+      "location_proofs": [
+        {
+          "url": "https://www.evilresource.com/resident-evil-zero/maps/treatment-plant/treatment-plant-b9/incinerator",
+          "claim": "Incinerator, Treatment Plant B9; Queen Leech first form; links Fenced Area and Storage."
+        },
+        {
+          "url": "https://www.faxagate.com/en/gaming/resident-evil-0-walkthrough-5-treatment-plant",
+          "claim": "Final corridor leads to Queen Leech first fight; screenshot shows matching furnace, rusty panels and infestation."
+        }
+      ],
+      "duplicate_audit": "Absent from inspected inventories (53 entries plus 52 runtime IDs). Different room from RE0 train passenger car V22, factory elevator V27, train restaurant V28 and church altar V29. Different game and design from RE5 Kijuju incinerator V21. Steam master was downloaded in V28 research but never used for a delivered stage.",
+      "visible_geometry": [
+        "Huge rectangular furnace body and bright square fire window left-of-centre.",
+        "Foreground corroded metal guardrail spans across entire frame, with several vertical supports and visible joints.",
+        "Left pipes, cylindrical duct, existing local flames, metal gratings and louvered panels.",
+        "High rear maintenance platform, latticework, right diagonal-braced rusty panels and overhead pipes.",
+        "Wet-looking floor visible behind rail, piled leeches/organic infestation already present along bottom foreground.",
+        "Warm furnace light from left, darker upper structure and right wall; no uniform stage lighting."
+      ],
+      "occlusions": [
+        "Rebecca and equipment obscure a portion of the right braced panels and floor behind the guardrail. Their removal requires reconstruction.",
+        "Foreground guardrail and infestation obscure the floor; they are part of the selected camera, not an excuse to widen or flatten it.",
+        "No HUD visible. The same-room corroborant uses a higher opposite camera and contains three figures; it does not prove hidden pixels behind Rebecca."
+      ],
+      "phase_limits": [
+        "Queen Leech first form is canonical for this room, but no boss visible in master; exact cutscene/combat instant is not certified.",
+        "Do not add Queen Leech, Proto-Tyrant or Mimicry Marcus. This does not resolve any V26 fallback.",
+        "Preserve existing foreground infestation as part of the selected snapshot; this is not a claim that leeches are inert props or an animated enemy implementation.",
+        "Existing furnace fire may be preserved; no new fire source, smoke plume or exploding machinery."
+      ],
+      "combat_plan": "Low camera and foreground rail obstruct full actors and a horizontal footline. Depth, hidden floor and raised structures do not certify duel supports or collisions. Keep full image in existing workshop only.",
+      "generation_guidance": [
+        "Master only as generation input. Keep full 1920×1080 camera; no outpainting, mirroring or sideways conversion.",
+        "Remove Rebecca and equipment only; preserve foreground guardrail and original infestation/fire, no HUD to remove. Qualify reconstructed regions at right."
+      ],
+      "canMirror": false,
+      "engineAdmitted": false,
+      "pixelCertified1to1": false,
+      "visualInspection": "Master and both Faxagate context images inspected directly with view_image, 2026-12-14.",
+      "output_review": {
+        "file": "exec-5a0c8e0b-eb09-4b31-9eb3-43f59da745cc.png",
+        "sha256": "4fd3c63113fbc996b150d791a38f880e887630c1cdd49e3f78429514c21db0e7",
+        "bytes": 2075459,
+        "width": 1672,
+        "height": 941,
+        "result": "accepted_as_source_guided_presentation_candidate_with_open_limits",
+        "report": "qa-v30/INDEPENDENT_STAGES.json",
+        "runtime_asset": "modules/rec-content-v30/assets/re0hd_incinerator_furnace_v30.png",
+        "runtime_copy_identical_to_generated_output": true
+      }
+    },
+    {
+      "id": "resistance_prison_tire_platform_v30",
+      "status": "accepted_as_source_guided_presentation_candidate_with_open_limits",
+      "name": "Prison — plateforme aux pneus et panneaux rouges",
+      "edition": "Resident Evil Resistance (2020), image de présentation de la mise à jour 3 publiée le 11 juin 2020, avant sa sortie du 12 juin ; plateforme, build final et variante de configuration non établis",
+      "view": "Caméra promotionnelle oblique complète 16:9 vers les panneaux rouges, palissade bois/métal, pneus et barils de la zone d’expérimentation",
+      "master": {
+        "name": "resistance_prison_gamergen_2.jpg",
+        "url": "https://global-img.gamergen.com/resident-evil-resistance-mise-a-jour-3-screenshot-2_0000954299.jpg",
+        "path": "/workspace/scratch/310aab2e7385/v30-stage-references/resistance_prison_gamergen_2.jpg",
+        "bytes": 246109,
+        "sha256": "89421bcd50728a4f3fd2d2e31d222420cb0b9de86154445bf7d41f59548f520b",
+        "format": "JPEG",
+        "width": 1920,
+        "height": 1080,
+        "mode": "RGB",
+        "page": "https://prod.gamergen.com/actualites/resident-evil-resistance-nouvelle-carte-skins-et-plus-arrivent-mise-jour-3-312942-1",
+        "role": "Publisher press screenshot redistributed by Gamergen, source attributed to official site; sole generation camera master"
+      },
+      "corroborants": [
+        {
+          "name": "resistance_prison_gamergen_1.jpg",
+          "url": "https://global-img.gamergen.com/resident-evil-resistance-mise-a-jour-3-screenshot-1_0000954298.jpg",
+          "path": "/workspace/scratch/310aab2e7385/v30-stage-references/resistance_prison_gamergen_1.jpg",
+          "bytes": 38381,
+          "sha256": "f09dac1952cb709e727d1a0997b358dc0b23945a792ac5c9043ac820811a34c6",
+          "format": "JPEG",
+          "width": 680,
+          "height": 383,
+          "mode": "RGB",
+          "page": "https://prod.gamergen.com/actualites/resident-evil-resistance-nouvelle-carte-skins-et-plus-arrivent-mise-jour-3-312942-1",
+          "role": "Different prison cell-hall image from the same press packet; map/publication context only, NOT hidden geometry or a second view of this platform"
+        }
+      ],
+      "location_proofs": [
+        {
+          "url": "https://m2.4gamer.net/games/489/G048917/20200611024/",
+          "claim": "Reproduces Capcom announcement: new Prison map, final third area has variable geometry and biocore barriers. Does not certify a specific preset for master."
+        },
+        {
+          "url": "https://www.gamer.ne.jp/news/202006110010/",
+          "claim": "Same June 11 press announcement; screenshots explicitly marked in development. Image downloads from this host unavailable (403). Not used as a pixel source."
+        },
+        {
+          "url": "https://news.capcomusa.com/lets/browse/resistance-update-final",
+          "claim": "Official October 1 update retrospective identifies Prison among released maps, but its desk-and-bars photo is a different room, not this geometry."
+        }
+      ],
+      "duplicate_audit": "Absent from inspected 53 inventory entries and 52 runtime stage IDs. Not Casino Bar & Diner or Abandoned Park mannequin workshop V29; not REV2 detention center V22. Source frame has not been used by any delivered V27–V29 stage.",
+      "visible_geometry": [
+        "Raised textured metal platform with black/orange hazard-strip edges and a large red triangular floor marking.",
+        "Stacks of tires and individual tilted tires at right; barrels, pallets and a rusty low shelter at left.",
+        "Red upper wall panels above alternating wood plank and gray metal lower panels.",
+        "Steel posts, barbed-wire fences, background white industrial walls, fixed rectangular lights and security camera.",
+        "Darker low passage behind the left barrels and gate; multiple heights and foreground drop remain visible."
+      ],
+      "occlusions": [
+        "Two survivors, their weapons, equipment and attached light obscure floor, tires and lower panels. Removal requires source-limited reconstruction.",
+        "Foreground woman at right obscures several tire contours and floor; middle-left woman obscures gate/barrel edges and floor marking.",
+        "No HUD visible. Far shadows, fire/particle origins outside frame and backs of tires/panels are not documented.",
+        "Cell-hall corroborant is not a second view of this platform and cannot fill hidden pixels."
+      ],
+      "phase_limits": [
+        "Presentation before update release; no final retail build or platform certification.",
+        "Do not import October Prison office geometry or V29 casino props.",
+        "Do not certify an Area 3 preset or random layout from the single camera.",
+        "Do not manufacture a biocore or describe an unidentified visible panel as the activated barrier.",
+        "Keep visible fixed lighting and existing atmosphere; remove actor-attached glow with characters, add no new fire source."
+      ],
+      "combat_plan": "Perspective platform, obstacle piles, ledges and background passage do not establish continuous horizontal foot placement. No tire/pallet/barrel removal or widened floor to fit combat. Presentation only.",
+      "generation_guidance": [
+        "Use the 1920×1080 master alone, preserve full frame, camera, scale and architecture; no mirroring/outpainting.",
+        "Remove the two survivors and their equipment/actor-attached light only. Preserve tires, barrels, pallets, red panels, fences, lamps, floor marking and hazard stripes.",
+        "Reconstruct only the occluded surfaces conservatively and record them as uncertain."
+      ],
+      "canMirror": false,
+      "engineAdmitted": false,
+      "pixelCertified1to1": false,
+      "visualInspection": "Three Gamergen press rasters inspected directly with view_image, 2026-12-14; Capcom October desk view inspected separately and re-downloaded valid after disk recovery.",
+      "output_review": {
+        "file": "exec-fa4a909d-2ecf-4977-b659-beb2e51d3e57.png",
+        "sha256": "5b1c5d672a54d50ffbbbe4bc5dd2e1422c6eeae9c4e1a5d26998036ff70e4ae5",
+        "bytes": 2190631,
+        "width": 1672,
+        "height": 941,
+        "result": "accepted_as_source_guided_presentation_candidate_with_open_limits",
+        "report": "qa-v30/INDEPENDENT_STAGES.json",
+        "runtime_asset": "modules/rec-content-v30/assets/resistance_prison_tire_platform_v30.png",
+        "runtime_copy_identical_to_generated_output": true
+      },
+      "rejected_outputs": [
+        {
+          "file": "exec-9f842b23-c371-4def-a61d-aafda2bd80f2.png",
+          "sha256": "bdb80bd77228fc434aff614a85e58521d0b61773c3b5bf0748026a178f21f6c2",
+          "reason": "Aérosol visible omis",
+          "replaced_by": "exec-fa4a909d-2ecf-4977-b659-beb2e51d3e57.png"
+        }
+      ],
+      "targeted_correction": {
+        "inputs": [
+          {
+            "role": "initial generated plate",
+            "file": "exec-9f842b23-c371-4def-a61d-aafda2bd80f2.png",
+            "sha256": "bdb80bd77228fc434aff614a85e58521d0b61773c3b5bf0748026a178f21f6c2"
+          },
+          {
+            "role": "native master to restore the missing aerosol",
+            "file": "resistance_prison_gamergen_2.jpg",
+            "sha256": "89421bcd50728a4f3fd2d2e31d222420cb0b9de86154445bf7d41f59548f520b"
+          }
+        ],
+        "finding_resolved": true,
+        "other_pixels_preserved": false
+      }
+    }
+  ],
+  "reference_files": [
+    {
+      "name": "re0hd_proto_second_gp_1.jpg",
+      "url": "https://www.gamepressure.com/residentevilzerohd/gfx/word/456753658.jpg",
+      "path": "/workspace/scratch/310aab2e7385/v30-stage-references/re0hd_proto_second_gp_1.jpg",
+      "status": 200,
+      "bytes": 58700,
+      "sha256": "26476eed16ae537a03722915b91af0ee74014fd5c85c664aa31f9f0f909236de",
+      "format": "JPEG",
+      "width": 640,
+      "height": 360,
+      "mode": "RGB"
+    },
+    {
+      "name": "re0hd_proto_second_gp_2.jpg",
+      "url": "https://www.gamepressure.com/residentevilzerohd/gfx/word/456753673.jpg",
+      "path": "/workspace/scratch/310aab2e7385/v30-stage-references/re0hd_proto_second_gp_2.jpg",
+      "status": 200,
+      "bytes": 65161,
+      "sha256": "3bb0be36b882aa66e0ea6a2accad61648f28e7637d6a04a9b932d8861f3d3420",
+      "format": "JPEG",
+      "width": 640,
+      "height": 360,
+      "mode": "RGB"
+    },
+    {
+      "name": "re0_proto_second_fax_24.webp",
+      "url": "https://www.faxagate.com/resources/-/gaming/resident-evil-0-walkthrough/5-treatment-plant/24.webp",
+      "path": "/workspace/scratch/310aab2e7385/v30-stage-references/re0_proto_second_fax_24.webp",
+      "status": 200,
+      "bytes": 77150,
+      "sha256": "c6828a2c2a8558640b2077b8a48abc843596f9b2f23261e0879875898f8c73f1",
+      "format": "WEBP",
+      "width": 1280,
+      "height": 516,
+      "mode": "RGB"
+    },
+    {
+      "name": "re0_proto_second_fax_25.webp",
+      "url": "https://www.faxagate.com/resources/-/gaming/resident-evil-0-walkthrough/5-treatment-plant/25.webp",
+      "path": "/workspace/scratch/310aab2e7385/v30-stage-references/re0_proto_second_fax_25.webp",
+      "status": 200,
+      "bytes": 53798,
+      "sha256": "5e91c6c0f55f454c51c525cfde7ca1c96ac37b45f25a1b5348f5d4be9fb63bf8",
+      "format": "WEBP",
+      "width": 1280,
+      "height": 720,
+      "mode": "RGB"
+    },
+    {
+      "name": "re0_mimicry_treatment_fax_4.webp",
+      "url": "https://www.faxagate.com/resources/-/gaming/resident-evil-0-walkthrough/5-treatment-plant/4.webp",
+      "path": "/workspace/scratch/310aab2e7385/v30-stage-references/re0_mimicry_treatment_fax_4.webp",
+      "status": 200,
+      "bytes": 124032,
+      "sha256": "db32dc9a86bfca0dae2d1cf0cfcedae327288db60cdafc46650bbbeebca10a3a",
+      "format": "WEBP",
+      "width": 1280,
+      "height": 1059,
+      "mode": "RGB"
+    },
+    {
+      "name": "rev2_slaughterhouse_grinder_gr.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/bfede51089d3228075c301c3d4dabc55.jpg",
+      "path": "/workspace/scratch/310aab2e7385/v30-stage-references/rev2_slaughterhouse_grinder_gr.jpg",
+      "status": 200,
+      "bytes": 244233,
+      "sha256": "39bcda31df4d4eca310965af355b1152bd0f4443fb914131f82569c63321aaa5",
+      "format": "JPEG",
+      "width": 1280,
+      "height": 720,
+      "mode": "RGB"
+    },
+    {
+      "name": "rev2_slaughterhouse_grinder_side_gr.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/7a9b1d7467f5b1681798f8a6cf8639d3.jpg",
+      "path": "/workspace/scratch/310aab2e7385/v30-stage-references/rev2_slaughterhouse_grinder_side_gr.jpg",
+      "status": 200,
+      "bytes": 224272,
+      "sha256": "033a7ba2a4241d0c632b3c0d59963e8f1d76780b9f922887eea996a53cee0e56",
+      "format": "JPEG",
+      "width": 1280,
+      "height": 720,
+      "mode": "RGB"
+    },
+    {
+      "name": "rev2_slaughterhouse_blood_basin_gr.jpg",
+      "url": "https://cdn.mos.cms.futurecdn.net/4b65dc295e80aae034b6cb62cb61b14f.jpg",
+      "path": "/workspace/scratch/310aab2e7385/v30-stage-references/rev2_slaughterhouse_blood_basin_gr.jpg",
+      "status": 200,
+      "bytes": 219451,
+      "sha256": "12d9811b6e48445aa82e6d23d806e708f822d8bf116aa16ec4707d5e85df614d",
+      "format": "JPEG",
+      "width": 1280,
+      "height": 720,
+      "mode": "RGB"
+    },
+    {
+      "name": "re0hd_incinerator_steam.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/ss_6acfba70b11e17510275814e54b15053caf08984.1920x1080.jpg?t=1768953920",
+      "path": "/workspace/scratch/310aab2e7385/v30-stage-references/re0hd_incinerator_steam.jpg",
+      "bytes": 427052,
+      "sha256": "baecf314492b328b6d64ccd5a78af1bfcd4b94b081d2a37414b01a9a322017c0",
+      "format": "JPEG",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "name": "re0_incinerator_fax_41.webp",
+      "url": "https://www.faxagate.com/resources/-/gaming/resident-evil-0-walkthrough/5-treatment-plant/41.webp",
+      "path": "/workspace/scratch/310aab2e7385/v30-stage-references/re0_incinerator_fax_41.webp",
+      "bytes": 135082,
+      "sha256": "718b839d8dd110c8b7d29db2794d1e1e5edae287ed2ccd697cf01db70adf4e36",
+      "format": "WEBP",
+      "width": 1280,
+      "height": 720,
+      "mode": "RGB"
+    },
+    {
+      "name": "re0_incinerator_fax_42.webp",
+      "url": "https://www.faxagate.com/resources/-/gaming/resident-evil-0-walkthrough/5-treatment-plant/42.webp",
+      "path": "/workspace/scratch/310aab2e7385/v30-stage-references/re0_incinerator_fax_42.webp",
+      "bytes": 55318,
+      "sha256": "e7e2557621755858bccaf8403e2bbfa653cce6f22051df188283c805b98f52ad",
+      "format": "WEBP",
+      "width": 1280,
+      "height": 720,
+      "mode": "RGB"
+    },
+    {
+      "name": "resistance_prison_gamergen_1.jpg",
+      "url": "https://global-img.gamergen.com/resident-evil-resistance-mise-a-jour-3-screenshot-1_0000954298.jpg",
+      "path": "/workspace/scratch/310aab2e7385/v30-stage-references/resistance_prison_gamergen_1.jpg",
+      "bytes": 38381,
+      "sha256": "f09dac1952cb709e727d1a0997b358dc0b23945a792ac5c9043ac820811a34c6",
+      "format": "JPEG",
+      "width": 680,
+      "height": 383,
+      "mode": "RGB"
+    },
+    {
+      "name": "resistance_prison_gamergen_2.jpg",
+      "url": "https://global-img.gamergen.com/resident-evil-resistance-mise-a-jour-3-screenshot-2_0000954299.jpg",
+      "path": "/workspace/scratch/310aab2e7385/v30-stage-references/resistance_prison_gamergen_2.jpg",
+      "bytes": 246109,
+      "sha256": "89421bcd50728a4f3fd2d2e31d222420cb0b9de86154445bf7d41f59548f520b",
+      "format": "JPEG",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "name": "resistance_prison_gamergen_3.jpg",
+      "url": "https://global-img.gamergen.com/resident-evil-resistance-mise-a-jour-3-screenshot-3_0000954300.jpg",
+      "path": "/workspace/scratch/310aab2e7385/v30-stage-references/resistance_prison_gamergen_3.jpg",
+      "bytes": 208228,
+      "sha256": "f23f7d53ac00f0d8d86866fa164ae81af79ec83478abbae931a35426cdd190e9",
+      "format": "JPEG",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB"
+    },
+    {
+      "name": "resistance_prison_capcom_oct08.jpg",
+      "url": "https://cdn.capcom-unity.com/2020/09/Resistance_Oct08-1024x576.jpg",
+      "path": "/workspace/scratch/310aab2e7385/v30-stage-references/resistance_prison_capcom_oct08.jpg",
+      "bytes": 48071,
+      "sha256": "99e41717bcac8a8996a44177106f9b0678e78ff2fb37b54e582d4b1c2fd318ee",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 576,
+      "mode": "RGB"
+    },
+    {
+      "name": "resistance_prison_press_1.jpg",
+      "url": "https://image.gamer.ne.jp/news/2020/20200611/0010861cf8a72c4a7480c908758ddef82dcf/o/1.jpg",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "resistance_prison_press_2.jpg",
+      "url": "https://image.gamer.ne.jp/news/2020/20200611/0010861cf8a72c4a7480c908758ddef82dcf/o/2.jpg",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "resistance_prison_press_3.jpg",
+      "url": "https://image.gamer.ne.jp/news/2020/20200611/0010861cf8a72c4a7480c908758ddef82dcf/o/3.jpg",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "excluded_or_unresolved": [
+    {
+      "id": "re0hd_water_treatment_b9_proto_second",
+      "status": "REFERENCE_QUALITY_HOLD",
+      "reason": "Gamepressure gameplay screenshot only 640×360 with Proto-Tyrant occupying centre; higher-resolution Faxagate image is a heavily occluded cutscene close-up. No sufficiently documented full HD gameplay camera selected.",
+      "paths": [
+        "v30-stage-references/re0hd_proto_second_gp_1.jpg",
+        "v30-stage-references/re0hd_proto_second_gp_2.jpg",
+        "v30-stage-references/re0_proto_second_fax_24.webp",
+        "v30-stage-references/re0_proto_second_fax_25.webp"
+      ],
+      "sources": [
+        "https://www.gamepressure.com/residentevilzerohd/boss-5-proto-tyrant-second-encounter/z58454",
+        "https://www.evilresource.com/resident-evil-zero/maps/treatment-plant/treatment-plant-b9/water-treatment-room"
+      ]
+    },
+    {
+      "id": "re0_treatment_b6_l_corridor_mimicry",
+      "status": "EDITION_REFERENCE_HOLD",
+      "reason": "Faxagate composite includes a native-looking scene and an annotated map, but page does not specify capture edition/platform. Not promoted to a qualified HD master.",
+      "path": "v30-stage-references/re0_mimicry_treatment_fax_4.webp",
+      "source": "https://www.evilresource.com/resident-evil-zero/maps/treatment-plant/treatment-plant-b6/l-corridor"
+    },
+    {
+      "id": "resistance_prison_office_october",
+      "status": "NOT_SELECTED_CAMERA",
+      "reason": "Official 1024×576 desk-and-bars image has a large foreground survivor and less resolved geometry. Selected higher-resolution June press platform instead. Not used to invent hidden platform surfaces.",
+      "path": "v30-stage-references/resistance_prison_capcom_oct08.jpg"
+    }
+  ],
+  "integration_read_only": {
+    "existing_shared_workshop": "modules/rec-content-v27/reader.js",
+    "strategy": "Preserve each full source-guided bitmap with uniform positive contain scale; no new combat stage ID.",
+    "four_operations_fallbacks_remain_open": [
+      "re0-proto-tyrant",
+      "re0-mimicry-marcus",
+      "rerev2-splasher",
+      "rerev2-ironhead"
+    ]
+  },
+  "workflow_status": "three_stage_outputs_reviewed_and_runtime_copies_verified_one_prison_initial_rejected"
+}

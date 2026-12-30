@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark"><title>Atelier créatures V26 — B.O.W. Protocol</title>
+  <link rel="stylesheet" href="style.css">
+</head><body>
+  <a class="skip" href="#main">Aller à l’atelier</a>
+  <header><a class="brand" href="../../index.html">B.O.W. PROTOCOL</a><nav aria-label="Navigation"><a href="../../dev.html">Centre DEV</a><a href="../../catalog.html?dev=1">Bestiaire</a></nav></header>
+  <main id="main">
+    <p class="eyebrow">PRODUCTION / V26</p>
+    <h1>Atelier des créatures</h1>
+    <p class="intro">Trois familles, quatre clés par séquence. Comparez les poses, leur silhouette et leurs raccords sur plusieurs fonds.</p>
+    <div class="toolbar">
+      <label>CRÉATURE<select id="subject" disabled></select></label>
+      <label>FOND<select id="background"><option value="dark">Sombre</option><option value="light">Clair</option><option value="checker">Damier</option></select></label>
+      <label>VITESSE<select id="speed"><option value="0.5">× 0,5</option><option value="1" selected>× 1</option><option value="2">× 2</option></select></label>
+      <label class="check"><input type="checkbox" id="guides">Repères de présentation</label>
+    </div>
+    <section class="workspace" aria-label="Aperçu de la séquence">
+      <div class="visual">
+        <canvas id="canvas" width="960" height="540" tabindex="0" role="img" aria-label="Aperçu des clés de créature" aria-describedby="keyboard"></canvas>
+        <div class="transport">
+          <button type="button" id="previous" disabled>← Image</button>
+          <button type="button" id="play" aria-pressed="false" disabled>Lire</button>
+          <button type="button" id="next" disabled>Image →</button>
+          <button type="button" id="retry" hidden>Recharger</button>
+        </div>
+        <label class="timeline">IMAGE<input id="position" type="range" min="0" max="3" value="0" step="1" disabled><output id="caption">—</output></label>
+        <p id="keyboard">Sur l’aperçu : ← / → pour parcourir, Début / Fin pour les extrémités, Espace pour lire ou suspendre.</p>
+        <p id="status" role="status" aria-live="polite">Chargement du registre…</p>
+      </div>
+      <aside>
+        <p class="tag">CLÉS GÉNÉRÉES / ADAPTATION 2D</p>
+        <h2 id="name">Préparation des médias</h2>
+        <p id="edition"></p><p id="view"></p>
+        <dl><dt>Pose affichée</dt><dd id="frameName">—</dd><dt>Origine de la clé</dt><dd id="frameOrigin">—</dd><dt>Fichier</dt><dd id="dimensions">—</dd><dt>Présentation</dt><dd id="registration">Cadre source conservé</dd></dl>
+        <p id="scope">Les durées de lecture sont un choix d’adaptation. Les clés générées et leurs raccords ne constituent pas une animation originale extraite des jeux.</p>
+        <p class="limits" id="limits"></p>
+        <div class="links"><a id="assetLink" aria-disabled="true">Ouvrir le PNG</a><a id="sourceLink" target="_blank" rel="noopener noreferrer" aria-disabled="true">Référence visuelle</a><a id="catalogLink" aria-disabled="true">Dossier de la créature</a><a id="trialLink" aria-disabled="true">Prototype de duel existant</a><a href="manifest.json">Registre et provenance</a></div>
+      </aside>
+    </section>
+    <section class="details"><h2>Vérifier le raccord</h2><p>La lecture démarre sur votre demande et s’arrête lorsque la page perd le focus. Aucun miroir automatique, interpolation artificielle, combat ou changement de sauvegarde n’est déclenché depuis cet atelier. Les vues restent celles des images de référence ; les pivots de combat, les phases d’attaque et la fidélité exacte restent à qualifier.</p></section>
+  </main>
+  <script src="../fidelity-r31/performance/image-budget.js"></script>
+  <script type="module" src="page.js"></script>
+</body></html>
